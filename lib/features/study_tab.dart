@@ -76,19 +76,32 @@ class _StudyTabState extends State<StudyTab> {
       for (final l in p.letters) {
         children.add(
           Card(
-            child: ListTile(
-              leading: Text(
-                '${l.up}${l.lo}',
-                style: theme.textTheme.headlineSmall,
-                textDirection: TextDirection.ltr,
-              ),
-              title: Text(ar ? l.ar : l.en),
-              subtitle: Text(
-                '${l.ex} · ${ar ? l.exAr : l.exEn}',
-                textDirection: TextDirection.ltr,
-              ),
-              isThreeLine: true,
-            ),
+            child: l.lo.isEmpty
+                ? ListTile(
+                    title: Text(
+                      ar && l.up.contains('|')
+                          ? l.up.split('|')[1]
+                          : l.up.split('|')[0],
+                      style: theme.textTheme.titleMedium,
+                    ),
+                    subtitle: Text(
+                      '${ar ? l.ar : l.en}\n${ar ? l.exAr : l.exEn}',
+                    ),
+                    isThreeLine: true,
+                  )
+                : ListTile(
+                    leading: Text(
+                      '${l.up}${l.lo}',
+                      style: theme.textTheme.headlineSmall,
+                      textDirection: TextDirection.ltr,
+                    ),
+                    title: Text(ar ? l.ar : l.en),
+                    subtitle: Text(
+                      '${l.ex} · ${ar ? l.exAr : l.exEn}',
+                      textDirection: TextDirection.ltr,
+                    ),
+                    isThreeLine: true,
+                  ),
           ),
         );
       }

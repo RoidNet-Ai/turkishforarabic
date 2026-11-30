@@ -79,7 +79,7 @@ void main() {
         await tester.tap(find.byIcon(Icons.school));
         await settle();
         await shoot();
-        await tester.tap(find.byType(ChoiceChip).at(1));
+        await tester.tap(find.byType(ChoiceChip).at(3));
         await settle();
         await tester.tap(find.byType(ExpansionTile).at(2));
         await settle();

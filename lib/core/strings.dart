@@ -40,6 +40,11 @@ class S {
     'tp_colour': 'Colours',
     'tp_q': 'Questions',
     'tp_thing': 'Things',
+    'tp_health': 'Health',
+    'tp_travel': 'Travel',
+    'tp_work': 'Work and study',
+    'tp_verb2': 'More verbs',
+    'tp_link2': 'Linking words',
     'sounds_intro': 'Turkish is written phonetically: each letter has one sound. These are the 29 letters with the closest Arabic sound and the differences to watch.',
     'n_words': '{n} words',
     'own_note': 'Content is original and written from the author\'s own knowledge. Grammar and pronunciation notes have not been checked by a Turkish teacher yet, so spot-check before relying on them.',
@@ -78,7 +83,7 @@ class S {
     'i2_t': 'Spaced repetition',
     'i2_b': 'Items sit in five boxes. A right answer moves an item up a box and delays the next review (same day, then 1, 3, 7 and 21 days). A wrong answer sends it back to the first box.',
     'i3_t': 'In this version',
-    'i3_b': 'One pack (Turkish) with 29 letters, 10 lessons, 6 dialogues, 126 words and 24 grammar questions. More languages and more content are planned. No audio yet.',
+    'i3_b': 'Two packs. A1: 29 letters, 10 lessons, 6 dialogues, 126 words and 24 grammar questions. A2-B1: 6 notes, 6 lessons, 3 dialogues, 49 words and 24 grammar questions. More languages and more content are planned. No audio yet.',
   };
 
   static const _ar = {
@@ -104,6 +109,11 @@ class S {
     'tp_colour': 'الألوان',
     'tp_q': 'الأسئلة',
     'tp_thing': 'أشياء',
+    'tp_health': 'الصحة',
+    'tp_travel': 'السفر',
+    'tp_work': 'العمل والدراسة',
+    'tp_verb2': 'أفعال إضافية',
+    'tp_link2': 'أدوات الربط',
     'sounds_intro': 'تُكتب التركية كما تُنطق: لكل حرف صوت واحد. هذه الحروف التسعة والعشرون مع أقرب صوت عربي والفروق المهمة.',
     'n_words': '{n} كلمة',
     'own_note': 'المحتوى أصلي ومكتوب من معرفة المؤلف. لم يراجع معلم تركية ملاحظات القواعد والنطق بعد، فتحقق منها قبل الاعتماد عليها.',
@@ -142,6 +152,6 @@ class S {
     'i2_t': 'التكرار المتباعد',
     'i2_b': 'تقع العناصر في خمسة صناديق. الإجابة الصحيحة ترفع العنصر صندوقاً ويتأخر الاستعراض التالي (نفس اليوم ثم 1 و3 و7 و21 يوماً). والخاطئة تنزل به إلى الصندوق الأول.',
     'i3_t': 'في هذه النسخة',
-    'i3_b': 'حزمة واحدة (التركية) فيها 29 حرفاً و10 دروس و6 حوارات و126 كلمة و24 سؤال قواعد. ستُضاف لغات ومحتوى آخر. لا صوت بعد.',
+    'i3_b': 'حزمتان. A1: 29 حرفاً و10 دروس و6 حوارات و126 كلمة و24 سؤال قواعد. A2-B1: 6 ملاحظات و6 دروس و3 حوارات و49 كلمة و24 سؤال قواعد. ستُضاف لغات ومحتوى آخر. لا صوت بعد.',
   };
 }

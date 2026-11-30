@@ -26,22 +26,25 @@ void main() {
     }
   });
   test('grammar quiz rules: 4 unique options, even slots, longest share', () {
-    final slots = List.filled(4, 0);
-    var longest = 0;
-    final stems = <String>{};
-    for (final g in p.quiz) {
-      expect(g.opts.length, 4);
-      expect(g.opts.toSet().length, 4);
-      expect(stems.add(g.stemEn), true);
-      slots[g.ok]++;
-      final len = g.opts.map((o) => o.length).toList();
-      final m = len.reduce(max);
-      if (len[g.ok] == m && len.where((x) => x == m).length == 1) longest++;
+    for (final p in packs) {
+      final slots = List.filled(4, 0);
+      var longest = 0;
+      final stems = <String>{};
+      for (final g in p.quiz) {
+        expect(g.opts.length, 4);
+        expect(g.opts.toSet().length, 4);
+        expect(stems.add(g.stemEn), true);
+        slots[g.ok]++;
+        final len = g.opts.map((o) => o.length).toList();
+        final m = len.reduce(max);
+        if (len[g.ok] == m && len.where((x) => x == m).length == 1) longest++;
+      }
+      final avg = p.quiz.length / 4;
+      expect(slots.every((c) => (c - avg).abs() <= 1), true, reason: '$slots');
+      expect(longest / p.quiz.length <= 0.45, true);
     }
-    final avg = p.quiz.length / 4;
-    expect(slots.every((c) => (c - avg).abs() <= 1), true, reason: '$slots');
-    expect(longest / p.quiz.length <= 0.45, true);
   });
+
   test('options distinct and contain answer', () {
     final r = Random(1);
     for (var i = 0; i < p.words.length; i++) {
