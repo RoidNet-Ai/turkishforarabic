@@ -1141,6 +1141,55 @@ const a2 = Pack(
       ['Ben de gelebilir miyim?', 'هل يمكنني المجيء أيضاً؟', 'May I come too?'],
       ['Tabii, gel!', 'بالتأكيد، تعال!', 'Of course, come!'],
     ]),
+    Dialog('Reading: My day', 'قراءة: يومي', [
+      [
+        'Her sabah yedide kalkarım.',
+        'أستيقظ كل صباح في السابعة.',
+        'I get up at seven every morning.',
+      ],
+      [
+        'Kahvaltıda çay içerim ve ekmek yerim.',
+        'أشرب الشاي وآكل الخبز في الفطور.',
+        'At breakfast I drink tea and eat bread.',
+      ],
+      [
+        'Sonra otobüsle işe giderim.',
+        'ثم أذهب إلى العمل بالحافلة.',
+        'Then I go to work by bus.',
+      ],
+      [
+        'Akşam arkadaşlarımla buluşuruz.',
+        'في المساء نلتقي مع أصدقائي.',
+        'In the evening I meet my friends.',
+      ],
+      [
+        'Dün sinemaya gittik ve çok eğlendik.',
+        'أمس ذهبنا إلى السينما وتسلّينا كثيراً.',
+        'Yesterday we went to the cinema and had a lot of fun.',
+      ],
+    ]),
+    Dialog('Reading: A trip to Istanbul', 'قراءة: رحلة إلى إسطنبول', [
+      [
+        'Gelecek hafta İstanbul\'a gideceğim.',
+        'الأسبوع القادم سأذهب إلى إسطنبول.',
+        'Next week I will go to Istanbul.',
+      ],
+      [
+        'Üç gece otelde kalacağım.',
+        'سأبقى ثلاث ليال في الفندق.',
+        'I will stay three nights in a hotel.',
+      ],
+      [
+        'Müzeleri gezmek ve deniz kenarında yürümek istiyorum.',
+        'أريد زيارة المتاحف والمشي على البحر.',
+        'I want to visit museums and walk by the sea.',
+      ],
+      [
+        'Hava güzel olursa vapurla boğazı göreceğim.',
+        'إن كان الطقس جميلاً سأرى المضيق بالباخرة.',
+        'If the weather is nice I will see the strait by ferry.',
+      ],
+    ]),
   ],
   [
     Word('eczane', 'صيدلية', 'pharmacy', 'health'),

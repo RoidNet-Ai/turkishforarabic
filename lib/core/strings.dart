@@ -87,7 +87,7 @@ class S {
     'i2_t': 'Spaced repetition',
     'i2_b': 'Items sit in five boxes. A right answer moves an item up a box and delays the next review (same day, then 1, 3, 7 and 21 days). A wrong answer sends it back to the first box.',
     'i3_t': 'In this version',
-    'i3_b': 'Two packs. A1: 29 letters, 10 lessons, 6 dialogues, 126 words and 24 grammar questions. A2-B1: 6 notes, 6 lessons, 3 dialogues, 87 words and 24 grammar questions. More languages and more content are planned. No audio yet.',
+    'i3_b': 'Two packs. A1: 29 letters, 10 lessons, 6 dialogues, 126 words and 24 grammar questions. A2-B1: 6 notes, 6 lessons, 3 dialogues, 2 reading texts, 87 words and 24 grammar questions. More languages and more content are planned. No audio yet.',
   };
 
   static const _ar = {
@@ -160,6 +160,6 @@ class S {
     'i2_t': 'التكرار المتباعد',
     'i2_b': 'تقع العناصر في خمسة صناديق. الإجابة الصحيحة ترفع العنصر صندوقاً ويتأخر الاستعراض التالي (نفس اليوم ثم 1 و3 و7 و21 يوماً). والخاطئة تنزل به إلى الصندوق الأول.',
     'i3_t': 'في هذه النسخة',
-    'i3_b': 'حزمتان. A1: 29 حرفاً و10 دروس و6 حوارات و126 كلمة و24 سؤال قواعد. A2-B1: 6 ملاحظات و6 دروس و3 حوارات و87 كلمة و24 سؤال قواعد. ستُضاف لغات ومحتوى آخر. لا صوت بعد.',
+    'i3_b': 'حزمتان. A1: 29 حرفاً و10 دروس و6 حوارات و126 كلمة و24 سؤال قواعد. A2-B1: 6 ملاحظات و6 دروس و3 حوارات ونصان للقراءة و87 كلمة و24 سؤال قواعد. ستُضاف لغات ومحتوى آخر. لا صوت بعد.',
   };
 }
