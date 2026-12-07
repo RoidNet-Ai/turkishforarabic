@@ -34,9 +34,20 @@ void main() {
       await _font('MaterialIcons', [
         '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
       ]);
-      await _font('Oxygen', ['assets/fonts/oxygen/Oxygen-Bold.ttf','assets/fonts/oxygen/Oxygen-Regular.ttf']);
-      await _font('Almarai', ['assets/fonts/almarai/Almarai-Bold.ttf','assets/fonts/almarai/Almarai-ExtraBold.ttf','assets/fonts/almarai/Almarai-Light.ttf','assets/fonts/almarai/Almarai-Regular.ttf']);
-      await _font('Roboto', ['/tmp/fonts/Roboto-Regular.ttf', '/tmp/fonts/Roboto-Bold.ttf']);
+      await _font('Oxygen', [
+        'assets/fonts/oxygen/Oxygen-Bold.ttf',
+        'assets/fonts/oxygen/Oxygen-Regular.ttf',
+      ]);
+      await _font('Almarai', [
+        'assets/fonts/almarai/Almarai-Bold.ttf',
+        'assets/fonts/almarai/Almarai-ExtraBold.ttf',
+        'assets/fonts/almarai/Almarai-Light.ttf',
+        'assets/fonts/almarai/Almarai-Regular.ttf',
+      ]);
+      await _font('Roboto', [
+        '/tmp/fonts/Roboto-Regular.ttf',
+        '/tmp/fonts/Roboto-Bold.ttf',
+      ]);
 
       tester.view.physicalSize = const Size(1290, 2796);
       tester.view.devicePixelRatio = 3;
@@ -86,7 +97,13 @@ void main() {
         await tester.tap(find.byIcon(Icons.quiz));
         await settle();
         await shoot();
-        await tester.tap(find.byType(FilledButton).at(0));
+        await tester.tap(
+          find.text(
+            lang == 'en'
+                ? 'Turkish word to meaning (choose)'
+                : 'من الكلمة التركية إلى المعنى (اختيار)',
+          ),
+        );
         await settle();
         await shoot();
         await tester.tap(find.byType(OutlinedButton).at(1));

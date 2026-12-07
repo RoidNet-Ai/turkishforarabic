@@ -21,11 +21,13 @@ void main() {
 
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Grammar quiz (choose)'), 200);
     await tester.tap(find.text('Grammar quiz (choose)'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Question 1 of 10'), findsOneWidget);
     await tester.tap(find.byType(OutlinedButton).first);
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('Next'), 200);
     expect(find.text('Next'), findsOneWidget);
     var seenAny = false;
     for (var i = 0; i < turkish.quiz.length; i++) {

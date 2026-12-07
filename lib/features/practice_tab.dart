@@ -13,6 +13,19 @@ class _Q {
   final List<int> opts;
 }
 
+const _modeIcons = [
+  Icons.translate_rounded,
+  Icons.swap_horiz_rounded,
+  Icons.keyboard_rounded,
+  Icons.spellcheck_rounded,
+];
+const _modeColors = [
+  Color(0xFFAD1457),
+  Color(0xFF00838F),
+  Color(0xFFEF6C00),
+  Color(0xFF5E35B1),
+];
+
 class PracticeTab extends StatefulWidget {
   const PracticeTab({super.key, required this.store, required this.s});
   final Store store;
@@ -94,21 +107,43 @@ class _PracticeTabState extends State<PracticeTab> {
     setState(() {});
   }
 
-  Widget choiceButton(String label, VoidCallback? on, {bool ltrText = false}) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: OutlinedButton(
-          onPressed: on,
-          style: OutlinedButton.styleFrom(
-            minimumSize: const Size.fromHeight(52),
+  Widget choiceButton(
+    String label,
+    VoidCallback? on, {
+    bool ltrText = false,
+    String? correct,
+  }) {
+    final isRight = answered && correct != null && label == correct;
+    final isWrong = answered && label == picked && label != correct;
+    final color = isRight
+        ? const Color(0xFF1B7340)
+        : isWrong
+        ? const Color(0xFFB3261E)
+        : null;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: OutlinedButton(
+        onPressed: on,
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size.fromHeight(56),
+          backgroundColor: color?.withValues(alpha: 0.12),
+          side: BorderSide(
+            color: color ?? Theme.of(context).colorScheme.outlineVariant,
+            width: color == null ? 1 : 2,
           ),
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            textDirection: ltrText ? TextDirection.ltr : null,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
           ),
+          disabledForegroundColor: color,
         ),
-      );
+        child: Text(
+          label,
+          textAlign: TextAlign.center,
+          textDirection: ltrText ? TextDirection.ltr : null,
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -156,15 +191,42 @@ class _PracticeTabState extends State<PracticeTab> {
           const SizedBox(height: 8),
           for (var k = 0; k < skillCount; k++)
             Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: FilledButton.tonal(
-                onPressed: () => start(k),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(52),
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Card(
+                margin: EdgeInsets.zero,
+                child: InkWell(
+                  borderRadius: BorderRadius.circular(16),
+                  onTap: () => start(k),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 46,
+                          height: 46,
+                          decoration: BoxDecoration(
+                            color: _modeColors[k].withValues(alpha: 0.14),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(_modeIcons[k], color: _modeColors[k]),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Text(
+                            s.t('mode$k'),
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        const Icon(Icons.chevron_right),
+                      ],
+                    ),
+                  ),
                 ),
-                child: Text(s.t('mode$k')),
               ),
             ),
+          const SizedBox(height: 4),
           Text(s.t('sr_note'), style: theme.textTheme.bodySmall),
         ],
       );
@@ -189,13 +251,47 @@ class _PracticeTabState extends State<PracticeTab> {
           s.f('progress', {'i': '${qi + 1}', 'n': '${qs.length}'}),
           style: theme.textTheme.bodySmall,
         ),
-        const SizedBox(height: 8),
-        Text(s.t('q$skill'), style: theme.textTheme.bodyMedium),
-        const SizedBox(height: 4),
-        Text(
-          prompt,
-          style: theme.textTheme.headlineSmall,
-          textDirection: q.skill == 0 ? TextDirection.ltr : null,
+        const SizedBox(height: 6),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: LinearProgressIndicator(
+            value: (qi + 1) / qs.length,
+            minHeight: 6,
+          ),
+        ),
+        const SizedBox(height: 14),
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(20),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(24),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF6B0F37), Color(0xFFAD1457), Color(0xFFD0457F)],
+            ),
+          ),
+          child: Column(
+            children: [
+              Text(
+                s.t('q$skill'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: Colors.white70,
+                ),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                prompt,
+                style: theme.textTheme.headlineSmall?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w800,
+                ),
+                textAlign: TextAlign.center,
+                textDirection: q.skill == 0 ? TextDirection.ltr : null,
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: 16),
         if (q.skill == 0 || q.skill == 1)
@@ -209,6 +305,7 @@ class _PracticeTabState extends State<PracticeTab> {
                       q.skill == 0 ? mean(p.words[o]) : p.words[o].t,
                     ),
               ltrText: q.skill == 1,
+              correct: correct,
             ),
         if (q.skill == 3)
           for (var o = 0; o < g!.opts.length; o++)
@@ -216,6 +313,7 @@ class _PracticeTabState extends State<PracticeTab> {
               g.opts[o],
               answered ? null : () => finish(o == g.ok, g.opts[o]),
               ltrText: true,
+              correct: correct,
             ),
         if (q.skill == 2) ...[
           TextField(
