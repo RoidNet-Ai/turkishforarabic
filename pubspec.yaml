@@ -1,5 +1,5 @@
 name: turkishforarabic
-description: "Battery runtime and bank size calculator."
+description: "Turkish course for Arabic speakers: sounds, graded lessons, dialogues, vocabulary and a grammar quiz, offline."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
