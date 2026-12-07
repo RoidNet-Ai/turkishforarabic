@@ -14,6 +14,7 @@ void main() {
     await tester.pumpWidget(TurkishForArabic(store: store));
     await tester.pumpAndSettle();
     expect(find.text('Sounds'), findsOneWidget);
+    await tester.ensureVisible(find.text('Words'));
     await tester.tap(find.text('Words'));
     await tester.pumpAndSettle();
     expect(find.text('${turkish.words.length} words'), findsOneWidget);

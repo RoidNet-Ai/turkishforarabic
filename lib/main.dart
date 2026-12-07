@@ -25,6 +25,16 @@ class TurkishForArabic extends StatelessWidget {
     theme: ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: AppConfig.seed),
+      scaffoldBackgroundColor: const Color(0xFFFBF3F6),
+      cardTheme: CardThemeData(
+        elevation: 0,
+        color: Colors.white,
+        margin: const EdgeInsets.symmetric(vertical: 4),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: AppConfig.seed.withValues(alpha: 0.12)),
+        ),
+      ),
       fontFamily: 'Oxygen',
       fontFamilyFallback: const ['Almarai'],
     ),

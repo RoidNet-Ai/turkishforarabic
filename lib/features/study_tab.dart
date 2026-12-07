@@ -37,6 +37,148 @@ class _StudyTabState extends State<StudyTab> {
     ),
   );
 
+  static const _secIcons = [
+    Icons.record_voice_over_rounded,
+    Icons.menu_book_rounded,
+    Icons.forum_rounded,
+    Icons.translate_rounded,
+  ];
+  static const _secColors = [
+    Color(0xFFAD1457),
+    Color(0xFF2E7D6B),
+    Color(0xFF3F6FD1),
+    Color(0xFFB7791F),
+  ];
+
+  Widget _sectionTile(BuildContext context, int i) {
+    final sel = section == i;
+    final c = _secColors[i];
+    return Material(
+      color: sel ? c.withValues(alpha: 0.16) : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(
+          color: c.withValues(alpha: sel ? 0.9 : 0.2),
+          width: sel ? 2 : 1,
+        ),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(18),
+        onTap: () => setState(() => section = i),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+          child: Column(
+            children: [
+              Icon(_secIcons[i], color: c),
+              const SizedBox(height: 6),
+              Text(
+                s.t('sec$i'),
+                textAlign: TextAlign.center,
+                maxLines: 1,
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12.5,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _hero(BuildContext context, Pack p) {
+    final total = p.lessons.length;
+    var done = 0;
+    int? next;
+    for (var i = 0; i < total; i++) {
+      if (widget.store.d('seen_${p.id}_$i', 0) > 0) {
+        done++;
+      } else {
+        next ??= i;
+      }
+    }
+    final frac = total == 0 ? 0.0 : done / total;
+    final t = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(28),
+        gradient: const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFF6B0F37), Color(0xFFAD1457), Color(0xFFD0457F)],
+        ),
+      ),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              SizedBox(
+                width: 88,
+                height: 88,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: [
+                    SizedBox.expand(
+                      child: CircularProgressIndicator(
+                        value: frac,
+                        strokeWidth: 9,
+                        strokeCap: StrokeCap.round,
+                        backgroundColor: Colors.white24,
+                        color: const Color(0xFFFFC857),
+                      ),
+                    ),
+                    Text(
+                      '${(frac * 100).round()}%',
+                      style: t.titleLarge?.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Text(
+                  s.f('hero_lessons', {'done': '$done', 'total': '$total'}),
+                  style: t.titleMedium?.copyWith(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: Colors.white,
+                foregroundColor: const Color(0xFF8E1049),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+              icon: const Icon(Icons.play_arrow_rounded, size: 26),
+              label: Text(
+                s.t('hero_continue'),
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              onPressed: () => setState(() => section = 1),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -57,16 +199,14 @@ class _StudyTabState extends State<StudyTab> {
               ),
           ],
         ),
-      Wrap(
-        spacing: 8,
-        runSpacing: 4,
+      _hero(context, p),
+      const SizedBox(height: 12),
+      Row(
         children: [
-          for (var i = 0; i < 4; i++)
-            ChoiceChip(
-              label: Text(s.t('sec$i')),
-              selected: section == i,
-              onSelected: (_) => setState(() => section = i),
-            ),
+          for (var i = 0; i < 4; i++) ...[
+            if (i > 0) const SizedBox(width: 8),
+            Expanded(child: _sectionTile(context, i)),
+          ],
         ],
       ),
       const SizedBox(height: 8),
@@ -114,7 +254,12 @@ class _StudyTabState extends State<StudyTab> {
           children.add(
             Card(
               child: ListTile(
-                leading: const Icon(Icons.lock),
+                leading: CircleAvatar(
+                  backgroundColor: theme.colorScheme.onSurface.withValues(
+                    alpha: 0.08,
+                  ),
+                  child: const Icon(Icons.lock_outline),
+                ),
                 title: Text('${i + 1}. ${ar ? l.titleAr : l.titleEn}'),
                 subtitle: Text(s.t('pro_locked')),
                 onTap: () => Navigator.of(context).push(
@@ -130,7 +275,32 @@ class _StudyTabState extends State<StudyTab> {
         children.add(
           Card(
             child: ExpansionTile(
-              title: Text('${i + 1}. ${ar ? l.titleAr : l.titleEn}'),
+              shape: const Border(),
+              collapsedShape: const Border(),
+              leading: CircleAvatar(
+                backgroundColor: widget.store.d('seen_${p.id}_$i', 0) > 0
+                    ? Colors.green.withValues(alpha: 0.16)
+                    : theme.colorScheme.primary.withValues(alpha: 0.12),
+                foregroundColor: widget.store.d('seen_${p.id}_$i', 0) > 0
+                    ? Colors.green.shade800
+                    : theme.colorScheme.primary,
+                child: widget.store.d('seen_${p.id}_$i', 0) > 0
+                    ? const Icon(Icons.check_rounded)
+                    : Text(
+                        '${i + 1}',
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+              ),
+              onExpansionChanged: (open) async {
+                if (open && widget.store.d('seen_${p.id}_$i', 0) == 0) {
+                  await widget.store.setD('seen_${p.id}_$i', 1);
+                  if (mounted) setState(() {});
+                }
+              },
+              title: Text(
+                ar ? l.titleAr : l.titleEn,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
               children: [
