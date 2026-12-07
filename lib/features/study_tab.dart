@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/data.dart';
+import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
+import 'paywall_page.dart';
 
 class StudyTab extends StatefulWidget {
   const StudyTab({super.key, required this.store, required this.s});
@@ -108,6 +110,23 @@ class _StudyTabState extends State<StudyTab> {
     } else if (section == 1) {
       for (var i = 0; i < p.lessons.length; i++) {
         final l = p.lessons[i];
+        if (!Money.unlocked && i >= Money.freeLessons) {
+          children.add(
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.lock),
+                title: Text('${i + 1}. ${ar ? l.titleAr : l.titleEn}'),
+                subtitle: Text(s.t('pro_locked')),
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => PaywallPage(store: widget.store, s: s),
+                  ),
+                ),
+              ),
+            ),
+          );
+          continue;
+        }
         children.add(
           Card(
             child: ExpansionTile(

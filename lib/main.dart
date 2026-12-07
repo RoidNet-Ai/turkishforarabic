@@ -1,12 +1,18 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
 import 'core/config.dart';
+import 'core/money.dart';
 import 'core/store.dart';
 import 'features/home_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(TurkishForArabic(store: await Store.open()));
+  final store = await Store.open();
+  await Money.init(store);
+  if (Money.available) await MobileAds.instance.initialize();
+  runApp(TurkishForArabic(store: store));
 }
 
 class TurkishForArabic extends StatelessWidget {

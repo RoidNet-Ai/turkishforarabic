@@ -15,4 +15,7 @@ class Store {
   /// Editable numeric setting. [def] is only a typical starting value.
   double d(String key, double def) => _p.getDouble(key) ?? def;
   Future<void> setD(String key, double v) => _p.setDouble(key, v);
+
+  bool flag(String key) => _p.getBool(key) ?? false;
+  Future<void> setFlag(String key, bool v) => _p.setBool(key, v);
 }

@@ -1,0 +1,104 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
+
+import 'store.dart';
+
+/// Monetization: free tier with a banner ad, plus Pro through RevenueCat.
+/// Keys come from dart-define; without a key nothing is gated and no ad or
+/// purchase is offered, so a keyless build never locks users out.
+class Money {
+  Money._();
+
+  static const rcAndroidKey = String.fromEnvironment('RC_ANDROID_KEY');
+  static const rcIosKey = String.fromEnvironment('RC_IOS_KEY');
+  static const entitlement = 'pro';
+  static const productPrefix = 'com.roidnet.turkishforarabic';
+  static const proWeekly = '$productPrefix.pro_weekly';
+  static const proMonthly = '$productPrefix.pro_monthly';
+  static const proYearly = '$productPrefix.pro_yearly';
+  static const proLifetime = '$productPrefix.pro_lifetime';
+
+  /// Lessons 1-4 of each pack are free; the rest need Pro.
+  static const freeLessons = 4;
+  static const _proKey = 'is_pro';
+
+  static const _bannerAndroidRelease = String.fromEnvironment(
+    'ADMOB_BANNER_ANDROID',
+  );
+  static const _bannerIosRelease = String.fromEnvironment('ADMOB_BANNER_IOS');
+
+  static String get bannerUnitId {
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    if (kReleaseMode) return ios ? _bannerIosRelease : _bannerAndroidRelease;
+    return ios
+        ? 'ca-app-pub-3940256099942544/2934735716'
+        : 'ca-app-pub-3940256099942544/6300978111';
+  }
+
+  static final ValueNotifier<bool> pro = ValueNotifier(false);
+  static bool disabled = false; // tests
+  static bool _configured = false;
+
+  static bool get available => !disabled && _configured;
+  static bool get unlocked => pro.value || !available;
+
+  static Future<void> init(Store store) async {
+    pro.value = store.flag(_proKey);
+    if (disabled) return;
+    final key = Platform.isIOS ? rcIosKey : rcAndroidKey;
+    if (key.isEmpty) return;
+    try {
+      await Purchases.configure(PurchasesConfiguration(key));
+      _configured = true;
+      Purchases.addCustomerInfoUpdateListener((i) => _apply(store, i));
+      _apply(store, await Purchases.getCustomerInfo());
+    } catch (e) {
+      debugPrint('Purchases init: $e');
+    }
+  }
+
+  static Future<void> _apply(Store store, CustomerInfo info) async {
+    final v = info.entitlements.active.containsKey(entitlement);
+    await store.setFlag(_proKey, v);
+    pro.value = v;
+  }
+
+  static Future<Offerings?> offerings() async {
+    if (!available) return null;
+    try {
+      return await Purchases.getOfferings();
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// 1 = bought, 0 = cancelled, -1 = failed.
+  static Future<int> buy(Store store, Package p) async {
+    if (!available) return -1;
+    try {
+      final r = await Purchases.purchase(PurchaseParams.package(p));
+      await _apply(store, r.customerInfo);
+      return 1;
+    } on PlatformException catch (e) {
+      return PurchasesErrorHelper.getErrorCode(e) ==
+              PurchasesErrorCode.purchaseCancelledError
+          ? 0
+          : -1;
+    } catch (_) {
+      return -1;
+    }
+  }
+
+  static Future<bool> restore(Store store) async {
+    if (!available) return false;
+    try {
+      await _apply(store, await Purchases.restorePurchases());
+      return pro.value;
+    } catch (_) {
+      return false;
+    }
+  }
+}
