@@ -17,7 +17,7 @@ class SettingDef {
 /// Single source for app-wide values.
 class AppConfig {
   static const packageName = 'com.roidnet.turkishforarabic';
-  static const seed = Color(0xFF00838F);
+  static const seed = Color(0xFFAD1457);
   static const defaultLocale = 'en';
 
   /// Questions per practice round. Editable.

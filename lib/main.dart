@@ -25,7 +25,8 @@ class TurkishForArabic extends StatelessWidget {
     theme: ThemeData(
       useMaterial3: true,
       colorScheme: ColorScheme.fromSeed(seedColor: AppConfig.seed),
-      fontFamilyFallback: const ['NotoNaskhArabic'],
+      fontFamily: 'Oxygen',
+      fontFamilyFallback: const ['Almarai'],
     ),
     darkTheme: ThemeData(
       useMaterial3: true,
@@ -33,7 +34,8 @@ class TurkishForArabic extends StatelessWidget {
         seedColor: AppConfig.seed,
         brightness: Brightness.dark,
       ),
-      fontFamilyFallback: const ['NotoNaskhArabic'],
+      fontFamily: 'Oxygen',
+      fontFamilyFallback: const ['Almarai'],
     ),
     home: HomePage(store: store),
   );
