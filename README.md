@@ -7,3 +7,6 @@ CONTENT: original, written from the author's own knowledge. NOT checked against 
 Not yet built (thin): audio, more lessons beyond A1, past and future tenses, cases beyond locative/ablative/accusative, reading texts, further packs.
 
 Local checks: flutter analyze, flutter test (9 tests incl. quiz rules: 4 unique options, even answer slots, longest-answer share). Screenshots: STORE_SHOTS=1 flutter test test/store_screenshots_test.dart.
+
+## RevenueCat keys
+Public RevenueCat SDK keys (not secrets) are in `revenuecat.dart_defines.json`. Build with `flutter build ... --dart-define-from-file=revenuecat.dart_defines.json`; the code reads `RC_IOS_KEY` / `RC_ANDROID_KEY` via `String.fromEnvironment`. For CI, pass the same two values as dart-defines.
