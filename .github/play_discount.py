@@ -15,7 +15,7 @@ def sc(p,f):
     if n: q['nanos']=n
     return q
 r=s.get(B+'/subscriptions/'+pkg+'.pro_yearly'); r.raise_for_status(); y=r.json()
-pid=pkg+'.pro_yearly_discount'
+pid=pkg+'.pro_yrdisc'
 bp=y['basePlans'][0]; bp['basePlanId']='yearly'; bp.pop('state',None)
 for rc in bp['regionalConfigs']: rc['price']=sc(rc['price'],ys)
 o=bp['otherRegionsConfig']; o['usdPrice']=sc(o['usdPrice'],ys); o['eurPrice']=sc(o['eurPrice'],ys)
@@ -24,14 +24,3 @@ print('YDISC prices',[rc['price'] for rc in bp['regionalConfigs']],o)
 r=s.post(B+'/subscriptions?productId='+pid+'&regionsVersion.version=2026/01',json=y); print('CREATE_SUB',r.status_code,r.text[:500])
 if r.ok:
     r=s.post(B+f'/subscriptions/{pid}/basePlans/yearly:activate',json={}); print('ACTIVATE_SUB',r.status_code,r.text[:300])
-r=s.get(B+'/oneTimeProducts/'+pkg+'.pro_lifetime'); r.raise_for_status(); l=r.json()
-lid=pkg+'.pro_lifetime_discount'
-l['productId']=lid; l['listings'][0]['title']='Pro Lifetime (Special Offer)'
-po=l['purchaseOptions'][0]; po.pop('state',None)
-for rc in po['regionalPricingAndAvailabilityConfigs']: rc['price']=sc(rc['price'],ls)
-n=po['newRegionsConfig']; n['usdPrice']=sc(n['usdPrice'],ls); n['eurPrice']=sc(n['eurPrice'],ls)
-print('LDISC',[rc['price'] for rc in po['regionalPricingAndAvailabilityConfigs']],n)
-rv=l['regionsVersion']['version']
-r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':l,'updateMask':'listings,purchaseOptions','regionsVersion':{'version':rv},'allowMissing':True,'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]}); print('CREATE_OTP',r.status_code,r.text[:800])
-if r.ok:
-    r=s.post(B+f'/oneTimeProducts/{lid}/purchaseOptions:batchUpdateStates',json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':lid,'purchaseOptionId':'lifetime'}}]}); print('ACTIVATE_OTP',r.status_code,r.text[:300])
