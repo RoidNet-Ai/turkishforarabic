@@ -5,6 +5,7 @@ import '../core/data_plus.dart' show freePhraseTopics;
 import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
+import 'widgets.dart';
 
 /// Pro paywall: Free vs Pro table and weekly / monthly / yearly / lifetime
 /// plans from RevenueCat. With [discount] it shows the real discounted
@@ -131,7 +132,7 @@ class _PaywallPageState extends State<PaywallPage> {
     padding: const EdgeInsets.symmetric(vertical: 5),
     child: Row(
       children: [
-        Icon(i, color: const Color(0xFF1B7340), size: 22),
+        Icon(i, color: Pal.ok(context), size: 22),
         const SizedBox(width: 12),
         Expanded(child: Text(t, style: const TextStyle(fontSize: 15))),
       ],
@@ -211,7 +212,7 @@ class _PaywallPageState extends State<PaywallPage> {
                         textAlign: TextAlign.center,
                         style: theme.textTheme.bodySmall?.copyWith(
                           fontWeight: FontWeight.w700,
-                          color: const Color(0xFF1B7340),
+                          color: Pal.ok(context),
                         ),
                       ),
                     ),
@@ -269,7 +270,7 @@ class _PaywallPageState extends State<PaywallPage> {
                           ),
                         ),
                         if (best)
-                          _chip(s.t('pw_best'), const Color(0xFFEF6C00)),
+                          _chip(s.t('pw_best'), const Color(0xFFB45309)),
                         if (save != null)
                           _chip(
                             s.f('pw_save', {'n': '$save'}),
@@ -423,6 +424,7 @@ class _PaywallPageState extends State<PaywallPage> {
               style: theme.textTheme.bodySmall,
               textAlign: TextAlign.center,
             ),
+            LegalLinks(s: s),
           ],
         ),
       ),

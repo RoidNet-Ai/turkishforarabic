@@ -41,7 +41,12 @@ void main() {
       tester.view.physicalSize = const Size(1080, 2200);
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({'locale': 'ar'});
+      final dark = Platform.environment['REVIEW_DARK'] != null;
+      final pre = dark ? 'd_' : '';
+      SharedPreferences.setMockInitialValues({
+        'locale': 'ar',
+        if (dark) 'theme_mode': 'dark',
+      });
       final store = await Store.open();
       final key = GlobalKey();
       await tester.pumpWidget(
@@ -59,7 +64,7 @@ void main() {
           final b = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
           final img = await b.toImage(pixelRatio: 1);
           final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-          File('build/review/$name.png')
+          File('build/review/$pre$name.png')
             ..createSync(recursive: true)
             ..writeAsBytesSync(bytes!.buffer.asUint8List());
         });
@@ -77,10 +82,25 @@ void main() {
       await shoot('4_phrases');
       await tester.tap(find.text('الدروس'));
       await settle();
-      await tester.tap(find.byType(ExpansionTile).at(1));
+      await tester.tap(find.byType(ExpansionTile).first);
       await shoot('5_lesson');
       await tester.tap(find.byIcon(Icons.quiz));
       await shoot('6_practice');
+      await tester.tap(find.descendant(of: find.byType(Card), matching: find.byType(InkWell)).first, warnIfMissed: false);
+      await settle();
+      final opt = find.byType(OutlinedButton);
+      if (opt.evaluate().isNotEmpty) {
+        await tester.tap(opt.first);
+        await shoot('6b_answered');
+      }
+      await tester.tap(find.byIcon(Icons.school));
+      await settle();
+      await tester.tap(find.text('الدروس'));
+      await settle();
+      await tester.tap(find.byIcon(Icons.table_chart_rounded));
+      await shoot('8_verbs');
+      await tester.pageBack();
+      await settle();
       await tester.tap(find.byIcon(Icons.settings));
       await shoot('7_settings');
     },

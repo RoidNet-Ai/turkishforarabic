@@ -1,8 +1,50 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../core/config.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
+
+/// Feedback colours with at least 4.5:1 contrast on the page and card
+/// backgrounds in both themes (checked in test/contrast_test.dart).
+class Pal {
+  Pal._();
+  static const okLight = Color(0xFF1B6B3A);
+  static const okDark = Color(0xFF7BD389);
+  static const badLight = Color(0xFFB3261E);
+  static const badDark = Color(0xFFFFB4AB);
+  static bool _dark(BuildContext c) => Theme.of(c).brightness == Brightness.dark;
+  static Color ok(BuildContext c) => _dark(c) ? okDark : okLight;
+  static Color bad(BuildContext c) => _dark(c) ? badDark : badLight;
+}
+
+/// Privacy Policy and Terms of Use links.
+class LegalLinks extends StatelessWidget {
+  const LegalLinks({super.key, required this.s});
+  final S s;
+
+  Future<void> _open(String url) async {
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.center,
+    children: [
+      TextButton(
+        onPressed: () => _open(AppConfig.privacyUrl),
+        child: Text(s.t('privacy_link')),
+      ),
+      TextButton(
+        onPressed: () => _open(AppConfig.termsUrl),
+        child: Text(s.t('terms_link')),
+      ),
+    ],
+  );
+}
 
 /// Speaker button that reads [text] aloud in Turkish.
 class SpeakButton extends StatelessWidget {
@@ -98,14 +140,14 @@ class GoalCard extends StatelessWidget {
               child: LinearProgressIndicator(
                 value: (n / g).clamp(0.0, 1.0),
                 minHeight: 8,
-                color: done ? const Color(0xFF1B7340) : null,
+                color: done ? Pal.ok(context) : null,
               ),
             ),
             if (done) ...[
               const SizedBox(height: 8),
               Text(
                 s.t('goal_reached'),
-                style: t.bodySmall?.copyWith(color: const Color(0xFF1B7340)),
+                style: t.bodySmall?.copyWith(color: Pal.ok(context)),
               ),
             ],
           ],

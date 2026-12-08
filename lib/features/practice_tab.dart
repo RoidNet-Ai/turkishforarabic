@@ -24,6 +24,7 @@ const _modeIcons = [
   Icons.keyboard_rounded,
   Icons.spellcheck_rounded,
   Icons.style_rounded,
+  Icons.assignment_turned_in_rounded,
 ];
 const _modeColors = [
   Color(0xFFAD1457),
@@ -31,10 +32,11 @@ const _modeColors = [
   Color(0xFFEF6C00),
   Color(0xFF5E35B1),
   Color(0xFF2E7D6B),
+  Color(0xFF1565C0),
 ];
 
 /// Modes 2 (typing) and 3 (grammar quiz) are Pro.
-bool _modeLocked(int k) => !Money.unlocked && (k == 2 || k == 3);
+bool _modeLocked(int k) => !Money.unlocked && (k == 2 || k == 3 || k == 5);
 
 class PracticeTab extends StatefulWidget {
   const PracticeTab({super.key, required this.store, required this.s});
@@ -58,6 +60,7 @@ class _PracticeTabState extends State<PracticeTab> {
   int qi = 0, right = 0;
   bool answered = false, lastOk = false;
   String? picked;
+  bool mock = false;
 
   @override
   void dispose() {
@@ -68,7 +71,31 @@ class _PracticeTabState extends State<PracticeTab> {
   String mean(Word w) => ar ? w.ar : w.en;
   String tr(Word w) => w.t;
 
+  void startMock() {
+    final p = pack;
+    List<int> sample(int n, int len) =>
+        ([for (var i = 0; i < len; i++) i]..shuffle(rnd)).take(n).toList();
+    final list = <_Q>[
+      for (final i in sample(12, p.words.length))
+        _Q(i, 0, options(p, i, mean, rnd)),
+      for (final i in sample(8, p.words.length))
+        _Q(i, 1, options(p, i, tr, rnd)),
+      for (final i in sample(10, p.quiz.length)) _Q(i, 3, const []),
+    ]..shuffle(rnd);
+    qs = list;
+    mock = true;
+    skill = 0;
+    qi = 0;
+    right = 0;
+    answered = false;
+    picked = null;
+    typed.clear();
+    setState(() {});
+    _speakPrompt();
+  }
+
   void start(int sk) {
+    mock = false;
     final p = pack;
     final n = st.d('roundn', 10).toInt();
     final pool = sk == 3
@@ -137,9 +164,9 @@ class _PracticeTabState extends State<PracticeTab> {
     final isRight = answered && correct != null && label == correct;
     final isWrong = answered && label == picked && label != correct;
     final color = isRight
-        ? const Color(0xFF1B7340)
+        ? Pal.ok(context)
         : isWrong
-        ? const Color(0xFFB3261E)
+        ? Pal.bad(context)
         : null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 10),
@@ -155,7 +182,8 @@ class _PracticeTabState extends State<PracticeTab> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          disabledForegroundColor: color,
+          disabledForegroundColor:
+              color ?? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.75),
         ),
         child: Text(
           label,
@@ -200,10 +228,38 @@ class _PracticeTabState extends State<PracticeTab> {
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(
-                  s.f('score', {'r': '$right', 'n': '${qs.length}'}),
-                  style: theme.textTheme.headlineSmall,
-                ),
+                child: mock
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${(right * 100 / qs.length).round()}%',
+                            style: theme.textTheme.displaySmall?.copyWith(
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Text(
+                            s.f('score', {'r': '$right', 'n': '${qs.length}'}),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            s.t(
+                              right * 100 / qs.length >= 85
+                                  ? 'mock_v3'
+                                  : right * 100 / qs.length >= 65
+                                  ? 'mock_v2'
+                                  : right * 100 / qs.length >= 40
+                                  ? 'mock_v1'
+                                  : 'mock_v0',
+                            ),
+                          ),
+                        ],
+                      )
+                    : Text(
+                        s.f('score', {'r': '$right', 'n': '${qs.length}'}),
+                        style: theme.textTheme.headlineSmall,
+                      ),
               ),
             ),
           Text(s.t('topic'), style: theme.textTheme.titleMedium),
@@ -227,7 +283,7 @@ class _PracticeTabState extends State<PracticeTab> {
           const SizedBox(height: 16),
           Text(s.t('mode'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          for (var k = 0; k < skillCount + 1; k++)
+          for (var k = 0; k < skillCount + 2; k++)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
@@ -237,6 +293,8 @@ class _PracticeTabState extends State<PracticeTab> {
                   onTap: () {
                     if (_modeLocked(k)) {
                       showPaywallWithDiscount(context, st, s);
+                    } else if (k == 5) {
+                      startMock();
                     } else if (k == 4) {
                       Navigator.of(context).push(
                         MaterialPageRoute<void>(
@@ -396,7 +454,7 @@ class _PracticeTabState extends State<PracticeTab> {
           Text(
             lastOk ? s.t('right') : s.f('wrong', {'a': correct}),
             style: theme.textTheme.titleMedium?.copyWith(
-              color: lastOk ? Colors.green.shade700 : theme.colorScheme.error,
+              color: lastOk ? Pal.ok(context) : Pal.bad(context),
             ),
             textDirection: lastOk || ar ? null : TextDirection.ltr,
           ),

@@ -37,8 +37,8 @@ void main() {
     final p = everyday;
     expect(p.words.length, greaterThanOrEqualTo(150));
     expect(p.lessons.length, 7);
-    expect(p.dialogues.length, 6);
-    expect(p.quiz.length, 24);
+    expect(p.dialogues.length, 14);
+    expect(p.quiz.length, 48);
     expect(phrases.length, greaterThanOrEqualTo(90));
     for (final ph in phrases) {
       expect(phraseTopics.contains(ph.topic), true);

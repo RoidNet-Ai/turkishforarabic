@@ -7,6 +7,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
 import 'paywall_page.dart';
+import 'widgets.dart';
 
 class SettingsTab extends StatefulWidget {
   const SettingsTab({
@@ -93,7 +94,7 @@ class _SettingsTabState extends State<SettingsTab> {
             child: ListTile(
               leading: Icon(
                 pro ? Icons.verified_rounded : Icons.workspace_premium_rounded,
-                color: pro ? const Color(0xFF1B7340) : theme.colorScheme.primary,
+                color: pro ? Pal.ok(context) : theme.colorScheme.primary,
               ),
               title: Text(pro ? s.t('set_pro_on') : s.t('set_pro_go')),
               trailing: pro ? null : const Icon(Icons.chevron_right),
@@ -258,6 +259,7 @@ class _SettingsTabState extends State<SettingsTab> {
         ),
         _h('privacy'),
         Text(s.t('privacy_note')),
+        LegalLinks(s: s),
         _h('set_about'),
         Text(s.t('disclaimer'), style: theme.textTheme.bodySmall),
         const SizedBox(height: 8),

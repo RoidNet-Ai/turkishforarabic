@@ -8,6 +8,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
 import 'paywall_page.dart';
+import 'verb_page.dart';
 import 'widgets.dart';
 
 class StudyTab extends StatefulWidget {
@@ -369,6 +370,21 @@ class _StudyTabState extends State<StudyTab> {
         );
       }
     } else if (section == 1) {
+      children.add(
+        Card(
+          child: ListTile(
+            leading: const CircleAvatar(child: Icon(Icons.table_chart_rounded)),
+            title: Text(s.t('vt_open')),
+            subtitle: Text(s.t('vt_open_sub')),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => VerbPage(store: widget.store, s: s),
+              ),
+            ),
+          ),
+        ),
+      );
       for (var i = 0; i < p.lessons.length; i++) {
         final l = p.lessons[i];
         if (!Money.unlocked && i >= Money.freeLessonsFor(p.id)) {
@@ -388,10 +404,10 @@ class _StudyTabState extends State<StudyTab> {
               collapsedShape: const Border(),
               leading: CircleAvatar(
                 backgroundColor: widget.store.d('seen_${p.id}_$i', 0) > 0
-                    ? Colors.green.withValues(alpha: 0.16)
+                    ? Pal.ok(context).withValues(alpha: 0.18)
                     : theme.colorScheme.primary.withValues(alpha: 0.12),
                 foregroundColor: widget.store.d('seen_${p.id}_$i', 0) > 0
-                    ? Colors.green.shade800
+                    ? Pal.ok(context)
                     : theme.colorScheme.primary,
                 child: widget.store.d('seen_${p.id}_$i', 0) > 0
                     ? const Icon(Icons.check_rounded)
