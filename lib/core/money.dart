@@ -49,7 +49,11 @@ class Money {
   static bool _configured = false;
 
   static bool get available => !disabled && _configured;
-  static bool get unlocked => pro.value || !available;
+
+  /// Tests can force the entitlement without RevenueCat.
+  @visibleForTesting
+  static bool? debugUnlocked;
+  static bool get unlocked => debugUnlocked ?? (pro.value || !available);
 
   static Future<void> init(Store store) async {
     pro.value = store.flag(_proKey);
