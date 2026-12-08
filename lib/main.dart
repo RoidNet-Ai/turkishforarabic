@@ -19,8 +19,11 @@ Future<void> main() async {
 }
 
 class TurkishForArabic extends StatelessWidget {
-  const TurkishForArabic({super.key, required this.store});
+  const TurkishForArabic({super.key, required this.store, this.home});
   final Store store;
+
+  /// Test hook: shows this page instead of onboarding or home.
+  final Widget? home;
 
   ThemeData _theme(Brightness b) {
     final dark = b == Brightness.dark;
@@ -63,9 +66,9 @@ class TurkishForArabic extends StatelessWidget {
             .copyWith(textScaler: TextScaler.linear(store.textScale)),
         child: child!,
       ),
-      home: store.onboarded
+      home: home ?? (store.onboarded
           ? HomePage(store: store)
-          : OnboardingPage(store: store),
+          : OnboardingPage(store: store)),
     ),
   );
 }

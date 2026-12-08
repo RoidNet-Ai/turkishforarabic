@@ -1,9 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 
-import '../core/data_plus.dart' show freePhraseTopics;
 import '../core/money.dart';
-import '../core/verbs.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import 'widgets.dart';
@@ -17,10 +15,14 @@ class PaywallPage extends StatefulWidget {
     required this.store,
     required this.s,
     this.discount = false,
+    this.previewOffering,
   });
   final Store store;
   final S s;
   final bool discount;
+
+  /// Test hook: renders these plans instead of asking the store.
+  final Offering? previewOffering;
   @override
   State<PaywallPage> createState() => _PaywallPageState();
 }
@@ -47,7 +49,9 @@ class _PaywallPageState extends State<PaywallPage> {
   Future<void> _load() async {
     setState(() => _loading = true);
     Offering? o;
-    if (widget.discount) {
+    if (widget.previewOffering != null) {
+      o = widget.previewOffering;
+    } else if (widget.discount) {
       o = await Money.discountOffering();
     } else {
       o = (await Money.offerings())?.current;
@@ -140,106 +144,6 @@ class _PaywallPageState extends State<PaywallPage> {
       ],
     ),
   );
-
-  Widget _table(ThemeData theme) {
-    final rows = [
-      [s.t('pw_r1'), s.t('pw_free1'), s.t('pw_pro1')],
-      [
-        s.t('pw_r2'),
-        s.f('pw_free2', {'n': '${Money.freeLessons}'}),
-        s.t('pw_pro2'),
-      ],
-      [
-        s.t('pw_r3'),
-        s.f('pw_free3', {'n': '${Money.freeDialogues}'}),
-        s.t('pw_pro3'),
-      ],
-      [
-        s.t('pw_r4'),
-        s.f('pw_free4', {'n': '$freePhraseTopics'}),
-        s.t('pw_pro4'),
-      ],
-      [
-        s.t('pw_r5'),
-        s.f('pw_free5', {'n': '${Money.freeRoundsPerDay}'}),
-        s.t('pw_pro5'),
-      ],
-      [
-        s.t('pw_r7'),
-        s.f('pw_free7', {'n': '$freeVerbs'}),
-        s.t('pw_pro7'),
-      ],
-      [s.t('pw_r8'), s.t('pw_free8'), s.t('pw_pro8')],
-      [s.t('pw_r6'), s.t('pw_free6'), s.t('pw_pro6')],
-    ];
-    TextStyle head(Color c) =>
-        TextStyle(fontWeight: FontWeight.w800, color: c, fontSize: 13);
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                const Expanded(flex: 4, child: SizedBox()),
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    s.t('pw_free'),
-                    textAlign: TextAlign.center,
-                    style: head(theme.colorScheme.outline),
-                  ),
-                ),
-                Expanded(
-                  flex: 3,
-                  child: Text(
-                    s.t('pw_pro'),
-                    textAlign: TextAlign.center,
-                    style: head(theme.colorScheme.primary),
-                  ),
-                ),
-              ],
-            ),
-            const Divider(),
-            for (final r in rows)
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 5),
-                child: Row(
-                  children: [
-                    Expanded(
-                      flex: 4,
-                      child: Text(
-                        r[0],
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Text(
-                        r[1],
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ),
-                    Expanded(
-                      flex: 3,
-                      child: Text(
-                        r[2],
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                          color: Pal.ok(context),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-          ],
-        ),
-      ),
-    );
-  }
 
   Widget _plan(ThemeData theme, Package p, List<Package> pk) {
     final sel = _sel == p;
@@ -401,11 +305,8 @@ class _PaywallPageState extends State<PaywallPage> {
             _benefit(Icons.block_rounded, s.t('pw_b1')),
             _benefit(Icons.school_rounded, s.t('pw_b2')),
             _benefit(Icons.forum_rounded, s.t('pw_b3')),
-            _benefit(Icons.keyboard_rounded, s.t('pw_b4')),
             _benefit(Icons.auto_awesome_rounded, s.t('pw_b5')),
-            _benefit(Icons.table_chart_rounded, s.t('pw_b6')),
             const SizedBox(height: 12),
-            if (!widget.discount) _table(theme),
             const SizedBox(height: 8),
             if (_loading)
               const Padding(
@@ -443,10 +344,6 @@ class _PaywallPageState extends State<PaywallPage> {
                 ),
               ),
             ],
-            TextButton(
-              onPressed: _busy ? null : () => Navigator.of(context).pop(false),
-              child: Text(s.t('pw_later')),
-            ),
             Text(
               s.t('pw_renew'),
               style: theme.textTheme.bodySmall,
