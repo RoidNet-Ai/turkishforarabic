@@ -4,6 +4,7 @@ import '../core/calc.dart';
 import '../core/reminders/reminders.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 import 'package:in_app_review/in_app_review.dart';
 import 'package:share_plus/share_plus.dart';
@@ -33,6 +34,15 @@ class SettingsTab extends StatefulWidget {
 }
 
 class _SettingsTabState extends State<SettingsTab> {
+  String _version = '';
+  @override
+  void initState() {
+    super.initState();
+    PackageInfo.fromPlatform().then((p) {
+      if (mounted) setState(() => _version = p.version);
+    });
+  }
+
   late final ctrls = {
     for (final d in AppConfig.settings)
       d.key: TextEditingController(
@@ -373,7 +383,7 @@ class _SettingsTabState extends State<SettingsTab> {
         _h('set_about'),
         Text(s.t('disclaimer'), style: theme.textTheme.bodySmall),
         const SizedBox(height: 8),
-        Text(s.t('version'), style: theme.textTheme.bodySmall),
+        Text(s.f('version', {'v': _version}), style: theme.textTheme.bodySmall),
         const SizedBox(height: 16),
       ],
     );

@@ -169,11 +169,11 @@ const moreEn = {
   'cancel': 'Cancel',
   'erase': 'Erase',
   'set_about': 'About',
-  'version': 'Version 1.1',
+  'version': 'Version {v}',
   'defaults_note': 'How many questions each practice round has.',
   'i3_t': 'What is inside',
-  'i3_b': 'Three courses: A1 beginner, A2-B1 and Everyday Turkish. Letters and sounds, lessons, dialogues, about 570 words, a phrasebook, flashcards, verb tables, a mock test and grammar quizzes, with audio on every Turkish line. Works offline.',
-  'sr_note': 'Each round starts with the items due for review, then new ones. Right answers move an item to a longer gap (1, 3, 7, 21 days). A wrong answer sends it back to the start. Typed answers ignore capitals and accents, so "cay" is accepted for "çay".',
+  'i3_b': 'Three courses: A1 beginner, A2-B1 and Everyday Turkish. Letters and sounds, lessons, dialogues, about 390 words, a phrasebook, flashcards, verb tables, a mock test and grammar quizzes, with audio through your device\'s speech voice. Works offline.',
+  'sr_note': 'Each round starts with the items due for review, then new ones. Right answers move an item to a longer gap (same day, then 1, 3, 7, 21 days). A wrong answer sends it back to the start. Typed answers ignore capitals and accents, so "cay" is accepted for "çay".',
 };
 
 const moreAr = {
@@ -344,9 +344,9 @@ const moreAr = {
   'cancel': 'إلغاء',
   'erase': 'مسح',
   'set_about': 'حول',
-  'version': 'الإصدار 1.1',
+  'version': 'الإصدار {v}',
   'defaults_note': 'عدد الأسئلة في كل جولة تدريب.',
   'i3_t': 'ماذا بداخله',
-  'i3_b': 'ثلاث دورات: A1 للمبتدئين وA2-B1 والتركية اليومية. حروف وأصوات ودروس وحوارات ونحو 570 كلمة ودليل عبارات وبطاقات وجداول أفعال واختباراً تجريبياً واختبارات قواعد، مع صوت لكل سطر تركي. يعمل بلا إنترنت.',
-  'sr_note': 'تبدأ كل جولة بالعناصر المستحقة للمراجعة ثم الجديدة. الإجابة الصحيحة تنقل العنصر إلى فاصل أطول (1 و3 و7 و21 يوماً) والخاطئة تعيده إلى البداية. الإجابات المكتوبة تتجاهل الحروف الكبيرة والتشكيل التركي فتُقبل cay بدل çay.',
+  'i3_b': 'ثلاث دورات: A1 للمبتدئين وA2-B1 والتركية اليومية. حروف وأصوات ودروس وحوارات ونحو 390 كلمة ودليل عبارات وبطاقات وجداول أفعال واختباراً تجريبياً واختبارات قواعد، مع صوت عبر القراءة الآلية في جهازك. يعمل بلا إنترنت.',
+  'sr_note': 'تبدأ كل جولة بالعناصر المستحقة للمراجعة ثم الجديدة. الإجابة الصحيحة تنقل العنصر إلى فاصل أطول (في اليوم نفسه ثم بعد 1 و3 و7 و21 يومًا) والخاطئة تعيده إلى البداية. الإجابات المكتوبة تتجاهل الحروف الكبيرة والعلامات التركية، فتُقبل «cay» بدل «çay».',
 };
