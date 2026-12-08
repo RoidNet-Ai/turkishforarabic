@@ -21,8 +21,13 @@ class Money {
   static const proYearly = '$productPrefix.pro_yearly';
   static const proLifetime = '$productPrefix.pro_lifetime';
 
-  /// Lessons 1-4 of each pack are free; the rest need Pro.
-  static const freeLessons = 4;
+  /// Free tier: first lessons and dialogues of each course; the rest need Pro.
+  static const freeLessons = 5;
+  static const freeDialogues = 3;
+  static int freeLessonsFor(String packId) => packId == 'tr3' ? 2 : freeLessons;
+  static int freeDialoguesFor(String packId) =>
+      packId == 'tr3' ? 1 : freeDialogues;
+  static const discountOfferingId = 'discount';
   static const _proKey = 'is_pro';
 
   static const _bannerAndroidRelease = String.fromEnvironment(
@@ -73,6 +78,13 @@ class Money {
     } catch (_) {
       return null;
     }
+  }
+
+  /// A real discounted offering configured in RevenueCat, or null.
+  static Future<Offering?> discountOffering() async {
+    final o = await offerings();
+    final d = o?.all[discountOfferingId];
+    return (d != null && d.availablePackages.isNotEmpty) ? d : null;
   }
 
   /// 1 = bought, 0 = cancelled, -1 = failed.

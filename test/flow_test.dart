@@ -5,11 +5,13 @@ import 'package:turkishforarabic/core/data.dart';
 import 'package:turkishforarabic/core/logic.dart';
 import 'package:turkishforarabic/core/store.dart';
 import 'package:turkishforarabic/core/strings.dart';
+import 'package:turkishforarabic/core/tts.dart';
 import 'package:turkishforarabic/main.dart';
 
 void main() {
   testWidgets('learn, practice and progress flow', (tester) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'onboarded': true});
+    Tts.disabled = true;
     final store = await Store.open();
     await tester.pumpWidget(TurkishForArabic(store: store));
     await tester.pumpAndSettle();

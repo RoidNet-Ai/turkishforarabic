@@ -5,13 +5,16 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'core/config.dart';
 import 'core/money.dart';
 import 'core/store.dart';
+import 'core/tts.dart';
 import 'features/home_page.dart';
+import 'features/onboarding_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = await Store.open();
   await Money.init(store);
   if (Money.available) await MobileAds.instance.initialize();
+  Tts.rate = store.speechRate;
   runApp(TurkishForArabic(store: store));
 }
 
@@ -19,16 +22,19 @@ class TurkishForArabic extends StatelessWidget {
   const TurkishForArabic({super.key, required this.store});
   final Store store;
 
-  @override
-  Widget build(BuildContext context) => MaterialApp(
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(
+  ThemeData _theme(Brightness b) {
+    final dark = b == Brightness.dark;
+    final scheme = ColorScheme.fromSeed(
+      seedColor: AppConfig.seed,
+      brightness: b,
+    );
+    return ThemeData(
       useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(seedColor: AppConfig.seed),
-      scaffoldBackgroundColor: const Color(0xFFFBF3F6),
+      colorScheme: scheme,
+      scaffoldBackgroundColor: dark ? null : const Color(0xFFFBF3F6),
       cardTheme: CardThemeData(
         elevation: 0,
-        color: Colors.white,
+        color: dark ? scheme.surfaceContainer : Colors.white,
         margin: const EdgeInsets.symmetric(vertical: 4),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -37,16 +43,30 @@ class TurkishForArabic extends StatelessWidget {
       ),
       fontFamily: 'Oxygen',
       fontFamilyFallback: const ['Almarai'],
-    ),
-    darkTheme: ThemeData(
-      useMaterial3: true,
-      colorScheme: ColorScheme.fromSeed(
-        seedColor: AppConfig.seed,
-        brightness: Brightness.dark,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: store,
+    builder: (_, _) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: _theme(Brightness.light),
+      darkTheme: _theme(Brightness.dark),
+      themeMode: switch (store.themeMode) {
+        'light' => ThemeMode.light,
+        'dark' => ThemeMode.dark,
+        _ => ThemeMode.system,
+      },
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(
+          context,
+        ).copyWith(textScaler: TextScaler.linear(store.textScale)),
+        child: child!,
       ),
-      fontFamily: 'Oxygen',
-      fontFamilyFallback: const ['Almarai'],
+      home: store.onboarded
+          ? HomePage(store: store)
+          : OnboardingPage(store: store),
     ),
-    home: HomePage(store: store),
   );
 }

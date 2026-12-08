@@ -2,8 +2,11 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/calc.dart';
 import '../core/config.dart';
+import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
+import '../core/tts.dart';
+import 'paywall_page.dart';
 
 class SettingsTab extends StatefulWidget {
   const SettingsTab({
@@ -36,16 +39,85 @@ class _SettingsTabState extends State<SettingsTab> {
   }
 
   S get s => widget.s;
+  Store get store => widget.store;
+
+  Widget _h(String k) => Padding(
+    padding: const EdgeInsets.fromLTRB(0, 20, 0, 8),
+    child: Text(
+      s.t(k),
+      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+        fontWeight: FontWeight.w800,
+        color: Theme.of(context).colorScheme.primary,
+      ),
+    ),
+  );
+
+  Future<void> _reset() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => Directionality(
+        textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
+        child: AlertDialog(
+          content: Text(s.t('reset_confirm')),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(s.t('cancel')),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(s.t('erase')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (ok != true) return;
+    await store.resetProgress();
+    widget.onChanged();
+    if (!mounted) return;
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(s.t('reset_done'))));
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final store = widget.store;
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        Text(s.t('language'), style: theme.textTheme.titleMedium),
-        const SizedBox(height: 8),
+        ValueListenableBuilder<bool>(
+          valueListenable: Money.pro,
+          builder: (_, pro, _) => Card(
+            child: ListTile(
+              leading: Icon(
+                pro ? Icons.verified_rounded : Icons.workspace_premium_rounded,
+                color: pro ? const Color(0xFF1B7340) : theme.colorScheme.primary,
+              ),
+              title: Text(pro ? s.t('set_pro_on') : s.t('set_pro_go')),
+              trailing: pro ? null : const Icon(Icons.chevron_right),
+              onTap: pro || !Money.available
+                  ? null
+                  : () => showPaywallWithDiscount(context, store, s),
+            ),
+          ),
+        ),
+        if (Money.available)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton(
+              onPressed: () async {
+                final ok = await Money.restore(store);
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(s.t(ok ? 'pro_restored' : 'pro_none'))),
+                );
+              },
+              child: Text(s.t('pro_restore')),
+            ),
+          ),
+        _h('language'),
         Wrap(
           spacing: 8,
           children: [
@@ -60,7 +132,99 @@ class _SettingsTabState extends State<SettingsTab> {
               ),
           ],
         ),
-        const Divider(height: 32),
+        _h('set_appearance'),
+        SegmentedButton<String>(
+          showSelectedIcon: false,
+          segments: [
+            ButtonSegment(value: 'system', label: Text(s.t('theme_system'))),
+            ButtonSegment(value: 'light', label: Text(s.t('theme_light'))),
+            ButtonSegment(value: 'dark', label: Text(s.t('theme_dark'))),
+          ],
+          selected: {store.themeMode},
+          onSelectionChanged: (v) async {
+            await store.setThemeMode(v.first);
+            widget.onChanged();
+          },
+        ),
+        const SizedBox(height: 12),
+        Text(s.t('text_size')),
+        Row(
+          children: [
+            const Text('A', style: TextStyle(fontSize: 13)),
+            Expanded(
+              child: Slider(
+                value: store.textScale,
+                min: 0.85,
+                max: 1.4,
+                divisions: 11,
+                onChanged: (v) async {
+                  await store.setTextScale(v);
+                  widget.onChanged();
+                },
+              ),
+            ),
+            const Text('A', style: TextStyle(fontSize: 24)),
+          ],
+        ),
+        _h('set_audio'),
+        Text(s.t('speech_speed')),
+        Row(
+          children: [
+            Text(s.t('speech_slow'), style: theme.textTheme.bodySmall),
+            Expanded(
+              child: Slider(
+                value: store.speechRate,
+                min: 0.2,
+                max: 0.7,
+                divisions: 10,
+                onChanged: (v) async {
+                  Tts.rate = v;
+                  await store.setSpeechRate(v);
+                  setState(() {});
+                },
+              ),
+            ),
+            Text(s.t('speech_fast'), style: theme.textTheme.bodySmall),
+          ],
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(s.t('speech_auto')),
+          value: store.autoSpeak,
+          onChanged: (v) async {
+            await store.setAutoSpeak(v);
+            setState(() {});
+          },
+        ),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            onPressed: () {
+              Tts.rate = store.speechRate;
+              Tts.speak('Merhaba! Türkçe öğreniyorum.');
+            },
+            icon: const Icon(Icons.volume_up_rounded),
+            label: Text(s.t('speech_test')),
+          ),
+        ),
+        _h('set_study'),
+        Text(s.t('goal_q')),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final g in const [5, 10, 20, 30])
+              ChoiceChip(
+                label: Text('$g'),
+                selected: store.dailyGoal == g,
+                onSelected: (_) async {
+                  await store.setDailyGoal(g);
+                  widget.onChanged();
+                },
+              ),
+          ],
+        ),
+        const SizedBox(height: 12),
         for (final d in AppConfig.settings)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
@@ -83,17 +247,22 @@ class _SettingsTabState extends State<SettingsTab> {
             ),
           ),
         Text(s.t('defaults_note'), style: theme.textTheme.bodySmall),
-        const Divider(height: 32),
-        const Divider(height: 32),
-        Text(s.t('disclaimer')),
-        if (s.code == 'ar') ...[
-          const SizedBox(height: 6),
-          Text(s.t('ar_note'), style: theme.textTheme.bodySmall),
-        ],
-        const Divider(height: 32),
-        Text(s.t('privacy'), style: theme.textTheme.titleMedium),
-        const SizedBox(height: 6),
+        _h('set_data'),
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: OutlinedButton.icon(
+            onPressed: _reset,
+            icon: const Icon(Icons.delete_outline_rounded),
+            label: Text(s.t('set_reset')),
+          ),
+        ),
+        _h('privacy'),
         Text(s.t('privacy_note')),
+        _h('set_about'),
+        Text(s.t('disclaimer'), style: theme.textTheme.bodySmall),
+        const SizedBox(height: 8),
+        Text(s.t('version'), style: theme.textTheme.bodySmall),
+        const SizedBox(height: 16),
       ],
     );
   }

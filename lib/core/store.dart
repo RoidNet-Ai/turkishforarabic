@@ -1,16 +1,50 @@
+import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'config.dart';
 
-/// On-device settings. Nothing leaves the phone.
-class Store {
+/// On-device settings and progress. Nothing leaves the phone.
+class Store extends ChangeNotifier {
   Store(this._p);
   final SharedPreferences _p;
   static Future<Store> open() async =>
       Store(await SharedPreferences.getInstance());
 
   String get locale => _p.getString('locale') ?? AppConfig.defaultLocale;
-  Future<void> setLocale(String v) => _p.setString('locale', v);
+  Future<void> setLocale(String v) async {
+    await _p.setString('locale', v);
+    notifyListeners();
+  }
+
+  /// 'system', 'light' or 'dark'.
+  String get themeMode => _p.getString('theme_mode') ?? 'system';
+  Future<void> setThemeMode(String v) async {
+    await _p.setString('theme_mode', v);
+    notifyListeners();
+  }
+
+  double get textScale => d('text_scale', 1.0).clamp(0.85, 1.4);
+  Future<void> setTextScale(double v) async {
+    await setD('text_scale', v);
+    notifyListeners();
+  }
+
+  /// Speech speed for Turkish audio, 0.2 (slow) to 0.7 (fast).
+  double get speechRate => d('tts_rate', 0.45).clamp(0.2, 0.7);
+  Future<void> setSpeechRate(double v) => setD('tts_rate', v);
+
+  bool get autoSpeak => _p.getBool('auto_speak') ?? true;
+  Future<void> setAutoSpeak(bool v) => setFlag('auto_speak', v);
+
+  bool get onboarded => flag('onboarded');
+  Future<void> setOnboarded() => setFlag('onboarded', true);
+
+  /// Words or questions practised per day to reach the daily goal.
+  int get dailyGoal => d('daily_goal', 10).toInt();
+  Future<void> setDailyGoal(int v) => setD('daily_goal', v.toDouble());
+
+  /// Learner level chosen in the introduction: 0 beginner, 1 some Turkish.
+  int get level => d('level', 0).toInt();
 
   /// Editable numeric setting. [def] is only a typical starting value.
   double d(String key, double def) => _p.getDouble(key) ?? def;
@@ -18,4 +52,33 @@ class Store {
 
   bool flag(String key) => _p.getBool(key) ?? false;
   Future<void> setFlag(String key, bool v) => _p.setBool(key, v);
+
+  /// Items answered on [day] (days since epoch).
+  int activity(int day) => d('act_$day', 0).toInt();
+  Future<void> addActivity(int day, [int n = 1]) async {
+    await setD('act_$day', (activity(day) + n).toDouble());
+    notifyListeners();
+  }
+
+  /// Consecutive days with activity, ending today (or yesterday if today has
+  /// none yet, so the streak does not read as lost before the day is over).
+  int streak(int day) {
+    var n = 0;
+    var x = activity(day) > 0 ? day : day - 1;
+    while (activity(x) > 0) {
+      n++;
+      x--;
+    }
+    return n;
+  }
+
+  /// Erases progress and activity but keeps settings and the Pro flag.
+  Future<void> resetProgress() async {
+    for (final k in _p.getKeys().toList()) {
+      if (RegExp(r'^(b_|d_|seen_|act_|fc_|ph_|fav_)').hasMatch(k)) {
+        await _p.remove(k);
+      }
+    }
+    notifyListeners();
+  }
 }

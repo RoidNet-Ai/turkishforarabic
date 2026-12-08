@@ -1,10 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/data.dart';
+import '../core/data_plus.dart';
+import '../core/logic.dart';
 import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
+import '../core/tts.dart';
 import 'paywall_page.dart';
+import 'widgets.dart';
 
 class StudyTab extends StatefulWidget {
   const StudyTab({super.key, required this.store, required this.s});
@@ -24,16 +28,36 @@ class _StudyTabState extends State<StudyTab> {
 
   Widget exTile(ThemeData theme, List<String> e) => Padding(
     padding: const EdgeInsets.symmetric(vertical: 4),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    child: Row(
       children: [
-        Text(
-          e[0],
-          style: theme.textTheme.titleMedium,
-          textDirection: TextDirection.ltr,
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Tr(e[0], style: theme.textTheme.titleMedium),
+              ),
+              Text(s.a(ar ? e[1] : e[2]), style: theme.textTheme.bodyMedium),
+            ],
+          ),
         ),
-        Text(ar ? e[1] : e[2], style: theme.textTheme.bodyMedium),
+        SpeakButton(e[0]),
       ],
+    ),
+  );
+
+  void _paywall() => showPaywallWithDiscount(context, widget.store, s);
+
+  Widget _lockedCard(ThemeData theme, String title, String sub) => Card(
+    child: ListTile(
+      leading: CircleAvatar(
+        backgroundColor: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+        child: const Icon(Icons.lock_outline),
+      ),
+      title: Text(title),
+      subtitle: Text(sub),
+      onTap: _paywall,
     ),
   );
 
@@ -42,19 +66,23 @@ class _StudyTabState extends State<StudyTab> {
     Icons.menu_book_rounded,
     Icons.forum_rounded,
     Icons.translate_rounded,
+    Icons.chat_bubble_rounded,
   ];
   static const _secColors = [
     Color(0xFFAD1457),
     Color(0xFF2E7D6B),
     Color(0xFF3F6FD1),
     Color(0xFFB7791F),
+    Color(0xFF7B4FB8),
   ];
 
   Widget _sectionTile(BuildContext context, int i) {
     final sel = section == i;
     final c = _secColors[i];
     return Material(
-      color: sel ? c.withValues(alpha: 0.16) : Colors.white,
+      color: sel
+          ? c.withValues(alpha: 0.16)
+          : Theme.of(context).colorScheme.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
         side: BorderSide(
@@ -66,18 +94,21 @@ class _StudyTabState extends State<StudyTab> {
         borderRadius: BorderRadius.circular(18),
         onTap: () => setState(() => section = i),
         child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 4),
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 2),
           child: Column(
             children: [
               Icon(_secIcons[i], color: c),
               const SizedBox(height: 6),
-              Text(
-                s.t('sec$i'),
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12.5,
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  s.t('sec$i'),
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 12.5,
+                  ),
                 ),
               ),
             ],
@@ -179,6 +210,80 @@ class _StudyTabState extends State<StudyTab> {
     );
   }
 
+  String? phraseTopic;
+
+  List<Widget> _phraseWidgets(ThemeData theme) {
+    final out = <Widget>[
+      Text(s.t('phrases_intro'), style: theme.textTheme.bodyMedium),
+      const SizedBox(height: 8),
+      Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          for (var i = 0; i < phraseTopics.length; i++)
+            ChoiceChip(
+              avatar: (!Money.unlocked && i >= freePhraseTopics)
+                  ? const Icon(Icons.lock_outline, size: 16)
+                  : null,
+              label: Text(s.t(phraseTopics[i])),
+              selected: phraseTopic == phraseTopics[i],
+              onSelected: (_) => setState(
+                () => phraseTopic = phraseTopic == phraseTopics[i]
+                    ? null
+                    : phraseTopics[i],
+              ),
+            ),
+        ],
+      ),
+      const SizedBox(height: 8),
+    ];
+    for (var ti = 0; ti < phraseTopics.length; ti++) {
+      final tp = phraseTopics[ti];
+      if (phraseTopic != null && phraseTopic != tp) continue;
+      final list = [
+        for (final ph in phrases)
+          if (ph.topic == tp) ph,
+      ];
+      out.add(
+        Padding(
+          padding: const EdgeInsets.only(top: 8, bottom: 4),
+          child: Text(
+            '${s.t(tp)} · ${s.f('n_phrases', {'n': '${list.length}'})}',
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontWeight: FontWeight.w800,
+            ),
+          ),
+        ),
+      );
+      if (!Money.unlocked && ti >= freePhraseTopics) {
+        out.add(_lockedCard(theme, s.t(tp), s.t('pro_phr_locked')));
+        continue;
+      }
+      for (final ph in list) {
+        out.add(
+          Card(
+            child: ListTile(
+              title: Align(
+                alignment: Alignment.centerLeft,
+                child: Tr(
+                  ph.t,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                  ),
+                ),
+              ),
+              subtitle: Text(s.a(ar ? ph.ar : ph.en)),
+              trailing: SpeakButton(ph.t),
+              onTap: () => Tts.speak(ph.t),
+            ),
+          ),
+        );
+      }
+    }
+    return out;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -199,12 +304,14 @@ class _StudyTabState extends State<StudyTab> {
               ),
           ],
         ),
+      TtsNotice(s: s),
       _hero(context, p),
+      GoalCard(store: widget.store, s: s, day: today(DateTime.now())),
       const SizedBox(height: 12),
       Row(
         children: [
-          for (var i = 0; i < 4; i++) ...[
-            if (i > 0) const SizedBox(width: 8),
+          for (var i = 0; i < 5; i++) ...[
+            if (i > 0) const SizedBox(width: 6),
             Expanded(child: _sectionTile(context, i)),
           ],
         ],
@@ -212,9 +319,22 @@ class _StudyTabState extends State<StudyTab> {
       const SizedBox(height: 8),
     ];
     if (section == 0) {
-      children.add(
-        Text(s.t('sounds_intro'), style: theme.textTheme.bodyMedium),
-      );
+      if (p.letters.isNotEmpty) {
+        children.add(
+          Text(s.t('sounds_intro'), style: theme.textTheme.bodyMedium),
+        );
+      } else {
+        children.add(
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Text(
+              s.t('sounds_intro'),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium,
+            ),
+          ),
+        );
+      }
       for (final l in p.letters) {
         children.add(
           Card(
@@ -227,7 +347,7 @@ class _StudyTabState extends State<StudyTab> {
                       style: theme.textTheme.titleMedium,
                     ),
                     subtitle: Text(
-                      '${ar ? l.ar : l.en}\n${ar ? l.exAr : l.exEn}',
+                      s.a('${ar ? l.ar : l.en}\n${ar ? l.exAr : l.exEn}'),
                     ),
                     isThreeLine: true,
                   )
@@ -237,12 +357,13 @@ class _StudyTabState extends State<StudyTab> {
                       style: theme.textTheme.headlineSmall,
                       textDirection: TextDirection.ltr,
                     ),
-                    title: Text(ar ? l.ar : l.en),
+                    title: Text(s.a(ar ? l.ar : l.en)),
                     subtitle: Text(
-                      '${l.ex} · ${ar ? l.exAr : l.exEn}',
-                      textDirection: TextDirection.ltr,
+                      s.a('${l.ex} · ${ar ? l.exAr : l.exEn}'),
                     ),
+                    trailing: SpeakButton(l.ex),
                     isThreeLine: true,
+                    onTap: () => Tts.speak(l.ex),
                   ),
           ),
         );
@@ -250,24 +371,12 @@ class _StudyTabState extends State<StudyTab> {
     } else if (section == 1) {
       for (var i = 0; i < p.lessons.length; i++) {
         final l = p.lessons[i];
-        if (!Money.unlocked && i >= Money.freeLessons) {
+        if (!Money.unlocked && i >= Money.freeLessonsFor(p.id)) {
           children.add(
-            Card(
-              child: ListTile(
-                leading: CircleAvatar(
-                  backgroundColor: theme.colorScheme.onSurface.withValues(
-                    alpha: 0.08,
-                  ),
-                  child: const Icon(Icons.lock_outline),
-                ),
-                title: Text('${i + 1}. ${ar ? l.titleAr : l.titleEn}'),
-                subtitle: Text(s.t('pro_locked')),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (_) => PaywallPage(store: widget.store, s: s),
-                  ),
-                ),
-              ),
+            _lockedCard(
+              theme,
+              s.a('${i + 1}. ${ar ? l.titleAr : l.titleEn}'),
+              s.t('pro_locked'),
             ),
           );
           continue;
@@ -294,11 +403,12 @@ class _StudyTabState extends State<StudyTab> {
               onExpansionChanged: (open) async {
                 if (open && widget.store.d('seen_${p.id}_$i', 0) == 0) {
                   await widget.store.setD('seen_${p.id}_$i', 1);
+                  await widget.store.addActivity(today(DateTime.now()), 2);
                   if (mounted) setState(() {});
                 }
               },
               title: Text(
-                ar ? l.titleAr : l.titleEn,
+                s.a(ar ? l.titleAr : l.titleEn),
                 style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
@@ -307,7 +417,7 @@ class _StudyTabState extends State<StudyTab> {
                 for (final t in (ar ? l.ar : l.en))
                   Padding(
                     padding: const EdgeInsets.only(bottom: 6),
-                    child: Text(t),
+                    child: Text(s.a(t)),
                   ),
                 const Divider(),
                 for (final e in l.ex) exTile(theme, e),
@@ -317,11 +427,25 @@ class _StudyTabState extends State<StudyTab> {
         );
       }
     } else if (section == 2) {
-      for (final d in p.dialogues) {
+      for (var di = 0; di < p.dialogues.length; di++) {
+        final d = p.dialogues[di];
+        if (!Money.unlocked && di >= Money.freeDialoguesFor(p.id)) {
+          children.add(
+            _lockedCard(
+              theme,
+              s.a(ar ? d.titleAr : d.titleEn),
+              s.t('pro_dlg_locked'),
+            ),
+          );
+          continue;
+        }
         children.add(
           Card(
             child: ExpansionTile(
-              title: Text(ar ? d.titleAr : d.titleEn),
+              shape: const Border(),
+              collapsedShape: const Border(),
+              leading: const Icon(Icons.forum_rounded),
+              title: Text(s.a(ar ? d.titleAr : d.titleEn)),
               childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               expandedCrossAxisAlignment: CrossAxisAlignment.start,
               children: [for (final e in d.lines) exTile(theme, e)],
@@ -329,7 +453,7 @@ class _StudyTabState extends State<StudyTab> {
           ),
         );
       }
-    } else {
+    } else if (section == 3) {
       final topics = <String>[];
       for (final w in p.words) {
         if (!topics.contains(w.topic)) topics.add(w.topic);
@@ -367,17 +491,25 @@ class _StudyTabState extends State<StudyTab> {
         children.add(
           Card(
             child: ListTile(
-              title: Text(w.t, textDirection: TextDirection.ltr),
-              subtitle: Text(ar ? w.ar : w.en),
-              trailing: Text(
-                ar ? w.en : w.ar,
-                style: theme.textTheme.bodySmall,
+              title: Align(
+                alignment: Alignment.centerLeft,
+                child: Tr(
+                  w.t,
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 17,
+                  ),
+                ),
               ),
+              subtitle: Text(s.a(ar ? w.ar : w.en)),
+              trailing: SpeakButton(w.t),
+              onTap: () => Tts.speak(w.t),
             ),
           ),
         );
       }
     }
+    if (section == 4) children.addAll(_phraseWidgets(theme));
     children.add(const SizedBox(height: 8));
     children.add(Text(s.t('own_note'), style: theme.textTheme.bodySmall));
     return ListView(padding: const EdgeInsets.all(16), children: children);

@@ -1,3 +1,6 @@
+import 'bidi.dart';
+import 'strings_more.dart';
+
 /// UI strings. Locale tables hold every user-visible string (no hardcoded UI text).
 const kLocales = ['en', 'ar'];
 const localeNames = {'en': 'English', 'ar': 'العربية'};
@@ -6,16 +9,31 @@ class S {
   S(this.code);
   final String code;
   bool get rtl => code == 'ar';
-  String t(String k) => _tables[code]?[k] ?? _tables['en']![k] ?? k;
+  String t(String k) {
+    final v = _tables[code]?[k] ?? _tables['en']![k] ?? k;
+    return rtl ? isolate(v) : v;
+  }
+
+  /// Arabic text that may contain Turkish words, made safe to read.
+  String a(String v) => rtl ? isolate(v) : v;
   String f(String k, Map<String, Object> v) {
-    var s = t(k);
-    v.forEach((a, b) => s = s.replaceAll('{$a}', '$b'));
-    return s;
+    var s = _tables[code]?[k] ?? _tables['en']![k] ?? k;
+    v.forEach((a, b) {
+      final x = '$b';
+      s = s.replaceAll(
+        '{$a}',
+        rtl && RegExp('[A-Za-zÇĞİÖŞÜçğıöşü]').hasMatch(x) ? '\u2066$x\u2069' : x,
+      );
+    });
+    return rtl ? isolate(s) : s;
   }
 
   static Set<String> debugKeys(String l) => _tables[l]!.keys.toSet();
 
-  static const _tables = {'en': _en, 'ar': _ar};
+  static final _tables = <String, Map<String, String>>{
+    'en': {..._en, ...moreEn},
+    'ar': {..._ar, ...moreAr},
+  };
 
   static const _en = {
     'app_name': 'Turkish for Arabic Speakers',

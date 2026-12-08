@@ -1,3 +1,4 @@
+import 'data_plus.dart';
 /// Language packs. Each pack: sounds, graded lessons, dialogues, vocabulary and
 /// a grammar quiz, explained in Arabic and English. Original content.
 class Letter {
@@ -65,7 +66,7 @@ class Pack {
   final List<Gq> quiz;
 }
 
-const packs = [turkish, a2];
+final packs = <Pack>[turkish, a2, everyday];
 
 const turkish = Pack(
   'tr',

@@ -27,7 +27,7 @@ void main() {
     'store screenshots',
     skip: Platform.environment['STORE_SHOTS'] == null,
     (tester) async {
-      SharedPreferences.setMockInitialValues({});
+      SharedPreferences.setMockInitialValues({'onboarded': true});
       final sdk =
           Platform.environment['FLUTTER_ROOT'] ??
           '${Platform.environment['HOME']}/flutter';

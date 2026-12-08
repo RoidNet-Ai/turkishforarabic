@@ -4,8 +4,13 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/data.dart';
 import '../core/logic.dart';
+import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
+import '../core/tts.dart';
+import 'flashcard_page.dart';
+import 'paywall_page.dart';
+import 'widgets.dart';
 
 class _Q {
   _Q(this.item, this.skill, this.opts);
@@ -18,13 +23,18 @@ const _modeIcons = [
   Icons.swap_horiz_rounded,
   Icons.keyboard_rounded,
   Icons.spellcheck_rounded,
+  Icons.style_rounded,
 ];
 const _modeColors = [
   Color(0xFFAD1457),
   Color(0xFF00838F),
   Color(0xFFEF6C00),
   Color(0xFF5E35B1),
+  Color(0xFF2E7D6B),
 ];
+
+/// Modes 2 (typing) and 3 (grammar quiz) are Pro.
+bool _modeLocked(int k) => !Money.unlocked && (k == 2 || k == 3);
 
 class PracticeTab extends StatefulWidget {
   const PracticeTab({super.key, required this.store, required this.s});
@@ -87,12 +97,22 @@ class _PracticeTabState extends State<PracticeTab> {
     picked = null;
     typed.clear();
     setState(() {});
+    _speakPrompt();
+  }
+
+  void _speakPrompt() {
+    if (!st.autoSpeak || qs.isEmpty || qi >= qs.length) return;
+    final q = qs[qi];
+    if (q.skill == 0) Tts.speak(pack.words[q.item].t);
   }
 
   Future<void> finish(bool ok, String shownAnswer) async {
     final q = qs[qi];
-    await record(st, pack.id, q.item, q.skill, ok, today(DateTime.now()));
+    final day = today(DateTime.now());
+    await record(st, pack.id, q.item, q.skill, ok, day);
+    await st.addActivity(day);
     if (ok) right++;
+    if (q.skill == 1 || q.skill == 2) Tts.speak(pack.words[q.item].t);
     answered = true;
     lastOk = ok;
     picked = shownAnswer;
@@ -105,6 +125,7 @@ class _PracticeTabState extends State<PracticeTab> {
     picked = null;
     typed.clear();
     setState(() {});
+    _speakPrompt();
   }
 
   Widget choiceButton(
@@ -158,6 +179,23 @@ class _PracticeTabState extends State<PracticeTab> {
       return ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          TtsNotice(s: s),
+          if (packs.length > 1)
+            Wrap(
+              spacing: 8,
+              children: [
+                for (var i = 0; i < packs.length; i++)
+                  ChoiceChip(
+                    label: Text(ar ? packs[i].nameAr : packs[i].nameEn),
+                    selected: packs[i].id == p.id,
+                    onSelected: (_) async {
+                      await st.setD('pack', i.toDouble());
+                      topic = null;
+                      setState(() {});
+                    },
+                  ),
+              ],
+            ),
           if (done)
             Card(
               child: Padding(
@@ -189,14 +227,27 @@ class _PracticeTabState extends State<PracticeTab> {
           const SizedBox(height: 16),
           Text(s.t('mode'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          for (var k = 0; k < skillCount; k++)
+          for (var k = 0; k < skillCount + 1; k++)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
                 margin: EdgeInsets.zero,
                 child: InkWell(
                   borderRadius: BorderRadius.circular(16),
-                  onTap: () => start(k),
+                  onTap: () {
+                    if (_modeLocked(k)) {
+                      showPaywallWithDiscount(context, st, s);
+                    } else if (k == 4) {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) =>
+                              FlashcardPage(store: st, s: s, topic: topic),
+                        ),
+                      );
+                    } else {
+                      start(k);
+                    }
+                  },
                   child: Padding(
                     padding: const EdgeInsets.all(14),
                     child: Row(
@@ -219,7 +270,11 @@ class _PracticeTabState extends State<PracticeTab> {
                             ),
                           ),
                         ),
-                        const Icon(Icons.chevron_right),
+                        Icon(
+                          _modeLocked(k)
+                              ? Icons.lock_outline
+                              : Icons.chevron_right,
+                        ),
                       ],
                     ),
                   ),
@@ -282,7 +337,7 @@ class _PracticeTabState extends State<PracticeTab> {
               ),
               const SizedBox(height: 8),
               Text(
-                prompt,
+                q.skill == 3 ? s.a(prompt) : prompt,
                 style: theme.textTheme.headlineSmall?.copyWith(
                   color: Colors.white,
                   fontWeight: FontWeight.w800,
@@ -290,6 +345,8 @@ class _PracticeTabState extends State<PracticeTab> {
                 textAlign: TextAlign.center,
                 textDirection: q.skill == 0 ? TextDirection.ltr : null,
               ),
+              if (q.skill == 0)
+                SpeakButton(w!.t, size: 36, color: Colors.white),
             ],
           ),
         ),
@@ -345,7 +402,7 @@ class _PracticeTabState extends State<PracticeTab> {
           ),
           if (g != null) ...[
             const SizedBox(height: 4),
-            Text(ar ? g.explAr : g.explEn),
+            Text(s.a(ar ? g.explAr : g.explEn)),
           ],
           const SizedBox(height: 8),
           FilledButton(
