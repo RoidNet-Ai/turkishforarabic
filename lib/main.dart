@@ -25,7 +25,29 @@ Future<void> main() async {
   final store = await Store.open();
   await Money.init(store);
   // Ads do not depend on the store keys: free users see the banner.
-  if (!Money.disabled) await MobileAds.instance.initialize();
+  // Ask for consent where required (EEA/UK), then start the ads SDK.
+  // Never block app start on it.
+  if (!Money.disabled) {
+    Future<void> startAdsWhenAllowed() async {
+      // canRequestAds() reflects the UMP state, so this stays policy-safe.
+      if (await ConsentInformation.instance.canRequestAds()) {
+        await MobileAds.instance.initialize();
+        Money.adsReady.value = true;
+      }
+    }
+
+    ConsentInformation.instance.requestConsentInfoUpdate(
+      ConsentRequestParameters(),
+      () async {
+        await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
+        await startAdsWhenAllowed();
+      },
+      (_) {
+        // Consent-info failure must not silently kill ads: start when allowed.
+        startAdsWhenAllowed();
+      },
+    );
+  }
   Tts.rate = store.speechRate;
   await Reminders.refresh(store.prefs);
   FullScreenAds.markLaunchSeen();

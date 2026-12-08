@@ -100,6 +100,8 @@ class Money {
   }
 
   static final ValueNotifier<bool> pro = ValueNotifier(false);
+  /// Set once the ads SDK has initialized (consent permitting).
+  static final ValueNotifier<bool> adsReady = ValueNotifier(false);
   static bool disabled = false; // tests
   static bool _configured = false;
 

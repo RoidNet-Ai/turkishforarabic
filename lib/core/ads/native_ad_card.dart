@@ -29,6 +29,22 @@ class _NativeAdCardState extends State<NativeAdCard> {
   void initState() {
     super.initState();
     if (_isTest || Money.pro.value || Money.nativeUnitId.isEmpty) return;
+    if (Money.adsReady.value) {
+      _loadAd();
+    } else {
+      // SDK not initialized yet (consent/init still running): wait for it.
+      Money.adsReady.addListener(_onReady);
+    }
+  }
+
+  void _onReady() {
+    if (Money.adsReady.value) {
+      Money.adsReady.removeListener(_onReady);
+      if (mounted && _ad == null) _loadAd();
+    }
+  }
+
+  void _loadAd() {
     _ad = NativeAd(
       adUnitId: Money.nativeUnitId,
       listener: NativeAdListener(
@@ -49,6 +65,7 @@ class _NativeAdCardState extends State<NativeAdCard> {
 
   @override
   void dispose() {
+    Money.adsReady.removeListener(_onReady);
     _ad?.dispose();
     super.dispose();
   }
