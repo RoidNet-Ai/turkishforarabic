@@ -258,6 +258,7 @@ class _PracticeTabState extends State<PracticeTab> {
         if (!topics.contains(w.topic)) topics.add(w.topic);
       }
       return ListView(
+        key: const ValueKey('menu'),
         padding: const EdgeInsets.all(16),
         children: [
           TtsNotice(s: s),
@@ -422,6 +423,7 @@ class _PracticeTabState extends State<PracticeTab> {
       _ => g!.opts[g.ok],
     };
     return ListView(
+      key: ValueKey('round$qi'),
       padding: const EdgeInsets.all(16),
       children: [
         Text(
