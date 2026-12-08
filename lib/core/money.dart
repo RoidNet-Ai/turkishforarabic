@@ -44,6 +44,61 @@ class Money {
         : 'ca-app-pub-3940256099942544/6300978111';
   }
 
+  static const _interAndroidRelease = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_ANDROID',
+  );
+  static const _interIosRelease = String.fromEnvironment(
+    'ADMOB_INTERSTITIAL_IOS',
+  );
+  static const _appopenAndroidRelease = String.fromEnvironment(
+    'ADMOB_APPOPEN_ANDROID',
+  );
+  static const _appopenIosRelease = String.fromEnvironment(
+    'ADMOB_APPOPEN_IOS',
+  );
+  static const _rewardedAndroidRelease = String.fromEnvironment(
+    'ADMOB_REWARDED_ANDROID',
+  );
+  static const _rewardedIosRelease = String.fromEnvironment(
+    'ADMOB_REWARDED_IOS',
+  );
+  static const _nativeAndroidRelease = String.fromEnvironment(
+    'ADMOB_NATIVE_ANDROID',
+  );
+  static const _nativeIosRelease = String.fromEnvironment('ADMOB_NATIVE_IOS');
+
+  static String get interstitialUnitId {
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    if (kReleaseMode) return ios ? _interIosRelease : _interAndroidRelease;
+    return ios
+        ? 'ca-app-pub-3940256099942544/4411468910'
+        : 'ca-app-pub-3940256099942544/1033173712';
+  }
+
+  static String get appOpenUnitId {
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    if (kReleaseMode) return ios ? _appopenIosRelease : _appopenAndroidRelease;
+    return ios
+        ? 'ca-app-pub-3940256099942544/5575463023'
+        : 'ca-app-pub-3940256099942544/9257395921';
+  }
+
+  static String get rewardedUnitId {
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    if (kReleaseMode) return ios ? _rewardedIosRelease : _rewardedAndroidRelease;
+    return ios
+        ? 'ca-app-pub-3940256099942544/1712485313'
+        : 'ca-app-pub-3940256099942544/5224354917';
+  }
+
+  static String get nativeUnitId {
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    if (kReleaseMode) return ios ? _nativeIosRelease : _nativeAndroidRelease;
+    return ios
+        ? 'ca-app-pub-3940256099942544/3986624511'
+        : 'ca-app-pub-3940256099942544/2247696110';
+  }
+
   static final ValueNotifier<bool> pro = ValueNotifier(false);
   static bool disabled = false; // tests
   static bool _configured = false;

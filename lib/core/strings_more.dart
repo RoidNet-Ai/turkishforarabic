@@ -1,5 +1,12 @@
 /// Strings added in the 1.1 overhaul. They override older keys of the same name.
 const moreEn = {
+  'ad_label': 'Ad',
+  'ad_unlock_title': 'Pro lesson',
+  'ad_unlock_body': 'Watch a short ad to open this lesson for today, or go Pro to open everything.',
+  'ad_watch': 'Watch ad',
+  'ad_later': 'Not now',
+  'ad_not_ready': 'Ad not ready yet. Try again in a moment.',
+  'pro': 'Pro',
   'set_help': 'Help and community',
   'set_reminder': 'Daily reminder',
   'rem_daily': 'Remind me to study every day',
@@ -170,6 +177,13 @@ const moreEn = {
 };
 
 const moreAr = {
+  'ad_label': 'إعلان',
+  'ad_unlock_title': 'درس Pro',
+  'ad_unlock_body': 'شاهد إعلاناً قصيراً لفتح هذا الدرس لهذا اليوم، أو اشترك في Pro لفتح كل شيء.',
+  'ad_watch': 'شاهد إعلاناً',
+  'ad_later': 'ليس الآن',
+  'ad_not_ready': 'الإعلان غير جاهز بعد. حاول مرة أخرى بعد قليل.',
+  'pro': 'Pro',
   'set_help': 'المساعدة والمجتمع',
   'set_reminder': 'التذكير اليومي',
   'rem_daily': 'ذكّرني بالدراسة كل يوم',

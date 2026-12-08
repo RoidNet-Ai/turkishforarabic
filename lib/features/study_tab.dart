@@ -1,3 +1,5 @@
+import '../core/ads/fullscreen_ads.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/back.dart';
@@ -23,10 +25,87 @@ class StudyTab extends StatefulWidget {
 class _StudyTabState extends State<StudyTab> {
   int section = 0; // 0 sounds, 1 lessons, 2 dialogues, 3 words
   String? topic;
+  Set<String> _adUnlocked = <String>{};
+
+  static const _unlockDayKey = 'tfa_ad_unlock_day';
+  static const _unlockKey = 'tfa_ad_unlock_lessons';
+
+  String _today() {
+    final n = DateTime.now();
+    return '${n.year}-${n.month}-${n.day}';
+  }
+
+  Future<Set<String>> _loadAdUnlocked() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getString(_unlockDayKey) != _today()) return <String>{};
+    return (prefs.getStringList(_unlockKey) ?? <String>[]).toSet();
+  }
+
+  Future<void> _saveAdUnlock(String id) async {
+    final prefs = await SharedPreferences.getInstance();
+    final set = prefs.getString(_unlockDayKey) == _today()
+        ? (prefs.getStringList(_unlockKey) ?? <String>[]).toSet()
+        : <String>{};
+    set.add(id);
+    await prefs.setString(_unlockDayKey, _today());
+    await prefs.setStringList(_unlockKey, set.toList());
+  }
+
   @override
   void initState() {
     super.initState();
     BackGuard.add(_onBack);
+    _loadAdUnlocked().then((u) {
+      if (mounted) setState(() => _adUnlocked = u);
+    });
+  }
+
+  /// Opt-in rewarded unlock of one locked lesson for the rest of the day.
+  Future<void> _offerLessonUnlock(String lessonId) async {
+    final s = widget.s;
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.t('ad_unlock_title')),
+        content: Text(s.t('ad_unlock_body')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('later'),
+            child: Text(s.t('ad_later')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('pro'),
+            child: Text(s.t('pro')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop('ad'),
+            child: Text(s.t('ad_watch')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || choice == null || choice == 'later') return;
+    if (choice == 'pro') {
+      _paywall();
+      return;
+    }
+    // Reward granted only on the SDK reward callback, never on show.
+    var earned = false;
+    final shown = await FullScreenAds.showRewarded(
+      onEarned: () {
+        earned = true;
+        _saveAdUnlock(lessonId);
+      },
+    );
+    if (!mounted) return;
+    if (!shown || !earned) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('ad_not_ready'))),
+      );
+      return;
+    }
+    final u = await _loadAdUnlocked();
+    if (mounted) setState(() => _adUnlocked = u);
   }
 
   /// Back from a section or topic returns to the first section.
@@ -408,12 +487,22 @@ class _StudyTabState extends State<StudyTab> {
       );
       for (var i = 0; i < p.lessons.length; i++) {
         final l = p.lessons[i];
-        if (!Money.unlocked && i >= Money.freeLessonsFor(p.id)) {
+        if (!Money.unlocked &&
+            i >= Money.freeLessonsFor(p.id) &&
+            !_adUnlocked.contains('${p.id}_$i')) {
           children.add(
-            _lockedCard(
-              theme,
-              s.a('${i + 1}. ${ar ? l.titleAr : l.titleEn}'),
-              s.t('pro_locked'),
+            Card(
+              child: ListTile(
+                leading: CircleAvatar(
+                  backgroundColor: theme.colorScheme.onSurface.withValues(
+                    alpha: 0.08,
+                  ),
+                  child: const Icon(Icons.lock_outline),
+                ),
+                title: Text(s.a('${i + 1}. ${ar ? l.titleAr : l.titleEn}')),
+                subtitle: Text(s.t('pro_locked')),
+                onTap: () => _offerLessonUnlock('${p.id}_$i'),
+              ),
             ),
           );
           continue;

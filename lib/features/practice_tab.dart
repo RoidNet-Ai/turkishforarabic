@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import '../core/back.dart';
 import '../core/data.dart';
 import '../core/logic.dart';
+import '../core/ads/fullscreen_ads.dart';
+import '../core/ads/native_ad_card.dart';
 import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -205,6 +207,11 @@ class _PracticeTabState extends State<PracticeTab> {
     typed.clear();
     setState(() {});
     _speakPrompt();
+    if (qi >= qs.length) {
+      // Natural break: the practice round just finished and the score
+      // card is up. Policy-capped interstitial.
+      FullScreenAds.maybeShowInterstitial();
+    }
   }
 
   Widget choiceButton(
@@ -515,6 +522,7 @@ class _PracticeTabState extends State<PracticeTab> {
             child: Text(s.t('check')),
           ),
         ],
+        NativeAdCard(label: s.t('ad_label')),
         if (answered) ...[
           const SizedBox(height: 12),
           Text(

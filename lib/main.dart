@@ -4,12 +4,21 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 
+import 'core/ads/fullscreen_ads.dart';
 import 'core/config.dart';
 import 'core/money.dart';
 import 'core/store.dart';
 import 'core/tts.dart';
 import 'features/home_page.dart';
 import 'features/onboarding_page.dart';
+
+class _AdLifecycle extends WidgetsBindingObserver {
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused) FullScreenAds.onAppPaused();
+    if (state == AppLifecycleState.resumed) FullScreenAds.onAppResumed();
+  }
+}
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,6 +28,9 @@ Future<void> main() async {
   if (!Money.disabled) await MobileAds.instance.initialize();
   Tts.rate = store.speechRate;
   await Reminders.refresh(store.prefs);
+  FullScreenAds.markLaunchSeen();
+  FullScreenAds.preloadInterstitial();
+  WidgetsBinding.instance.addObserver(_AdLifecycle());
   runApp(TurkishForArabic(store: store));
 }
 
