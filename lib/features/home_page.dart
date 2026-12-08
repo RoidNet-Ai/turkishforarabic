@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/back.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import 'ad_bar.dart';
@@ -20,6 +21,23 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   late int tab = widget.initialTab;
+  final _exit = DoubleBackExit();
+
+  @override
+  void dispose() {
+    _exit.dispose();
+    super.dispose();
+  }
+
+  void _back() {
+    if (BackGuard.handle()) return;
+    if (tab != 0) {
+      setState(() => tab = 0);
+      return;
+    }
+    _exit.press(context, s.t('back_again'));
+  }
+
   S get s => S(widget.store.locale);
   void refresh() => setState(() {});
 
@@ -35,40 +53,46 @@ class _HomePageState extends State<HomePage> {
     ];
     return Directionality(
       textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
-      child: Scaffold(
-        appBar: AppBar(title: Text(s.t('app_name'))),
-        body: SafeArea(child: pages[tab]),
-        bottomNavigationBar: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const AdBar(),
-            NavigationBar(
-              selectedIndex: tab,
-              onDestinationSelected: (v) => setState(() => tab = v),
-              destinations: [
-                NavigationDestination(
-                  icon: const Icon(Icons.school),
-                  label: s.t('tab_learn'),
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.quiz),
-                  label: s.t('tab_practice'),
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.insights),
-                  label: s.t('tab_stats'),
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.menu_book),
-                  label: s.t('tab_info'),
-                ),
-                NavigationDestination(
-                  icon: const Icon(Icons.settings),
-                  label: s.t('tab_settings'),
-                ),
-              ],
-            ),
-          ],
+      child: PopScope(
+        canPop: false,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _back();
+        },
+        child: Scaffold(
+          appBar: AppBar(title: Text(s.t('app_name'))),
+          body: SafeArea(child: pages[tab]),
+          bottomNavigationBar: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const AdBar(),
+              NavigationBar(
+                selectedIndex: tab,
+                onDestinationSelected: (v) => setState(() => tab = v),
+                destinations: [
+                  NavigationDestination(
+                    icon: const Icon(Icons.school),
+                    label: s.t('tab_learn'),
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.quiz),
+                    label: s.t('tab_practice'),
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.insights),
+                    label: s.t('tab_stats'),
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.menu_book),
+                    label: s.t('tab_info'),
+                  ),
+                  NavigationDestination(
+                    icon: const Icon(Icons.settings),
+                    label: s.t('tab_settings'),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

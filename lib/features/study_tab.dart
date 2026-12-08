@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/back.dart';
 import '../core/data.dart';
 import '../core/data_plus.dart';
 import '../core/logic.dart';
@@ -22,6 +23,28 @@ class StudyTab extends StatefulWidget {
 class _StudyTabState extends State<StudyTab> {
   int section = 0; // 0 sounds, 1 lessons, 2 dialogues, 3 words
   String? topic;
+  @override
+  void initState() {
+    super.initState();
+    BackGuard.add(_onBack);
+  }
+
+  /// Back from a section or topic returns to the first section.
+  bool _onBack() {
+    if (section == 0 && topic == null) return false;
+    setState(() {
+      section = 0;
+      topic = null;
+    });
+    return true;
+  }
+
+  @override
+  void dispose() {
+    BackGuard.remove(_onBack);
+    super.dispose();
+  }
+
   S get s => widget.s;
   bool get ar => s.rtl;
   Pack get pack =>

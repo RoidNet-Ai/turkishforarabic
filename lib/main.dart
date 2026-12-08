@@ -66,9 +66,11 @@ class TurkishForArabic extends StatelessWidget {
             .copyWith(textScaler: TextScaler.linear(store.textScale)),
         child: child!,
       ),
-      home: home ?? (store.onboarded
-          ? HomePage(store: store)
-          : OnboardingPage(store: store)),
+      home:
+          home ??
+          (store.onboarded
+              ? HomePage(store: store)
+              : OnboardingPage(store: store)),
     ),
   );
 }

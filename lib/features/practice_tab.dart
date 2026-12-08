@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/back.dart';
 import '../core/data.dart';
 import '../core/logic.dart';
 import '../core/money.dart';
@@ -64,7 +65,28 @@ class _PracticeTabState extends State<PracticeTab> {
   final wrongQs = <_Q>[];
 
   @override
+  void initState() {
+    super.initState();
+    BackGuard.add(_onBack);
+  }
+
+  /// Back inside a round (or its result) returns to the mode list.
+  bool _onBack() {
+    if (qs.isEmpty) return false;
+    setState(() {
+      qs = [];
+      qi = 0;
+      answered = false;
+      picked = null;
+      mock = false;
+      wrongQs.clear();
+    });
+    return true;
+  }
+
+  @override
   void dispose() {
+    BackGuard.remove(_onBack);
     typed.dispose();
     super.dispose();
   }

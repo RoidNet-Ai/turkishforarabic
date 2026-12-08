@@ -28,55 +28,68 @@ Package _pkg(PackageType t, String id, double price, String ps) => Package(
   PresentedOfferingContext('default', null, null),
 );
 
-
 void main() {
   for (final lang in ['ar', 'en']) {
     for (final dark in [false, true]) {
-      testWidgets('paywall $lang dark=$dark',
-          skip: Platform.environment['PAYWALL_SHOTS'] == null, (tester) async {
-        final sdk = Platform.environment['FLUTTER_ROOT']!;
-        await _font('MaterialIcons', [
-          '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
-        ]);
-        await _font('Oxygen', [
-          'assets/fonts/oxygen/Oxygen-Bold.ttf',
-          'assets/fonts/oxygen/Oxygen-Regular.ttf',
-        ]);
-        await _font('Almarai', [
-          'assets/fonts/almarai/Almarai-Bold.ttf',
-          'assets/fonts/almarai/Almarai-Regular.ttf',
-        ]);
-        tester.view.physicalSize = const Size(1080, 2200);
-        tester.view.devicePixelRatio = 3;
-        addTearDown(tester.view.reset);
-        SharedPreferences.setMockInitialValues({
-          'locale': lang,
-          'theme_mode': dark ? 'dark' : 'light',
-        });
-        final store = await Store.open();
-        final off = Offering('default', 'x', const <String, Object>{}, [
-          _pkg(PackageType.weekly, 'w', 1.99, r'$1.99'),
-          _pkg(PackageType.monthly, 'm', 4.99, r'$4.99'),
-          _pkg(PackageType.annual, 'a', 19.99, r'$19.99'),
-          _pkg(PackageType.lifetime, 'l', 39.99, r'$39.99'),
-        ]);
-        final key = GlobalKey();
-        await tester.pumpWidget(RepaintBoundary(
-          key: key,
-          child: TurkishForArabic(store: store, home: PaywallPage(store: store, s: S(lang), previewOffering: off)),
-        ));
-        for (var i = 0; i < 6; i++) {
-          await tester.pump(const Duration(milliseconds: 300));
-        }
-        await tester.runAsync(() async {
-          final b = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
-          final img = await b.toImage(pixelRatio: 1);
-          final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
-          File('build/pw/${lang}_${dark ? 'dark' : 'light'}.png')
-            ..createSync(recursive: true)
-            ..writeAsBytesSync(bytes!.buffer.asUint8List());
-        });
-      });
+      testWidgets(
+        'paywall $lang dark=$dark',
+        skip: Platform.environment['PAYWALL_SHOTS'] == null,
+        (tester) async {
+          final sdk = Platform.environment['FLUTTER_ROOT']!;
+          await _font('MaterialIcons', [
+            '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+          ]);
+          await _font('Oxygen', [
+            'assets/fonts/oxygen/Oxygen-Bold.ttf',
+            'assets/fonts/oxygen/Oxygen-Regular.ttf',
+          ]);
+          await _font('Almarai', [
+            'assets/fonts/almarai/Almarai-Bold.ttf',
+            'assets/fonts/almarai/Almarai-Regular.ttf',
+          ]);
+          tester.view.physicalSize = const Size(1080, 2200);
+          tester.view.devicePixelRatio = 3;
+          addTearDown(tester.view.reset);
+          SharedPreferences.setMockInitialValues({
+            'locale': lang,
+            'theme_mode': dark ? 'dark' : 'light',
+          });
+          final store = await Store.open();
+          final off = Offering('default', 'x', const <String, Object>{}, [
+            _pkg(PackageType.weekly, 'w', 1.99, r'$1.99'),
+            _pkg(PackageType.monthly, 'm', 4.99, r'$4.99'),
+            _pkg(PackageType.annual, 'a', 19.99, r'$19.99'),
+            _pkg(PackageType.lifetime, 'l', 39.99, r'$39.99'),
+          ]);
+          final key = GlobalKey();
+          await tester.pumpWidget(
+            RepaintBoundary(
+              key: key,
+              child: TurkishForArabic(
+                store: store,
+                home: PaywallPage(
+                  store: store,
+                  s: S(lang),
+                  previewOffering: off,
+                ),
+              ),
+            ),
+          );
+          for (var i = 0; i < 6; i++) {
+            await tester.pump(const Duration(milliseconds: 300));
+          }
+          await tester.runAsync(() async {
+            final b =
+                key.currentContext!.findRenderObject()!
+                    as RenderRepaintBoundary;
+            final img = await b.toImage(pixelRatio: 1);
+            final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
+            File('build/pw/${lang}_${dark ? 'dark' : 'light'}.png')
+              ..createSync(recursive: true)
+              ..writeAsBytesSync(bytes!.buffer.asUint8List());
+          });
+        },
+      );
     }
   }
 }

@@ -1,5 +1,6 @@
 /// Strings added in the 1.1 overhaul. They override older keys of the same name.
 const moreEn = {
+  'back_again': 'Press back again to exit',
   'mode5': 'Mock test: 30 mixed questions with a level',
   'mock_v0':
       'Level: beginner. Review the lessons and flashcards, then try again.',
@@ -153,6 +154,7 @@ const moreEn = {
 };
 
 const moreAr = {
+  'back_again': 'اضغط رجوع مرة أخرى للخروج',
   'mode5': 'اختبار تجريبي: 30 سؤالاً متنوعاً مع تحديد المستوى',
   'mock_v0': 'المستوى: مبتدئ. راجع الدروس والبطاقات ثم أعد المحاولة.',
   'mock_v1': 'المستوى: A1. تعرف الأساسيات. واصل التدرّب على الكلمات واللواحق.',
