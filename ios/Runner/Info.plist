@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>$(ADMOB_APPLICATION_ID)</string>
 	<key>CFBundleName</key>
 	<string>Learn Turkish</string>
 	<key>CFBundlePackageType</key>
