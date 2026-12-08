@@ -28,7 +28,7 @@ android {
         }
     }
     namespace = "com.roidnet.turkishforarabic"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
