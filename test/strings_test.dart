@@ -11,9 +11,8 @@ void main() {
       }
     }
   });
-  test('app name is identical across locales', () {
-    for (final l in kLocales) {
-      expect(S(l).t('app_name'), S('en').t('app_name'));
-    }
+  test('app name matches the store title in every locale', () {
+    expect(S('en').t('app_name'), 'Turkish for Arabic Speakers');
+    expect(S('ar').t('app_name'), 'تعلم التركية للعرب من الصفر');
   });
 }
