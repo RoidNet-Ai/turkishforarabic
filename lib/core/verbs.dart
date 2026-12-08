@@ -151,4 +151,4 @@ const verbs = <Verb>[
 ];
 
 /// Number of verbs open to free users.
-const freeVerbs = 4;
+const freeVerbs = 8;

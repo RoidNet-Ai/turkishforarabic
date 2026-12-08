@@ -27,7 +27,7 @@ class Money {
   static const freeDialogues = 3;
   static int freeLessonsFor(String packId) => packId == 'tr3' ? 2 : freeLessons;
   static int freeDialoguesFor(String packId) =>
-      packId == 'tr3' ? 1 : freeDialogues;
+      packId == 'tr3' ? 3 : freeDialogues;
   static const discountOfferingId = 'discount';
   static const _proKey = 'is_pro';
 
