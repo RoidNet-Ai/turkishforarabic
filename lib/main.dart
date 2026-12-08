@@ -50,7 +50,6 @@ Future<void> main() async {
   }
   Tts.rate = store.speechRate;
   await Reminders.refresh(store.prefs);
-  FullScreenAds.markLaunchSeen();
   FullScreenAds.preloadInterstitial();
   WidgetsBinding.instance.addObserver(_AdLifecycle());
   runApp(TurkishForArabic(store: store));
