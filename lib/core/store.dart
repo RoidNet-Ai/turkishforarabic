@@ -7,6 +7,7 @@ import 'config.dart';
 class Store extends ChangeNotifier {
   Store(this._p);
   final SharedPreferences _p;
+  SharedPreferences get prefs => _p;
   static Future<Store> open() async =>
       Store(await SharedPreferences.getInstance());
 

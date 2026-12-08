@@ -1,6 +1,12 @@
 /// Strings added in the 1.1 overhaul. They override older keys of the same name.
 const moreEn = {
   'set_help': 'Help and community',
+  'set_reminder': 'Daily reminder',
+  'rem_daily': 'Remind me to study every day',
+  'rem_time': 'Reminder time',
+  'rem_title': 'Time for Turkish',
+  'rem_body': 'A few minutes today keeps your streak alive.',
+  'rem_denied': 'Allow notifications in system settings to get reminders.',
   'rate_app': 'Rate the app',
   'feedback': 'Send feedback',
   'share_app': 'Share the app',
@@ -165,6 +171,12 @@ const moreEn = {
 
 const moreAr = {
   'set_help': 'المساعدة والمجتمع',
+  'set_reminder': 'التذكير اليومي',
+  'rem_daily': 'ذكّرني بالدراسة كل يوم',
+  'rem_time': 'وقت التذكير',
+  'rem_title': 'وقت التركية',
+  'rem_body': 'بضع دقائق اليوم تحافظ على استمراريتك.',
+  'rem_denied': 'اسمح بالإشعارات من إعدادات النظام لتصلك التذكيرات.',
   'rate_app': 'قيّم التطبيق',
   'feedback': 'أرسل ملاحظاتك',
   'share_app': 'شارك التطبيق',

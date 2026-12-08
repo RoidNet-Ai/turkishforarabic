@@ -1,3 +1,5 @@
+import 'core/reminders/reminders.dart';
+
 import 'package:material_ui/material_ui.dart';
 
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -16,6 +18,7 @@ Future<void> main() async {
   // Ads do not depend on the store keys: free users see the banner.
   if (!Money.disabled) await MobileAds.instance.initialize();
   Tts.rate = store.speechRate;
+  await Reminders.refresh(store.prefs);
   runApp(TurkishForArabic(store: store));
 }
 

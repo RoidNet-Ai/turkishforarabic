@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/calc.dart';
+import '../core/reminders/reminders.dart';
+
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:in_app_review/in_app_review.dart';
 import 'package:share_plus/share_plus.dart';
@@ -180,6 +183,8 @@ class _SettingsTabState extends State<SettingsTab> {
               ),
           ],
         ),
+        _h('set_reminder'),
+        _ReminderTile(store: store, s: s),
         _h('set_appearance'),
         SegmentedButton<String>(
           showSelectedIcon: false,
@@ -371,6 +376,82 @@ class _SettingsTabState extends State<SettingsTab> {
         Text(s.t('version'), style: theme.textTheme.bodySmall),
         const SizedBox(height: 16),
       ],
+    );
+  }
+}
+
+class _ReminderTile extends StatefulWidget {
+  const _ReminderTile({required this.store, required this.s});
+  final Store store;
+  final S s;
+  @override
+  State<_ReminderTile> createState() => _ReminderTileState();
+}
+
+class _ReminderTileState extends State<_ReminderTile> {
+  SharedPreferences get _p => widget.store.prefs;
+
+  Future<void> _toggle(bool on) async {
+    final s = widget.s;
+    if (on) {
+      final ok = await Reminders.enable(
+        _p,
+        Reminders.minutes(_p),
+        title: s.t('rem_title'),
+        body: s.t('rem_body'),
+      );
+      if (!ok && mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(s.t('rem_denied'))));
+      }
+    } else {
+      await Reminders.disable(_p);
+    }
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _pick() async {
+    final m = Reminders.minutes(_p);
+    final t = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay(hour: m ~/ 60, minute: m % 60),
+    );
+    if (t == null) return;
+    final mins = t.hour * 60 + t.minute;
+    await _p.setInt('reminder_minutes', mins);
+    if (Reminders.isOn(_p)) {
+      await Reminders.enable(
+        _p,
+        mins,
+        title: widget.s.t('rem_title'),
+        body: widget.s.t('rem_body'),
+      );
+    }
+    if (mounted) setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final on = Reminders.isOn(_p);
+    final m = Reminders.minutes(_p);
+    final time = TimeOfDay(hour: m ~/ 60, minute: m % 60).format(context);
+    return Card(
+      child: Column(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.notifications_active_outlined),
+            title: Text(widget.s.t('rem_daily')),
+            value: on,
+            onChanged: _toggle,
+          ),
+          ListTile(
+            leading: const Icon(Icons.schedule_rounded),
+            title: Text(widget.s.t('rem_time')),
+            trailing: Text(time, textDirection: TextDirection.ltr),
+            onTap: _pick,
+          ),
+        ],
+      ),
     );
   }
 }

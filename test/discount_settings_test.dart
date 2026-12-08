@@ -97,6 +97,9 @@ void main() {
     await t.tap(find.text('Settings'));
     await t.pumpAndSettle();
     for (final txt in [
+      'Daily reminder',
+      'Remind me to study every day',
+      'Reminder time',
       'Rate the app',
       'Send feedback',
       'Share the app',
@@ -107,5 +110,21 @@ void main() {
     ]) {
       expect(find.text(txt), findsWidgets, reason: txt);
     }
+  });
+
+  testWidgets('daily reminder: time picker saves the chosen time', (t) async {
+    SharedPreferences.setMockInitialValues({'onboarded': true});
+    Tts.disabled = true;
+    final store = await Store.open();
+    await t.pumpWidget(TurkishForArabic(store: store));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Settings'));
+    await t.pumpAndSettle();
+    expect(store.prefs.getInt('reminder_minutes'), isNull);
+    await t.tap(find.text('Reminder time'));
+    await t.pumpAndSettle();
+    await t.tap(find.text('OK'));
+    await t.pumpAndSettle();
+    expect(store.prefs.getInt('reminder_minutes'), 19 * 60);
   });
 }
