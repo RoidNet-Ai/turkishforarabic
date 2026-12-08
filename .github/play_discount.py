@@ -21,7 +21,7 @@ for rc in bp['regionalConfigs']: rc['price']=sc(rc['price'],ys)
 o=bp['otherRegionsConfig']; o['usdPrice']=sc(o['usdPrice'],ys); o['eurPrice']=sc(o['eurPrice'],ys)
 y['productId']=pid; y['listings'][0]['title']='Pro Yearly (Special Offer)'
 print('YDISC prices',[rc['price'] for rc in bp['regionalConfigs']],o)
-r=s.post(B+'/subscriptions?productId='+pid+'&regionsVersion.version=2025/03',json=y); print('CREATE_SUB',r.status_code,r.text[:500])
+r=s.post(B+'/subscriptions?productId='+pid+'&regionsVersion.version=2026/01',json=y); print('CREATE_SUB',r.status_code,r.text[:500])
 if r.ok:
     r=s.post(B+f'/subscriptions/{pid}/basePlans/yearly:activate',json={}); print('ACTIVATE_SUB',r.status_code,r.text[:300])
 r=s.get(B+'/oneTimeProducts/'+pkg+'.pro_lifetime'); r.raise_for_status(); l=r.json()
@@ -32,6 +32,6 @@ for rc in po['regionalPricingAndAvailabilityConfigs']: rc['price']=sc(rc['price'
 n=po['newRegionsConfig']; n['usdPrice']=sc(n['usdPrice'],ls); n['eurPrice']=sc(n['eurPrice'],ls)
 print('LDISC',[rc['price'] for rc in po['regionalPricingAndAvailabilityConfigs']],n)
 rv=l['regionsVersion']['version']
-r=s.patch(B+f'/oneTimeProducts/{lid}?updateMask=listings,purchaseOptions,taxAndComplianceSettings&allowMissing=true&regionsVersion.version={rv}',json=l); print('CREATE_OTP',r.status_code,r.text[:600])
+r=s.post(B+'/oneTimeProducts:batchUpdate',json={'requests':[{'oneTimeProduct':l,'updateMask':'listings,purchaseOptions','regionsVersion':{'version':rv},'allowMissing':True,'latencyTolerance':'PRODUCT_UPDATE_LATENCY_TOLERANCE_LATENCY_TOLERANT'}]}); print('CREATE_OTP',r.status_code,r.text[:800])
 if r.ok:
     r=s.post(B+f'/oneTimeProducts/{lid}/purchaseOptions:batchUpdateStates',json={'requests':[{'activatePurchaseOptionRequest':{'packageName':pkg,'productId':lid,'purchaseOptionId':'lifetime'}}]}); print('ACTIVATE_OTP',r.status_code,r.text[:300])
