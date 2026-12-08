@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:turkishforarabic/features/widgets.dart';
 
 double _lum(Color c) {
-  double f(double v) => v <= 0.03928 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4).toDouble();
+  double f(double v) =>
+      v <= 0.03928 ? v / 12.92 : pow((v + 0.055) / 1.055, 2.4).toDouble();
   return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
 }
 
@@ -35,10 +36,16 @@ void main() {
   });
 
   test('white text on the green and orange chips reaches 4.5:1', () {
-    expect(ratio(const Color(0xFFFFFFFF), const Color(0xFF1B7340)), greaterThanOrEqualTo(4.5));
+    expect(
+      ratio(const Color(0xFFFFFFFF), const Color(0xFF1B7340)),
+      greaterThanOrEqualTo(4.5),
+    );
   });
 
   test('white text on the Best value chip reaches 4.5:1', () {
-    expect(ratio(const Color(0xFFFFFFFF), const Color(0xFFB45309)), greaterThanOrEqualTo(4.5));
+    expect(
+      ratio(const Color(0xFFFFFFFF), const Color(0xFFB45309)),
+      greaterThanOrEqualTo(4.5),
+    );
   });
 }

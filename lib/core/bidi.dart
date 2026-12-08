@@ -12,6 +12,6 @@ final _arabic = RegExp('[\u0600-\u06FF]');
 String isolate(String text) => !_arabic.hasMatch(text)
     ? text
     : text.replaceAllMapped(_run, (m) {
-  final g = m[0]!;
-  return g.startsWith('\u2066') ? g : '\u2066$g\u2069';
-});
+        final g = m[0]!;
+        return g.startsWith('\u2066') ? g : '\u2066$g\u2069';
+      });

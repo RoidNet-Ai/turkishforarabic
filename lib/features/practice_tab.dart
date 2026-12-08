@@ -61,6 +61,7 @@ class _PracticeTabState extends State<PracticeTab> {
   bool answered = false, lastOk = false;
   String? picked;
   bool mock = false;
+  final wrongQs = <_Q>[];
 
   @override
   void dispose() {
@@ -75,6 +76,7 @@ class _PracticeTabState extends State<PracticeTab> {
     final p = pack;
     List<int> sample(int n, int len) =>
         ([for (var i = 0; i < len; i++) i]..shuffle(rnd)).take(n).toList();
+    wrongQs.clear();
     final list = <_Q>[
       for (final i in sample(12, p.words.length))
         _Q(i, 0, options(p, i, mean, rnd)),
@@ -94,7 +96,31 @@ class _PracticeTabState extends State<PracticeTab> {
     _speakPrompt();
   }
 
+  String get _roundKey => 'rounds_${today(DateTime.now())}';
+
+  void startRetry() {
+    if (!Money.unlocked) {
+      showPaywallWithDiscount(context, st, s);
+      return;
+    }
+    qs = [for (final q in wrongQs) _Q(q.item, q.skill, q.opts)];
+    wrongQs.clear();
+    qi = 0;
+    right = 0;
+    answered = false;
+    picked = null;
+    typed.clear();
+    setState(() {});
+    _speakPrompt();
+  }
+
   void start(int sk) {
+    if (!Money.unlocked && st.d(_roundKey, 0) >= Money.freeRoundsPerDay) {
+      showPaywallWithDiscount(context, st, s);
+      return;
+    }
+    if (!Money.unlocked) st.setD(_roundKey, st.d(_roundKey, 0) + 1);
+    wrongQs.clear();
     mock = false;
     final p = pack;
     final n = st.d('roundn', 10).toInt();
@@ -138,7 +164,11 @@ class _PracticeTabState extends State<PracticeTab> {
     final day = today(DateTime.now());
     await record(st, pack.id, q.item, q.skill, ok, day);
     await st.addActivity(day);
-    if (ok) right++;
+    if (ok) {
+      right++;
+    } else {
+      wrongQs.add(q);
+    }
     if (q.skill == 1 || q.skill == 2) Tts.speak(pack.words[q.item].t);
     answered = true;
     lastOk = ok;
@@ -183,7 +213,8 @@ class _PracticeTabState extends State<PracticeTab> {
             borderRadius: BorderRadius.circular(16),
           ),
           disabledForegroundColor:
-              color ?? Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.75),
+              color ??
+              Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.75),
         ),
         child: Text(
           label,
@@ -260,6 +291,17 @@ class _PracticeTabState extends State<PracticeTab> {
                         s.f('score', {'r': '$right', 'n': '${qs.length}'}),
                         style: theme.textTheme.headlineSmall,
                       ),
+              ),
+            ),
+          if (done && wrongQs.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: OutlinedButton.icon(
+                onPressed: startRetry,
+                icon: Icon(
+                  Money.unlocked ? Icons.replay_rounded : Icons.lock_outline,
+                ),
+                label: Text(s.f('retry_wrong', {'n': '${wrongQs.length}'})),
               ),
             ),
           Text(s.t('topic'), style: theme.textTheme.titleMedium),

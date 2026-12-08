@@ -77,9 +77,8 @@ class _SettingsTabState extends State<SettingsTab> {
     await store.resetProgress();
     widget.onChanged();
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(s.t('reset_done'))));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(s.t('reset_done'))));
   }
 
   @override
@@ -112,7 +111,9 @@ class _SettingsTabState extends State<SettingsTab> {
                 final ok = await Money.restore(store);
                 if (!context.mounted) return;
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text(s.t(ok ? 'pro_restored' : 'pro_none'))),
+                  SnackBar(
+                    content: Text(s.t(ok ? 'pro_restored' : 'pro_none')),
+                  ),
                 );
               },
               child: Text(s.t('pro_restore')),

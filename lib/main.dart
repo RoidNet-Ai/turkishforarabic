@@ -59,9 +59,8 @@ class TurkishForArabic extends StatelessWidget {
         _ => ThemeMode.system,
       },
       builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(
-          context,
-        ).copyWith(textScaler: TextScaler.linear(store.textScale)),
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(store.textScale)),
         child: child!,
       ),
       home: store.onboarded

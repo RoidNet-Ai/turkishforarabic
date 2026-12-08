@@ -359,9 +359,7 @@ class _StudyTabState extends State<StudyTab> {
                       textDirection: TextDirection.ltr,
                     ),
                     title: Text(s.a(ar ? l.ar : l.en)),
-                    subtitle: Text(
-                      s.a('${l.ex} · ${ar ? l.exAr : l.exEn}'),
-                    ),
+                    subtitle: Text(s.a('${l.ex} · ${ar ? l.exAr : l.exEn}')),
                     trailing: SpeakButton(l.ex),
                     isThreeLine: true,
                     onTap: () => Tts.speak(l.ex),

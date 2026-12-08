@@ -22,6 +22,7 @@ class Money {
   static const proLifetime = '$productPrefix.pro_lifetime';
 
   /// Free tier: first lessons and dialogues of each course; the rest need Pro.
+  static const freeRoundsPerDay = 3;
   static const freeLessons = 5;
   static const freeDialogues = 3;
   static int freeLessonsFor(String packId) => packId == 'tr3' ? 2 : freeLessons;

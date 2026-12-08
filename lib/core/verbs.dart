@@ -67,14 +67,7 @@ List<String> present(Verb v) {
   }
   final plain = v.ye || (_endsVowel(base) && v.soft == null && base == v.stem);
   final b = plain ? '${base}yor' : '$base${vowel}yor';
-  return [
-    '${b}um',
-    '${b}sun',
-    b,
-    '${b}uz',
-    '${b}sunuz',
-    '${b}lar',
-  ];
+  return ['${b}um', '${b}sun', b, '${b}uz', '${b}sunuz', '${b}lar'];
 }
 
 /// Past (-di): gel -> geldim.

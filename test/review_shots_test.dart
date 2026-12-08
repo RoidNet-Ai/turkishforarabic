@@ -50,7 +50,10 @@ void main() {
       final store = await Store.open();
       final key = GlobalKey();
       await tester.pumpWidget(
-        RepaintBoundary(key: key, child: TurkishForArabic(store: store)),
+        RepaintBoundary(
+          key: key,
+          child: TurkishForArabic(store: store),
+        ),
       );
       Future<void> settle() async {
         for (var i = 0; i < 6; i++) {
@@ -61,7 +64,8 @@ void main() {
       Future<void> shoot(String name) async {
         await settle();
         await tester.runAsync(() async {
-          final b = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+          final b =
+              key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
           final img = await b.toImage(pixelRatio: 1);
           final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
           File('build/review/$pre$name.png')
@@ -86,7 +90,12 @@ void main() {
       await shoot('5_lesson');
       await tester.tap(find.byIcon(Icons.quiz));
       await shoot('6_practice');
-      await tester.tap(find.descendant(of: find.byType(Card), matching: find.byType(InkWell)).first, warnIfMissed: false);
+      await tester.tap(
+        find
+            .descendant(of: find.byType(Card), matching: find.byType(InkWell))
+            .first,
+        warnIfMissed: false,
+      );
       await settle();
       final opt = find.byType(OutlinedButton);
       if (opt.evaluate().isNotEmpty) {

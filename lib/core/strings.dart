@@ -22,7 +22,9 @@ class S {
       final x = '$b';
       s = s.replaceAll(
         '{$a}',
-        rtl && RegExp('[A-Za-zÇĞİÖŞÜçğıöşü]').hasMatch(x) ? '\u2066$x\u2069' : x,
+        rtl && RegExp('[A-Za-zÇĞİÖŞÜçğıöşü]').hasMatch(x)
+            ? '\u2066$x\u2069'
+            : x,
       );
     });
     return rtl ? isolate(s) : s;

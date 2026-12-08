@@ -80,7 +80,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
         Text(
           s.t('ob${i + 1}_t'),
           textAlign: TextAlign.center,
-          style: t.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+          style: t.textTheme.headlineSmall?.copyWith(
+            fontWeight: FontWeight.w800,
+          ),
         ),
         const SizedBox(height: 12),
         Text(

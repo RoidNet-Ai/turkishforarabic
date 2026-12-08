@@ -13,7 +13,12 @@ void main() {
   test('placeholders are filled in every locale', () {
     for (final l in kLocales) {
       final s = S(l);
-      for (final k in ['hero_lessons', 'streak_days', 'goal_today', 'n_words']) {
+      for (final k in [
+        'hero_lessons',
+        'streak_days',
+        'goal_today',
+        'n_words',
+      ]) {
         final out = s.f(k, {'done': 3, 'total': 16, 'n': 5, 'g': 10});
         expect(out.contains('{'), false, reason: '$l $k: $out');
       }
@@ -78,7 +83,10 @@ void main() {
   });
 
   testWidgets('settings: theme, text size and reset progress', (tester) async {
-    SharedPreferences.setMockInitialValues({'onboarded': true, 'b_tr_0_0': 2.0});
+    SharedPreferences.setMockInitialValues({
+      'onboarded': true,
+      'b_tr_0_0': 2.0,
+    });
     Tts.disabled = true;
     final store = await Store.open();
     await tester.pumpWidget(TurkishForArabic(store: store));

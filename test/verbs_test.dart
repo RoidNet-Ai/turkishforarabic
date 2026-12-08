@@ -5,7 +5,14 @@ Verb v(String inf) => verbs.firstWhere((x) => x.inf == inf);
 
 void main() {
   test('present continuous', () {
-    expect(present(v('gelmek')), ['geliyorum', 'geliyorsun', 'geliyor', 'geliyoruz', 'geliyorsunuz', 'geliyorlar']);
+    expect(present(v('gelmek')), [
+      'geliyorum',
+      'geliyorsun',
+      'geliyor',
+      'geliyoruz',
+      'geliyorsunuz',
+      'geliyorlar',
+    ]);
     expect(present(v('okumak'))[0], 'okuyorum');
     expect(present(v('başlamak'))[0], 'başlıyorum');
     expect(present(v('istemek'))[0], 'istiyorum');
@@ -16,7 +23,14 @@ void main() {
     expect(present(v('yapmak'))[3], 'yapıyoruz');
   });
   test('past', () {
-    expect(past(v('gelmek')), ['geldim', 'geldin', 'geldi', 'geldik', 'geldiniz', 'geldiler']);
+    expect(past(v('gelmek')), [
+      'geldim',
+      'geldin',
+      'geldi',
+      'geldik',
+      'geldiniz',
+      'geldiler',
+    ]);
     expect(past(v('gitmek'))[0], 'gittim');
     expect(past(v('yapmak'))[4], 'yaptınız');
     expect(past(v('görmek'))[0], 'gördüm');
@@ -25,7 +39,14 @@ void main() {
     expect(past(v('çalışmak'))[0], 'çalıştım');
   });
   test('future', () {
-    expect(future(v('gelmek')), ['geleceğim', 'geleceksin', 'gelecek', 'geleceğiz', 'geleceksiniz', 'gelecekler']);
+    expect(future(v('gelmek')), [
+      'geleceğim',
+      'geleceksin',
+      'gelecek',
+      'geleceğiz',
+      'geleceksiniz',
+      'gelecekler',
+    ]);
     expect(future(v('yapmak'))[0], 'yapacağım');
     expect(future(v('gitmek'))[0], 'gideceğim');
     expect(future(v('okumak'))[0], 'okuyacağım');
@@ -34,7 +55,14 @@ void main() {
     expect(future(v('istemek'))[3], 'isteyeceğiz');
   });
   test('aorist', () {
-    expect(aorist(v('gelmek')), ['gelirim', 'gelirsin', 'gelir', 'geliriz', 'gelirsiniz', 'gelirler']);
+    expect(aorist(v('gelmek')), [
+      'gelirim',
+      'gelirsin',
+      'gelir',
+      'geliriz',
+      'gelirsiniz',
+      'gelirler',
+    ]);
     expect(aorist(v('yapmak'))[0], 'yaparım');
     expect(aorist(v('okumak'))[0], 'okurum');
     expect(aorist(v('gitmek'))[2], 'gider');

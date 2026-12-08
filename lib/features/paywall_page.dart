@@ -3,6 +3,7 @@ import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 
 import '../core/data_plus.dart' show freePhraseTopics;
 import '../core/money.dart';
+import '../core/verbs.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 import 'widgets.dart';
@@ -67,8 +68,9 @@ class _PaywallPageState extends State<PaywallPage> {
 
   List<Package> _sorted(Offering? o) => [...?o?.availablePackages]
     ..sort(
-      (a, b) =>
-          _order.indexOf(a.packageType).compareTo(_order.indexOf(b.packageType)),
+      (a, b) => _order
+          .indexOf(a.packageType)
+          .compareTo(_order.indexOf(b.packageType)),
     );
 
   String _label(Package p) => switch (p.packageType) {
@@ -79,9 +81,9 @@ class _PaywallPageState extends State<PaywallPage> {
     _ => p.storeProduct.title,
   };
 
-  void _snack(String k) => ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(s.t(k))));
+  void _snack(String k) =>
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(s.t(k))));
 
   Future<void> _buy(Package p) async {
     setState(() => _busy = true);
@@ -152,8 +154,22 @@ class _PaywallPageState extends State<PaywallPage> {
         s.f('pw_free3', {'n': '${Money.freeDialogues}'}),
         s.t('pw_pro3'),
       ],
-      [s.t('pw_r4'), s.f('pw_free4', {'n': '$freePhraseTopics'}), s.t('pw_pro4')],
-      [s.t('pw_r5'), s.t('pw_free5'), s.t('pw_pro5')],
+      [
+        s.t('pw_r4'),
+        s.f('pw_free4', {'n': '$freePhraseTopics'}),
+        s.t('pw_pro4'),
+      ],
+      [
+        s.t('pw_r5'),
+        s.f('pw_free5', {'n': '${Money.freeRoundsPerDay}'}),
+        s.t('pw_pro5'),
+      ],
+      [
+        s.t('pw_r7'),
+        s.f('pw_free7', {'n': '$freeVerbs'}),
+        s.t('pw_pro7'),
+      ],
+      [s.t('pw_r8'), s.t('pw_free8'), s.t('pw_pro8')],
       [s.t('pw_r6'), s.t('pw_free6'), s.t('pw_pro6')],
     ];
     TextStyle head(Color c) =>
@@ -239,7 +255,9 @@ class _PaywallPageState extends State<PaywallPage> {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
-            color: sel ? theme.colorScheme.primary.withValues(alpha: 0.08) : null,
+            color: sel
+                ? theme.colorScheme.primary.withValues(alpha: 0.08)
+                : null,
             border: Border.all(
               color: sel
                   ? theme.colorScheme.primary
@@ -251,7 +269,9 @@ class _PaywallPageState extends State<PaywallPage> {
             children: [
               Icon(
                 sel ? Icons.radio_button_checked : Icons.radio_button_off,
-                color: sel ? theme.colorScheme.primary : theme.colorScheme.outline,
+                color: sel
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.outline,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -286,7 +306,10 @@ class _PaywallPageState extends State<PaywallPage> {
               Text(
                 p.storeProduct.priceString,
                 textDirection: TextDirection.ltr,
-                style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w800,
+                  fontSize: 16,
+                ),
               ),
             ],
           ),
@@ -342,7 +365,11 @@ class _PaywallPageState extends State<PaywallPage> {
                 gradient: const LinearGradient(
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
-                  colors: [Color(0xFF6B0F37), Color(0xFFAD1457), Color(0xFFD0457F)],
+                  colors: [
+                    Color(0xFF6B0F37),
+                    Color(0xFFAD1457),
+                    Color(0xFFD0457F),
+                  ],
                 ),
               ),
               child: Column(
@@ -376,6 +403,7 @@ class _PaywallPageState extends State<PaywallPage> {
             _benefit(Icons.forum_rounded, s.t('pw_b3')),
             _benefit(Icons.keyboard_rounded, s.t('pw_b4')),
             _benefit(Icons.auto_awesome_rounded, s.t('pw_b5')),
+            _benefit(Icons.table_chart_rounded, s.t('pw_b6')),
             const SizedBox(height: 12),
             if (!widget.discount) _table(theme),
             const SizedBox(height: 8),

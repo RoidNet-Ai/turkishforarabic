@@ -14,7 +14,8 @@ class Pal {
   static const okDark = Color(0xFF7BD389);
   static const badLight = Color(0xFFB3261E);
   static const badDark = Color(0xFFFFB4AB);
-  static bool _dark(BuildContext c) => Theme.of(c).brightness == Brightness.dark;
+  static bool _dark(BuildContext c) =>
+      Theme.of(c).brightness == Brightness.dark;
   static Color ok(BuildContext c) => _dark(c) ? okDark : okLight;
   static Color bad(BuildContext c) => _dark(c) ? badDark : badLight;
 }
@@ -99,7 +100,12 @@ class TtsNotice extends StatelessWidget {
 
 /// Progress towards today's goal and the streak.
 class GoalCard extends StatelessWidget {
-  const GoalCard({super.key, required this.store, required this.s, required this.day});
+  const GoalCard({
+    super.key,
+    required this.store,
+    required this.s,
+    required this.day,
+  });
   final Store store;
   final S s;
   final int day;

@@ -11,7 +11,12 @@ import 'widgets.dart';
 
 /// Flip-and-listen cards with spaced repetition (skill 4).
 class FlashcardPage extends StatefulWidget {
-  const FlashcardPage({super.key, required this.store, required this.s, this.topic});
+  const FlashcardPage({
+    super.key,
+    required this.store,
+    required this.s,
+    this.topic,
+  });
   final Store store;
   final S s;
   final String? topic;
@@ -22,8 +27,7 @@ class FlashcardPage extends StatefulWidget {
 class _FlashcardPageState extends State<FlashcardPage> {
   Store get st => widget.store;
   S get s => widget.s;
-  Pack get pack =>
-      packs[st.d('pack', 0).toInt().clamp(0, packs.length - 1)];
+  Pack get pack => packs[st.d('pack', 0).toInt().clamp(0, packs.length - 1)];
   late List<int> ids;
   int i = 0, known = 0, again = 0;
   bool flipped = false;
@@ -136,7 +140,11 @@ class _FlashcardPageState extends State<FlashcardPage> {
                     end: Alignment.bottomRight,
                     colors: flipped
                         ? const [Color(0xFF0B5E55), Color(0xFF2E7D6B)]
-                        : const [Color(0xFF6B0F37), Color(0xFFAD1457), Color(0xFFD0457F)],
+                        : const [
+                            Color(0xFF6B0F37),
+                            Color(0xFFAD1457),
+                            Color(0xFFD0457F),
+                          ],
                   ),
                 ),
                 child: Column(
@@ -172,7 +180,10 @@ class _FlashcardPageState extends State<FlashcardPage> {
                       Text(
                         s.a(s.rtl ? w.en : w.ar),
                         textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white70, fontSize: 18),
+                        style: const TextStyle(
+                          color: Colors.white70,
+                          fontSize: 18,
+                        ),
                       ),
                       const SizedBox(height: 12),
                       Tr(w.t, style: const TextStyle(color: Colors.white70)),
