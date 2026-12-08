@@ -86,7 +86,11 @@ class Money {
   }
 
   /// A real discounted offering configured in RevenueCat, or null.
+  @visibleForTesting
+  static Offering? debugDiscount;
+
   static Future<Offering?> discountOffering() async {
+    if (debugDiscount != null) return debugDiscount;
     final o = await offerings();
     final d = o?.all[discountOfferingId];
     return (d != null && d.availablePackages.isNotEmpty) ? d : null;

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../core/config.dart';
+import '../core/config/app_config.dart' as std;
 import '../core/store.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
@@ -36,11 +36,11 @@ class LegalLinks extends StatelessWidget {
     alignment: WrapAlignment.center,
     children: [
       TextButton(
-        onPressed: () => _open(AppConfig.privacyUrl),
+        onPressed: () => _open(std.AppConfig.privacyPolicyUrl),
         child: Text(s.t('privacy_link')),
       ),
       TextButton(
-        onPressed: () => _open(AppConfig.termsUrl),
+        onPressed: () => _open(std.AppConfig.termsOfUseUrl),
         child: Text(s.t('terms_link')),
       ),
     ],

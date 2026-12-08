@@ -20,9 +20,14 @@ class _AdBarState extends State<AdBar> {
   void initState() {
     super.initState();
     if (Platform.environment.containsKey('FLUTTER_TEST')) return;
-    if (!Money.available || Money.pro.value || Money.bannerUnitId.isEmpty) {
-      return;
-    }
+    if (Money.pro.value || Money.bannerUnitId.isEmpty) return;
+    _load();
+  }
+
+  int _tries = 0;
+
+  void _load() {
+    _ad?.dispose();
     _ad = BannerAd(
       adUnitId: Money.bannerUnitId,
       size: AdSize.banner,
@@ -31,7 +36,16 @@ class _AdBarState extends State<AdBar> {
         onAdLoaded: (_) {
           if (mounted) setState(() => _ready = true);
         },
-        onAdFailedToLoad: (a, _) => a.dispose(),
+        onAdFailedToLoad: (a, e) {
+          a.dispose();
+          _ad = null;
+          debugPrint('Banner failed: ${e.code} ${e.message}');
+          if (++_tries <= 4) {
+            Future<void>.delayed(Duration(seconds: 20 * _tries), () {
+              if (mounted && !Money.pro.value) _load();
+            });
+          }
+        },
       ),
     )..load();
   }

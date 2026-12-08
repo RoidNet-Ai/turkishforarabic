@@ -1,7 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/calc.dart';
+
+import 'package:in_app_review/in_app_review.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
+
 import '../core/config.dart';
+import '../core/config/app_config.dart' as std;
 import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -50,6 +56,46 @@ class _SettingsTabState extends State<SettingsTab> {
         fontWeight: FontWeight.w800,
         color: Theme.of(context).colorScheme.primary,
       ),
+    ),
+  );
+
+  Future<void> _open(String url) async {
+    try {
+      await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    } catch (_) {}
+  }
+
+  Future<void> _rate() async {
+    try {
+      final r = InAppReview.instance;
+      if (await r.isAvailable()) {
+        await r.requestReview();
+        return;
+      }
+    } catch (_) {}
+    await _open(std.AppConfig.playStoreUrl);
+  }
+
+  Future<void> _feedback() => _open(
+    'mailto:${std.AppConfig.supportEmail}?subject='
+    '${Uri.encodeComponent('${std.AppConfig.appNameEn} feedback')}',
+  );
+
+  Future<void> _share() async {
+    try {
+      await Share.share(
+        '${s.t('app_name')}\n${std.AppConfig.playStoreUrl}',
+        sharePositionOrigin: const Rect.fromLTWH(0, 0, 1, 1),
+      );
+    } catch (_) {}
+  }
+
+  Widget _tile(IconData i, String k, VoidCallback on) => Card(
+    child: ListTile(
+      leading: Icon(i),
+      title: Text(s.t(k)),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: on,
     ),
   );
 
@@ -256,6 +302,64 @@ class _SettingsTabState extends State<SettingsTab> {
             onPressed: _reset,
             icon: const Icon(Icons.delete_outline_rounded),
             label: Text(s.t('set_reset')),
+          ),
+        ),
+        _h('set_help'),
+        _tile(Icons.star_rate_rounded, 'rate_app', _rate),
+        _tile(Icons.feedback_outlined, 'feedback', _feedback),
+        _tile(Icons.share_rounded, 'share_app', _share),
+        _tile(
+          Icons.apps_rounded,
+          'our_apps',
+          () => _open(std.AppConfig.ourAppsUrl),
+        ),
+        _tile(
+          Icons.campaign_rounded,
+          'our_channel',
+          () => _open(std.AppConfig.whatsappChannelUrl),
+        ),
+        _h('set_contact'),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  std.AppConfig.developerName,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(s.t('contact_sub'), style: theme.textTheme.bodySmall),
+                const SizedBox(height: 8),
+                Directionality(
+                  textDirection: TextDirection.ltr,
+                  child: Text(
+                    std.AppConfig.contactPhone,
+                    style: theme.textTheme.titleSmall,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: () =>
+                          _open(std.AppConfig.getWhatsappUrl(store.locale)),
+                      icon: const Icon(Icons.chat_rounded),
+                      label: Text(s.t('whatsapp')),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => _open(std.AppConfig.roidnetUrl),
+                      icon: const Icon(Icons.language_rounded),
+                      label: Text(s.t('website')),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
         _h('privacy'),

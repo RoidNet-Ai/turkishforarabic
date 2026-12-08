@@ -1,5 +1,15 @@
 /// Strings added in the 1.1 overhaul. They override older keys of the same name.
 const moreEn = {
+  'set_help': 'Help and community',
+  'rate_app': 'Rate the app',
+  'feedback': 'Send feedback',
+  'share_app': 'Share the app',
+  'our_apps': 'Our other apps',
+  'our_channel': 'Our WhatsApp channel',
+  'set_contact': 'Contact the developer',
+  'contact_sub': 'Need a custom app or have a question? Message us.',
+  'whatsapp': 'WhatsApp',
+  'website': 'Website',
   'back_again': 'Press back again to exit',
   'mode5': 'Mock test: 30 mixed questions with a level',
   'mock_v0':
@@ -154,6 +164,16 @@ const moreEn = {
 };
 
 const moreAr = {
+  'set_help': 'المساعدة والمجتمع',
+  'rate_app': 'قيّم التطبيق',
+  'feedback': 'أرسل ملاحظاتك',
+  'share_app': 'شارك التطبيق',
+  'our_apps': 'تطبيقاتنا الأخرى',
+  'our_channel': 'قناتنا على واتساب',
+  'set_contact': 'تواصل مع المطوّر',
+  'contact_sub': 'تحتاج تطبيقاً مخصصاً أو لديك سؤال؟ راسلنا.',
+  'whatsapp': 'واتساب',
+  'website': 'الموقع',
   'back_again': 'اضغط رجوع مرة أخرى للخروج',
   'mode5': 'اختبار تجريبي: 30 سؤالاً متنوعاً مع تحديد المستوى',
   'mock_v0': 'المستوى: مبتدئ. راجع الدروس والبطاقات ثم أعد المحاولة.',

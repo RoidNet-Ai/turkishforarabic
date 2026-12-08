@@ -13,7 +13,8 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final store = await Store.open();
   await Money.init(store);
-  if (Money.available) await MobileAds.instance.initialize();
+  // Ads do not depend on the store keys: free users see the banner.
+  if (!Money.disabled) await MobileAds.instance.initialize();
   Tts.rate = store.speechRate;
   runApp(TurkishForArabic(store: store));
 }
