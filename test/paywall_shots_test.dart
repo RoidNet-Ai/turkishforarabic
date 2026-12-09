@@ -47,7 +47,7 @@ void main() {
             'assets/fonts/almarai/Almarai-Bold.ttf',
             'assets/fonts/almarai/Almarai-Regular.ttf',
           ]);
-          tester.view.physicalSize = const Size(1080, 2200);
+          tester.view.physicalSize = const Size(1080, 3200);
           tester.view.devicePixelRatio = 3;
           addTearDown(tester.view.reset);
           SharedPreferences.setMockInitialValues({
