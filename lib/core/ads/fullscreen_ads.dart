@@ -120,6 +120,17 @@ class FullScreenAds {
   /// What the app-open ad decided last and why.
   static final ValueNotifier<String?> lastAppOpen = ValueNotifier(null);
 
+  /// Bumped every time a full-screen ad closes or fails to show. A banner goes
+  /// blank once a full-screen ad covers it, so the banner listens here and
+  /// asks for a new one; without this the strip disappears for the rest of the
+  /// session after the first interstitial.
+  static final ValueNotifier<int> fullScreenClosed = ValueNotifier(0);
+
+  static void _closed() {
+    _lastFullScreen = DateTime.now();
+    fullScreenClosed.value = fullScreenClosed.value + 1;
+  }
+
   /// The only place that decides when ad loading may start. AdMob refuses to
   /// load any ad before initialize() completes, so consent, initialization and
   /// the first preload all happen here, in that order, with retries: a consent
@@ -173,6 +184,10 @@ class FullScreenAds {
       Money.adsReady.value = true;
       lastError.value = null;
       await preloadInterstitial();
+      // The app-open ad is loaded in the foreground, long before the trip that
+      // shows it: loading it only on pause left the load unfinished at resume,
+      // so the decision always found nothing loaded.
+      unawaited(_preloadAppOpen());
     } catch (e) {
       lastError.value = 'init: $e';
       if (attempt < 4) {
@@ -285,11 +300,13 @@ class FullScreenAds {
     ad.fullScreenContentCallback = FullScreenContentCallback(
       onAdDismissedFullScreenContent: (a) {
         a.dispose();
+        _closed();
         preloadInterstitial();
       },
       onAdFailedToShowFullScreenContent: (a, e) {
         lastInterstitial.value = 'show failed: ${e.code} ${e.message}';
         a.dispose();
+        _closed();
       },
     );
     try {
@@ -327,14 +344,16 @@ class FullScreenAds {
     return now.difference(pausedAt) >= _minBackground;
   }
 
-  static Future<void> onAppPaused() async {
-    _pausedAt = DateTime.now();
+  /// Loads the app-open ad in the foreground so it is ready when the user
+  /// comes back. Bounded retries, and the reason is kept for Settings.
+  static Future<void> _preloadAppOpen([int attempt = 0]) async {
     if (_isTest || Money.appOpenUnitId.isEmpty || await _isPro()) return;
     if (!Money.adsReady.value) return; // SDK not initialized yet
+    if (_appOpen != null || _aoLoading) return;
     if (!await _underCap(_aoLastKey, _aoDayKey, _aoCountKey, 4 * 3600, 3)) {
+      lastAppOpen.value = 'not loaded: cap (4h gap, 3/day)';
       return;
     }
-    if (_appOpen != null || _aoLoading) return;
     _aoLoading = true;
     AppOpenAd.load(
       adUnitId: Money.appOpenUnitId,
@@ -343,14 +362,26 @@ class FullScreenAds {
         onAdLoaded: (ad) {
           _appOpen = ad;
           _aoLoading = false;
+          lastAppOpen.value = 'loaded, waiting for a background trip';
         },
         onAdFailedToLoad: (e) {
           _appOpen = null;
           _aoLoading = false;
           lastAppOpen.value = 'load failed: ${e.code} ${e.message}';
+          if (attempt < 2) {
+            Timer(Duration(seconds: 5 * (attempt + 1)),
+                () => _preloadAppOpen(attempt + 1));
+          }
         },
       ),
     );
+  }
+
+  static Future<void> onAppPaused() async {
+    _pausedAt = DateTime.now();
+    // Normally already loaded in the foreground; this only covers a first trip
+    // that beat the preload.
+    unawaited(_preloadAppOpen());
   }
 
   static Future<void> onAppResumed() async {
@@ -358,7 +389,9 @@ class FullScreenAds {
     final ad = _appOpen;
     _appOpen = null;
     if (ad == null) {
-      lastAppOpen.value = 'skipped: nothing loaded';
+      lastAppOpen.value =
+          'skipped: nothing loaded, preloading for the next trip';
+      unawaited(_preloadAppOpen());
       return;
     }
     // Same rules ekpssprep uses: no app-open right after another full-screen ad,
@@ -377,10 +410,15 @@ class FullScreenAds {
     }
     await _stamp(_aoLastKey, _aoDayKey, _aoCountKey);
     ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (a) => a.dispose(),
+      onAdDismissedFullScreenContent: (a) {
+        a.dispose();
+        _closed();
+        unawaited(_preloadAppOpen());
+      },
       onAdFailedToShowFullScreenContent: (a, e) {
         lastAppOpen.value = 'show failed: ${e.code} ${e.message}';
         a.dispose();
+        _closed();
       },
     );
     ad.show();
@@ -403,10 +441,12 @@ class FullScreenAds {
           ad.fullScreenContentCallback = FullScreenContentCallback(
             onAdDismissedFullScreenContent: (a) {
               a.dispose();
+              _closed();
               completer.finish(true);
             },
             onAdFailedToShowFullScreenContent: (a, _) {
               a.dispose();
+              _closed();
               completer.finish(false);
             },
           );

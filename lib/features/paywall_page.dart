@@ -319,6 +319,16 @@ class _PaywallPageState extends State<PaywallPage> {
               )
             else if (pk.isEmpty) ...[
               Text(s.t('pro_none_yet'), textAlign: TextAlign.center),
+              if (Money.lastStore.value != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: Text(
+                    Money.lastStore.value!,
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.ltr,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
               TextButton(onPressed: _load, child: Text(s.t('pw_retry'))),
             ] else ...[
               for (final p in pk) _plan(theme, p, pk),

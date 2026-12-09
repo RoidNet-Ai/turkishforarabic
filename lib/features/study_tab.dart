@@ -2,6 +2,7 @@ import '../core/ads/fullscreen_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/back.dart';
+import '../core/bidi.dart';
 import '../core/data.dart';
 import '../core/logic.dart';
 import '../core/ad_unlocks.dart';
@@ -646,17 +647,21 @@ class _StudyTabState extends State<StudyTab> {
             childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
             expandedCrossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // English mode shows English only: an item written for an
+              // Arabic speaker is left out rather than shown half-translated.
               for (final t in (ar ? l.ar : l.en))
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 8),
-                  child: Text(s.a(t), style: theme.textTheme.bodyMedium),
-                ),
+                if (ar || !hasArabicScript(t))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text(s.a(t), style: theme.textTheme.bodyMedium),
+                  ),
               if (l.table.isNotEmpty) _ruleTable(theme, l.table),
               if (l.ex.isNotEmpty) ...[
                 const SizedBox(height: 6),
                 for (final e in l.ex) exTile(theme, e),
               ],
-              if ((ar ? l.tipAr : l.tipEn).isNotEmpty)
+              if ((ar ? l.tipAr : l.tipEn).isNotEmpty &&
+                  (ar || !hasArabicScript(l.tipEn)))
                 _tip(theme, ar ? l.tipAr : l.tipEn),
             ],
           ),

@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/ads/fullscreen_ads.dart';
 import '../core/money.dart';
 
 /// Bottom banner for free users. Shows nothing for Pro, without a unit id, in
@@ -21,6 +22,9 @@ class AdBar extends StatefulWidget {
     required bool sdkReady,
     required String unitId,
   }) => !isTest && !pro && sdkReady && unitId.isNotEmpty;
+
+  /// Why the banner is or is not on screen, for the Settings diagnostics.
+  static final ValueNotifier<String?> lastBanner = ValueNotifier(null);
 
   @override
   State<AdBar> createState() => _AdBarState();
@@ -46,11 +50,20 @@ class _AdBarState extends State<AdBar> {
     super.initState();
     if (_isTest) return;
     Money.adsReady.addListener(_onSdkReady);
+    FullScreenAds.fullScreenClosed.addListener(_reload);
     if (Money.adsReady.value) _load();
   }
 
   void _onSdkReady() {
     if (_allowed && _ad == null) _load();
+  }
+
+  /// A full-screen ad blanks the banner view. Ask for a fresh one instead of
+  /// leaving an empty strip for the rest of the session.
+  void _reload() {
+    if (!_allowed) return;
+    if (mounted) setState(() => _ready = false);
+    _load();
   }
 
   void _load() {
@@ -62,17 +75,22 @@ class _AdBarState extends State<AdBar> {
       request: const AdRequest(),
       listener: BannerAdListener(
         onAdLoaded: (_) {
+          AdBar.lastBanner.value = 'loaded';
           if (mounted) setState(() => _ready = true);
         },
         onAdFailedToLoad: (a, e) {
           a.dispose();
           _ad = null;
+          AdBar.lastBanner.value = 'failed: ${e.code} ${e.message}';
           debugPrint('Banner failed: ${e.code} ${e.message}');
-          if (++_tries <= 6) {
-            Future<void>.delayed(Duration(seconds: 15 * _tries), () {
-              if (mounted && _allowed) _load();
-            });
-          }
+          if (mounted) setState(() => _ready = false);
+          // Keep trying for the whole session, at most a minute apart: a banner
+          // that gives up leaves the app with no ad at all.
+          _tries++;
+          final wait = 15 * _tries > 60 ? 60 : 15 * _tries;
+          Future<void>.delayed(Duration(seconds: wait), () {
+            if (mounted && _allowed) _load();
+          });
         },
       ),
     )..load();
@@ -81,6 +99,7 @@ class _AdBarState extends State<AdBar> {
   @override
   void dispose() {
     Money.adsReady.removeListener(_onSdkReady);
+    FullScreenAds.fullScreenClosed.removeListener(_reload);
     _ad?.dispose();
     super.dispose();
   }

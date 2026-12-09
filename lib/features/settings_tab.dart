@@ -11,6 +11,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../core/config/app_config.dart' as std;
 import '../core/ads/fullscreen_ads.dart';
+import 'ad_bar.dart';
 import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -116,6 +117,10 @@ class _SettingsTabState extends State<SettingsTab> {
           '${FullScreenAds.lastInterstitial.value ?? s.t('none')}',
       'App open ${s.t('ad_diag_last')}: '
           '${FullScreenAds.lastAppOpen.value ?? s.t('none')}',
+      'Banner ${s.t('ad_diag_last')}: '
+          '${AdBar.lastBanner.value ?? s.t('none')}',
+      'Billing ${s.t('ad_diag_last')}: '
+          '${Money.lastStore.value ?? s.t('none')}',
     ];
     showDialog<void>(
       context: context,

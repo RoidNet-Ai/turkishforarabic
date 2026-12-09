@@ -105,6 +105,10 @@ class Money {
         : 'ca-app-pub-3940256099942544/2247696110';
   }
 
+  /// The billing side of the diagnostics screen: whether Purchases.configure
+  /// ran and what the last offerings fetch returned.
+  static final ValueNotifier<String?> lastStore = ValueNotifier(null);
+
   static final ValueNotifier<bool> pro = ValueNotifier(false);
   /// Set once the ads SDK has initialized (consent permitting).
   static final ValueNotifier<bool> adsReady = ValueNotifier(false);
@@ -122,13 +126,18 @@ class Money {
     pro.value = store.flag(_proKey);
     if (disabled) return;
     final key = Platform.isIOS ? rcIosKey : rcAndroidKey;
-    if (key.isEmpty) return;
+    if (key.isEmpty) {
+      lastStore.value = 'no RevenueCat key in this build';
+      return;
+    }
     try {
       await Purchases.configure(PurchasesConfiguration(key));
       _configured = true;
+      lastStore.value = 'configured';
       Purchases.addCustomerInfoUpdateListener((i) => _apply(store, i));
       _apply(store, await Purchases.getCustomerInfo());
     } catch (e) {
+      lastStore.value = 'configure failed: $e';
       debugPrint('Purchases init: $e');
     }
   }
@@ -159,10 +168,20 @@ class Money {
         return null;
       }
     }
-    if (!available) return null;
+    if (!available) {
+      lastStore.value = lastStore.value == 'configured'
+          ? 'offerings skipped: store not configured'
+          : 'offerings skipped: ${lastStore.value ?? 'store not available'}';
+      return null;
+    }
     try {
-      return await Purchases.getOfferings().timeout(storeTimeout);
-    } catch (_) {
+      final o = await Purchases.getOfferings().timeout(storeTimeout);
+      lastStore.value =
+          'offerings: ${o.all.length} total, current=${o.current?.identifier ?? 'none'}, '
+          'packages=${o.current?.availablePackages.length ?? 0}';
+      return o;
+    } catch (e) {
+      lastStore.value = 'offerings error: $e';
       return null;
     }
   }

@@ -6,6 +6,13 @@
 /// isolated, otherwise numbers, punctuation and word order jump around.
 library;
 
+/// True when [text] contains Arabic script. Used to keep Arabic out of the
+/// English interface: a tip written only for an Arabic speaker is dropped in
+/// English mode instead of appearing half-translated.
+bool hasArabicScript(String text) =>
+    RegExp('[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]')
+        .hasMatch(text);
+
 /// Left-to-right isolate.
 const _lri = '\u2066';
 const _pdi = '\u2069';
