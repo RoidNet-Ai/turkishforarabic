@@ -29,7 +29,9 @@ class Money {
   /// 100. Both conditions apply in every section.
   static int freeFor(int total) {
     if (total <= 0) return 0;
-    final n = (total * 0.35).round();
+    // Integer arithmetic on purpose: (total * 0.35).round() turns 10 items
+    // into 3 free, because 0.35 is stored as 0.34999... and 3.5 rounds down.
+    final n = (total * 35 + 50) ~/ 100;
     return n > 100 ? 100 : n;
   }
   static const discountOfferingId = 'discount';

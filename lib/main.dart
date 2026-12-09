@@ -50,6 +50,9 @@ class TurkishForArabic extends StatelessWidget {
     listenable: store,
     builder: (_, _) => MaterialApp(
       debugShowCheckedModeBanner: false,
+      // Counts in-app screen changes so the interstitial fires on navigation
+      // (a capped cadence, never on every tap).
+      navigatorObservers: [AdNavObserver()],
       theme: AppTheme.of(Brightness.light),
       darkTheme: AppTheme.of(Brightness.dark),
       themeMode: switch (store.themeMode) {

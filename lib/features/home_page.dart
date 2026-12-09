@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/ads/fullscreen_ads.dart';
 import '../core/back.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -67,7 +68,12 @@ class _HomePageState extends State<HomePage> {
               const AdBar(),
               NavigationBar(
                 selectedIndex: tab,
-                onDestinationSelected: (v) => setState(() => tab = v),
+                onDestinationSelected: (v) {
+                  setState(() => tab = v);
+                  // A tab switch is a screen change, so it counts towards the
+                  // interstitial cadence like any other navigation.
+                  FullScreenAds.onNavigated();
+                },
                 destinations: [
                   NavigationDestination(
                     icon: const Icon(Icons.school),

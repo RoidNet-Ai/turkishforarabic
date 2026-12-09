@@ -83,7 +83,7 @@ void main() {
     expect(find.text(s.t('disc_title')), findsNothing);
   });
 
-  testWidgets('settings has contact phone, rate, share, feedback, privacy', (
+  testWidgets('settings has the contact button but prints no phone number', (
     t,
   ) async {
     SharedPreferences.setMockInitialValues({'onboarded': true});
@@ -104,12 +104,13 @@ void main() {
       'Send feedback',
       'Share the app',
       'Our other apps',
-      '+963 933 025 098',
       'WhatsApp',
       'Privacy Policy',
     ]) {
       expect(find.text(txt), findsWidgets, reason: txt);
     }
+    // His instruction: the number is not printed, the chat button is enough.
+    expect(find.textContaining('933 025 098'), findsNothing);
   });
 
   testWidgets('daily reminder: time picker saves the chosen time', (t) async {

@@ -7,7 +7,6 @@ import '../core/back.dart';
 import '../core/data.dart';
 import '../core/logic.dart';
 import '../core/ads/fullscreen_ads.dart';
-import '../core/ads/native_ad_card.dart';
 import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -64,9 +63,11 @@ class _PracticeTabState extends State<PracticeTab> {
   final rnd = Random();
   final typed = TextEditingController();
 
-  /// Extra questions opened today by opt-in rewarded videos, same counter the
-  /// lock row uses, so one video means one thing in both places.
+  /// Questions opened today by opt-in rewarded videos. One video is worth
+  /// [AdUnlocks.perQuestions] questions, and videos stack.
   int _extra = 0;
+
+  String get _questionsUnit => '${pack.id}:questions';
 
   String? topic;
   int skill = 0;
@@ -81,7 +82,7 @@ class _PracticeTabState extends State<PracticeTab> {
   void initState() {
     super.initState();
     BackGuard.add(_onBack);
-    AdUnlocks.of(pack.id).then((n) {
+    AdUnlocks.of(_questionsUnit).then((n) {
       if (mounted) setState(() => _extra = n);
     });
   }
@@ -89,6 +90,7 @@ class _PracticeTabState extends State<PracticeTab> {
   /// Back inside a round (or its result) returns to the mode list.
   bool _onBack() {
     if (qs.isEmpty) return false;
+    FullScreenAds.inQuiz = false;
     setState(() {
       qs = [];
       qi = 0;
@@ -111,6 +113,7 @@ class _PracticeTabState extends State<PracticeTab> {
   String tr(Word w) => w.t;
 
   void startMock() {
+    FullScreenAds.inQuiz = true;
     final p = pack;
     List<int> sample(int n, int len) =>
         ([for (var i = 0; i < len; i++) i]..shuffle(rnd)).take(n).toList();
@@ -193,8 +196,12 @@ class _PracticeTabState extends State<PracticeTab> {
       );
       return;
     }
-    final granted = await AdUnlocks.grant(pack.id, pack.lessons.length);
-    final now = await AdUnlocks.of(pack.id);
+    final granted = await AdUnlocks.grant(
+      _questionsUnit,
+      pack.words.length + pack.quiz.length,
+      per: AdUnlocks.perQuestions,
+    );
+    final now = await AdUnlocks.of(_questionsUnit);
     if (!mounted) return;
     setState(() => _extra = now);
     ScaffoldMessenger.of(context).showSnackBar(
@@ -216,6 +223,7 @@ class _PracticeTabState extends State<PracticeTab> {
       _offerQuizUnlock(sk);
       return;
     }
+    FullScreenAds.inQuiz = true;
     if (!Money.unlocked) st.setD(_roundKey, st.d(_roundKey, 0) + 1);
     wrongQs.clear();
     mock = false;
@@ -281,9 +289,10 @@ class _PracticeTabState extends State<PracticeTab> {
     setState(() {});
     _speakPrompt();
     if (qi >= qs.length) {
-      // Natural break: the practice round just finished and the score
-      // card is up. Policy-capped interstitial.
-      FullScreenAds.maybeShowInterstitial();
+      // Natural break: the round just finished and the score card is up, so
+      // this is a screen change like any other navigation.
+      FullScreenAds.inQuiz = false;
+      FullScreenAds.onNavigated();
     }
   }
 
@@ -607,7 +616,6 @@ class _PracticeTabState extends State<PracticeTab> {
             child: Text(s.t('check')),
           ),
         ],
-        NativeAdCard(label: s.t('ad_label')),
         if (answered) ...[
           const SizedBox(height: 12),
           Text(

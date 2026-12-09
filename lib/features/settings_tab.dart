@@ -112,6 +112,10 @@ class _SettingsTabState extends State<SettingsTab> {
       for (final e in ids.entries)
         '${e.key}: ${e.value.isEmpty ? s.t('not_set') : e.value}',
       '${s.t('ad_diag_error')}: ${FullScreenAds.lastError.value ?? s.t('none')}',
+      'Interstitial ${s.t('ad_diag_last')}: '
+          '${FullScreenAds.lastInterstitial.value ?? s.t('none')}',
+      'App open ${s.t('ad_diag_last')}: '
+          '${FullScreenAds.lastAppOpen.value ?? s.t('none')}',
     ];
     showDialog<void>(
       context: context,
@@ -366,15 +370,7 @@ class _SettingsTabState extends State<SettingsTab> {
                 ),
                 const SizedBox(height: 4),
                 Text(s.t('contact_sub'), style: theme.textTheme.bodySmall),
-                const SizedBox(height: 8),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Text(
-                    std.AppConfig.contactPhone,
-                    style: theme.textTheme.titleSmall,
-                  ),
-                ),
-                const SizedBox(height: 8),
+                const SizedBox(height: 10),
                 Wrap(
                   spacing: 8,
                   children: [
