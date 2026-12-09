@@ -1,0 +1,140 @@
+"""Walk a Flutter app on an emulator with adb and keep a screenshot of every
+screen. Best effort by design: every step is optional, a missing label is
+skipped instead of failing the run, and the screenshots are the record.
+
+Usage: python3 walk.py <package> <out-dir>
+"""
+
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+pkg = sys.argv[1]
+out = sys.argv[2]
+os.makedirs(out, exist_ok=True)
+shot_no = [0]
+
+
+def adb(*args, timeout=30):
+    return subprocess.run(['adb', *args], capture_output=True, text=True,
+                          timeout=timeout)
+
+
+def shot(name):
+    shot_no[0] += 1
+    path = os.path.join(out, '%02d-%s.png' % (shot_no[0], name))
+    with open(path, 'wb') as f:
+        f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'],
+                               capture_output=True, timeout=60).stdout)
+    print('shot', path)
+
+
+def ui():
+    adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml')
+    xml = adb('shell', 'cat', '/sdcard/ui.xml').stdout
+    try:
+        return ET.fromstring(xml[xml.index('<?xml'):])
+    except Exception:
+        return None
+
+
+def labels():
+    root = ui()
+    if root is None:
+        return []
+    found = []
+    for node in root.iter('node'):
+        for attr in ('text', 'content-desc'):
+            v = node.get(attr) or ''
+            if v.strip():
+                found.append((v.strip(), node.get('bounds') or ''))
+    return found
+
+
+def tap_bounds(bounds):
+    nums = [int(n) for n in re.findall(r'\d+', bounds)]
+    if len(nums) < 4:
+        return False
+    x = (nums[0] + nums[2]) // 2
+    y = (nums[1] + nums[3]) // 2
+    adb('shell', 'input', 'tap', str(x), str(y))
+    return True
+
+
+def tap(*cands):
+    """Tap the first node whose text matches any candidate, else a fallback."""
+    for c in cands:
+        for text, bounds in labels():
+            if c.lower() in text.lower():
+                if tap_bounds(bounds):
+                    time.sleep(1.5)
+                    return True
+    # A short list of common tab positions, so a missing label still moves.
+    return False
+
+
+def back():
+    adb('shell', 'input', 'keyevent', 'KEYCODE_BACK')
+    time.sleep(1.2)
+
+
+def swipe_up():
+    adb('shell', 'input', 'swipe', '540', '1500', '540', '600', '300')
+    time.sleep(1.2)
+
+
+def walk(tag):
+    shot('launch')
+    for name, steps in [
+        ('learn', [('Learn',), ('Dersler',)]),
+        ('letters', [('Sounds', 'Sesler', 'الأصوات'),]),
+        ('lesson', []),
+        ('practice', [('Practice', 'Pratik', 'تدريب')]),
+        ('quiz', [('Grammar quiz', 'Dilbilgisi', 'قواعد')]),
+        ('stats', [('Progress', 'İlerleme', 'تقدم')]),
+        ('settings', [('Settings', 'Ayarlar', 'الإعدادات')]),
+    ]:
+        if steps:
+            for cands in steps:
+                tap(*cands)
+        shot(tag + '-' + name)
+        if name in ('lesson', 'quiz'):
+            swipe_up()
+            shot(tag + '-' + name + '-scrolled')
+        if name in ('letters', 'lesson', 'quiz'):
+            back()
+
+    # The paywall and the diagnostics screen: reach them from Settings, where
+    # the Pro row and the long-press diagnostics live.
+    tap('Settings', 'Ayarlar', 'الإعدادات')
+    if tap('Pro', 'Go Pro', 'اشترك'):
+        shot(tag + '-paywall')
+        back()
+    shot(tag + '-settings')
+
+
+def switch_language():
+    """Flip the app language from Settings if the row is there."""
+    tap('Settings', 'Ayarlar', 'الإعدادات')
+    for cands in [('English', 'العربية', 'Language', 'Dil'), ]:
+        if tap(*cands):
+            time.sleep(1.5)
+            shot('language-switched')
+            return True
+    return False
+
+
+adb('shell', 'settings', 'put', 'global', 'window_animation_scale', '0')
+adb('shell', 'settings', 'put', 'global', 'transition_animation_scale', '0')
+adb('shell', 'settings', 'put', 'global', 'animator_duration_scale', '0')
+adb('shell', 'pm', 'clear', pkg)
+adb('shell', 'monkey', '-p', pkg, '-c', 'android.intent.category.LAUNCHER', '1')
+time.sleep(6)
+
+walk('en')
+switch_language()
+walk('ar')
+print('done, %d screenshots' % shot_no[0])

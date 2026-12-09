@@ -1,0 +1,101 @@
+name: Emulator QA
+
+# Boots an Android emulator on the runner (GitHub's ubuntu runners expose
+# /dev/kvm), installs a release APK, walks the app twice - once in English and
+# once in Arabic - and keeps a screenshot of every screen plus the logcat.
+#
+# Screenshots and logcat are published to the `qa-shots` branch so anyone with
+# read access can fetch them without a token:
+#   https://raw.githubusercontent.com/<owner>/<repo>/qa-shots/<tag>/<lang>/<name>.png
+#   https://raw.githubusercontent.com/<owner>/<repo>/qa-shots/<tag>/logcat.txt
+#
+# Environment limit, stated up front: the emulator image has no Play Store
+# account, so it cannot buy anything and it cannot serve a real AdMob ad. The
+# billing and ad lines in the logcat are evidence of what the app decided, not
+# proof that a purchase or an ad fill worked.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag that carries app-release.apk'
+        required: true
+      package:
+        description: 'Application id'
+        required: true
+        default: 'com.roidnet.turkishforarabic'
+
+permissions:
+  contents: write
+
+jobs:
+  emulator:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Fetch the APK from the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p apk
+          gh release download "${{ inputs.tag }}" -R "$GITHUB_REPOSITORY" \
+            -p 'app-release.apk' -D apk --clobber
+          ls -l apk
+
+      - name: Walk the app on the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 31
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb install -r apk/app-release.apk
+            python3 .github/qa/walk.py "${{ inputs.package }}" shots || true
+            adb logcat -d > logcat.txt || true
+
+      - name: Ad and billing signals
+        if: always()
+        run: |
+          echo '--- logcat signals ---'
+          grep -iE 'banner|interstitial|app.?open|rewarded|Purchases|offerings|BillingClient|ConfigurationError' \
+            logcat.txt | tail -200 || echo 'no matching lines'
+
+      - name: Publish to the qa-shots branch
+        if: always()
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -e
+          mkdir -p out
+          cp -r shots/* out/ 2>/dev/null || true
+          cp logcat.txt out/logcat.txt 2>/dev/null || true
+          cd out
+          git init -q
+          git config user.email 'agent@instinct.com'
+          git config user.name 'Instinct Agent'
+          git checkout -q -b qa-shots
+          mkdir -p "$TAG"
+          cp -r ./* "$TAG"/ 2>/dev/null || true
+          git add -A
+          git commit -q -m "QA shots for $TAG" || true
+          git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" \
+            qa-shots:qa-shots || echo 'push to qa-shots failed'
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-qa-${{ inputs.tag }}
+          path: |
+            shots
+            logcat.txt
