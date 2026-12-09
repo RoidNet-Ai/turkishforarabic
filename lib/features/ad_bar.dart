@@ -49,15 +49,16 @@ class AdBar extends StatefulWidget {
   }) =>
       showsAds(isTest: isTest, pro: pro, unitId: unitId) && sdkReady;
 
-  /// The bar's layout: a fixed-height strip that holds [ad] when there is one
-  /// and stays empty otherwise.
+  /// The bar's layout: the ad when there is one, and nothing at all
+  /// otherwise. With no ad to show the bar takes zero height instead of
+  /// leaving an empty strip on screen.
   @visibleForTesting
   static Widget layout({required bool showAds, required Widget? ad}) {
-    if (!showAds) return const SizedBox.shrink();
+    if (!showAds || ad == null) return const SizedBox.shrink();
     return SizedBox(
       height: bannerHeight,
       width: double.infinity,
-      child: ad == null ? const SizedBox.expand() : Center(child: ad),
+      child: Center(child: ad),
     );
   }
 

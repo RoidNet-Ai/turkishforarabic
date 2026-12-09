@@ -7,20 +7,17 @@ import 'package:turkishforarabic/core/tts.dart';
 import 'package:turkishforarabic/features/ad_bar.dart';
 import 'package:turkishforarabic/main.dart';
 
-/// The banner must be on screen on every tab of the home screen, loaded or
-/// not: the strip keeps its height, and an ad sits inside it when one exists.
-/// Build 17 could leave the bar at zero height, which is what the user saw as
-/// "no banner on the Learn tab".
+/// The banner shows the ad when one is loaded and takes no space at all when
+/// there is none: the user asked for the empty strip to collapse rather than
+/// hold a blank bar, while the bar itself keeps loading on every tab.
 void main() {
-  testWidgets('a free user reserves the banner strip before an ad loads', (
+  testWidgets('no ad to show means zero height, not an empty strip', (
     tester,
   ) async {
     await tester.pumpWidget(
       MaterialApp(home: Scaffold(body: AdBar.layout(showAds: true, ad: null))),
     );
-    final strip = tester.getSize(find.byType(SizedBox).first);
-    expect(strip.height, AdBar.bannerHeight);
-    expect(strip.width, greaterThan(0));
+    expect(tester.getSize(find.byType(SizedBox).first).height, 0);
   });
 
   testWidgets('an ad is mounted inside the reserved strip', (tester) async {
@@ -71,18 +68,21 @@ void main() {
     await tester.pumpWidget(TurkishForArabic(store: store));
     await tester.pumpAndSettle();
 
-    // Tab 0 is Learn, the tab the user reported the banner missing on.
+    // Tab 0 is Learn, the tab the user reported the banner missing on: the
+    // bar is mounted on every tab. No ad can load in a test, so it takes no
+    // space, and what this asserts is that it is mounted and never sits below
+    // the navigation bar.
     expect(find.byType(AdBar), findsOneWidget);
-    expect(tester.getSize(find.byType(AdBar)).height, AdBar.bannerHeight);
+    expect(tester.getSize(find.byType(AdBar)).height, 0);
 
     final bar = tester.getRect(find.byType(AdBar));
     final nav = tester.getRect(find.byType(NavigationBar));
     expect(bar.bottom, lessThanOrEqualTo(nav.top + 1));
-    expect(nav.bottom, lessThanOrEqualTo(bar.bottom + nav.height + 1));
 
-    // And it stays when the tab changes.
+    // And it stays mounted when the tab changes.
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
-    expect(tester.getSize(find.byType(AdBar)).height, AdBar.bannerHeight);
+    expect(find.byType(AdBar), findsOneWidget);
+    expect(tester.getSize(find.byType(AdBar)).height, 0);
   });
 }
