@@ -76,7 +76,7 @@ class S {
   /// oblique two].
   static const arCountForms = <String, Map<String, List<String>>>{
     'hero_lessons': {
-      'done': ['درس واحد', 'درسان', 'N دروس', 'N درسًا', 'درسين'],
+      'done': ['درسًا واحدًا', 'درسين', 'N دروس', 'N درسًا', 'درسين'],
       'total': ['درس واحد', 'درسان', 'N دروس', 'N درسًا', 'درسين']
     },
     'pw_free4': {

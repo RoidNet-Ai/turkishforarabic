@@ -26,8 +26,16 @@ class AppTheme {
 
   static TextTheme _text(Brightness b) {
     final on = b == Brightness.dark ? Colors.white : const Color(0xFF23141A);
-    TextStyle st(double size, FontWeight w, {double h = 1.55}) =>
-        TextStyle(fontSize: size, fontWeight: w, height: h, color: on);
+    // The family is set on every style, not only on ThemeData.fontFamily:
+    // styles handed to a component theme (the app bar title, for one) do not
+    // inherit ThemeData.fontFamily and would fall back to the platform font.
+    TextStyle st(double size, FontWeight w, {double h = 1.55}) => TextStyle(
+      fontFamily: _font,
+      fontSize: size,
+      fontWeight: w,
+      height: h,
+      color: on,
+    );
     return TextTheme(
       displaySmall: st(30, FontWeight.w800, h: 1.3),
       headlineMedium: st(26, FontWeight.w800, h: 1.35),
