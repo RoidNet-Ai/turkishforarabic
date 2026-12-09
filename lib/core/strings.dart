@@ -19,6 +19,20 @@ class S {
   String f(String k, Map<String, Object> v) {
     var s = _tables[code]?[k] ?? _tables['en']![k] ?? k;
     v.forEach((a, b) {
+      final formMap = code == 'ar' ? arCountForms[k] : null;
+      final forms = formMap == null ? null : formMap[a];
+      final n = forms == null ? null : (b is int ? b : int.tryParse('$b'));
+      if (forms != null && n != null) {
+        final form = n == 1
+            ? forms[0]
+            : n == 2
+                ? forms[1]
+                : (n >= 3 && n <= 10)
+                    ? forms[2]
+                    : forms[3];
+        s = s.replaceAll('{$a}', form.replaceAll('N', '$n'));
+        return;
+      }
       final x = '$b';
       s = s.replaceAll(
         '{$a}',
@@ -29,6 +43,19 @@ class S {
     });
     return rtl ? isolate(s) : s;
   }
+
+  /// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+)].
+  static const arCountForms = <String, Map<String, List<String>>>{
+    'hero_lessons': {
+      'total': ['درس واحد', 'درسان', 'N دروس', 'N درسًا']
+    },
+    'pw_free4': {
+      'n': ['موضوع واحد', 'موضوعان', 'N مواضيع', 'N موضوعًا']
+    },
+    'pw_free5': {
+      'n': ['جولة واحدة', 'جولتان', 'N جولات', 'N جولة']
+    },
+  };
 
   static Set<String> debugKeys(String l) => _tables[l]!.keys.toSet();
 
