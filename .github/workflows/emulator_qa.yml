@@ -34,6 +34,23 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Build an APK the emulator can actually run
+        # The release APK ships arm64 only, so it dies on an x86_64 emulator
+        # with UnsatisfiedLinkError: libflutter.so is EM_AARCH64. This builds
+        # the same tree with x86_64 included; a debug build also picks up the
+        # AdMob test unit ids, which is what an emulator can actually fill.
+        run: |
+          flutter pub get
+          flutter build apk --debug --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-debug.apk apk/app-release.apk
 
       - name: Enable KVM
         run: |
