@@ -54,7 +54,11 @@ class _PaywallPageState extends State<PaywallPage> {
     } else if (widget.discount) {
       o = await Money.discountOffering();
     } else {
-      o = (await Money.offerings())?.current;
+      // Same lookup dgsprep uses: the named offering first, then whatever
+      // RevenueCat marks current, so a missing current flag cannot blank the
+      // price list.
+      final all = await Money.offerings();
+      o = all?.all['default'] ?? all?.current;
     }
     if (!mounted) return;
     final pk = _sorted(o);

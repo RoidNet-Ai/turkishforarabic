@@ -50,15 +50,22 @@ void main() {
     expect(store.d(key, 0), 1);
   });
 
-  testWidgets('free user at the limit sees the paywall', (t) async {
+  testWidgets('free user at the limit is offered the video and Pro', (t) async {
     Money.debugUnlocked = false;
     final key = 'rounds_${today(DateTime.now())}';
     final s2 = await boot(t, {key: 3.0});
     expect(s2.d(key, 0), Money.freeRoundsPerDay.toDouble());
     await t.tap(firstMode());
     await t.pumpAndSettle();
-    expect(find.text('Speak Turkish with confidence'), findsOneWidget);
+    // The same opt-in video the lock row offers, plus Pro, before any paywall.
+    expect(find.byType(AlertDialog), findsOneWidget);
+    expect(find.text('Watch ad'), findsOneWidget);
+    expect(find.text('Not now'), findsOneWidget);
     expect(find.textContaining('Question 1 of'), findsNothing);
+    expect(s2.d(key, 0), 3);
+    await t.tap(find.text('Pro'));
+    await t.pumpAndSettle();
+    expect(find.text('Speak Turkish with confidence'), findsOneWidget);
     expect(s2.d(key, 0), 3);
   });
 

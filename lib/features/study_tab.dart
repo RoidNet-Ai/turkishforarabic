@@ -1,10 +1,10 @@
 import '../core/ads/fullscreen_ads.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/back.dart';
 import '../core/data.dart';
 import '../core/logic.dart';
+import '../core/ad_unlocks.dart';
 import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -30,44 +30,38 @@ class _StudyTabState extends State<StudyTab> {
   int section = 0;
   String? topic;
   String? phraseTopic;
-  Set<String> _adUnlocked = <String>{};
+  /// Extra items opened today by opt-in rewarded videos, per pack. Each video
+  /// adds [AdUnlocks.perVideo] and they stack, capped at the pack's own size.
+  Map<String, int> _adUnlocked = <String, int>{};
 
-  static const _unlockDayKey = 'tfa_ad_unlock_day';
-  static const _unlockKey = 'tfa_ad_unlock_lessons';
   static const _sections = 7;
 
-  String _today() {
-    final n = DateTime.now();
-    return '${n.year}-${n.month}-${n.day}';
-  }
+  int get _extra => _adUnlocked[pack.id] ?? 0;
 
-  Future<Set<String>> _loadAdUnlocked() async {
-    final prefs = await SharedPreferences.getInstance();
-    if (prefs.getString(_unlockDayKey) != _today()) return <String>{};
-    return (prefs.getStringList(_unlockKey) ?? <String>[]).toSet();
-  }
+  /// Lessons free in [p] right now: 35% of the pack, capped at 100, plus any
+  /// rewarded unlocks earned today.
+  int _freeLessons(Pack p) =>
+      (Money.freeFor(p.lessons.length) + _extra).clamp(0, p.lessons.length);
 
-  Future<void> _saveAdUnlock(String id) async {
-    final prefs = await SharedPreferences.getInstance();
-    final set = prefs.getString(_unlockDayKey) == _today()
-        ? (prefs.getStringList(_unlockKey) ?? <String>[]).toSet()
-        : <String>{};
-    set.add(id);
-    await prefs.setString(_unlockDayKey, _today());
-    await prefs.setStringList(_unlockKey, set.toList());
-  }
+  /// Dialogues free in [p]: same rule, no rewarded unlock.
+  int _freeDialogues(Pack p) => Money.freeFor(p.dialogues.length);
+
+  /// Phrase topics free: same rule over the topic count.
+  int get _freePhraseTopics =>
+      Money.freeFor(<String>{for (final ph in phrases) ph.topic}.length);
 
   @override
   void initState() {
     super.initState();
     BackGuard.add(_onBack);
-    _loadAdUnlocked().then((u) {
+    AdUnlocks.load(packs.map((p) => p.id)).then((u) {
       if (mounted) setState(() => _adUnlocked = u);
     });
   }
 
-  /// Opt-in rewarded unlock of one locked lesson for the rest of the day.
-  Future<void> _offerLessonUnlock(String lessonId) async {
+  /// Opt-in rewarded unlock: one video opens [AdUnlocks.perVideo] more lessons
+  /// of this pack for the rest of the day, and every video stacks.
+  Future<void> _offerAdUnlock(Pack p) async {
     final s = widget.s;
     final choice = await showDialog<String>(
       context: context,
@@ -100,7 +94,6 @@ class _StudyTabState extends State<StudyTab> {
     final shown = await FullScreenAds.showRewarded(
       onEarned: () {
         earned = true;
-        _saveAdUnlock(lessonId);
       },
     );
     if (!mounted) return;
@@ -110,8 +103,16 @@ class _StudyTabState extends State<StudyTab> {
       );
       return;
     }
-    final u = await _loadAdUnlocked();
-    if (mounted) setState(() => _adUnlocked = u);
+    await AdUnlocks.grant(p.id, p.lessons.length);
+    final u = await AdUnlocks.load(packs.map((x) => x.id));
+    if (!mounted) return;
+    setState(() => _adUnlocked = u);
+    final now = _adUnlocked[p.id] ?? 0;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(now > 0
+          ? 'Bu pakette bugün $now ders daha açıldı.'
+          : 'Bu paketin tüm dersleri bugün için açık.'),
+    ));
   }
 
   /// Back from a section or topic returns to the first section.
@@ -474,6 +475,27 @@ class _StudyTabState extends State<StudyTab> {
         ),
       ),
       Text(s.t('lessons_intro'), style: theme.textTheme.bodyMedium),
+      if (!Money.unlocked)
+        Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 2),
+          child: Row(
+            children: [
+              Icon(Icons.lock_outline, size: 16, color: theme.colorScheme.primary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  'Ücretsiz ${_freeLessons(p)} ders · Pro ile ${p.lessons.length - _freeLessons(p)} ders',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => _offerAdUnlock(p),
+                icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
+                label: const Text('+${AdUnlocks.perVideo} ders'),
+              ),
+            ],
+          ),
+        ),
     ];
     var unit = -1;
     for (var i = 0; i < p.lessons.length; i++) {
@@ -522,10 +544,7 @@ class _StudyTabState extends State<StudyTab> {
           ),
         );
       }
-      final locked =
-          !Money.unlocked &&
-          i >= Money.freeLessonsFor(p.id) &&
-          !_adUnlocked.contains('${p.id}_$i');
+      final locked = !Money.unlocked && i >= _freeLessons(p);
       if (locked) {
         out.add(
           Card(
@@ -538,9 +557,14 @@ class _StudyTabState extends State<StudyTab> {
               ),
               title: Text(s.a('${i + 1}. ${ar ? l.titleAr : l.titleEn}')),
               subtitle: Text(
-                s.f('pro_locked', {'n': Money.freeLessonsFor(p.id) + 1}),
+                s.f('pro_locked', {'n': _freeLessons(p) + 1}),
               ),
-              onTap: () => _offerLessonUnlock('${p.id}_$i'),
+              trailing: TextButton.icon(
+                onPressed: () => _offerAdUnlock(p),
+                icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
+                label: const Text('+${AdUnlocks.perVideo} ders'),
+              ),
+              onTap: () => _offerAdUnlock(p),
             ),
           ),
         );
@@ -653,7 +677,7 @@ class _StudyTabState extends State<StudyTab> {
     ];
     for (var di = 0; di < p.dialogues.length; di++) {
       final d = p.dialogues[di];
-      if (!Money.unlocked && di >= Money.freeDialoguesFor(p.id)) {
+      if (!Money.unlocked && di >= _freeDialogues(p)) {
         out.add(
           _lockedCard(
             theme,
@@ -700,7 +724,7 @@ class _StudyTabState extends State<StudyTab> {
         children: [
           for (var i = 0; i < phraseTopics.length; i++)
             ChoiceChip(
-              avatar: (!Money.unlocked && i >= freePhraseTopics)
+              avatar: (!Money.unlocked && i >= _freePhraseTopics)
                   ? const Icon(Icons.lock_outline, size: 16)
                   : null,
               label: Text(s.t(phraseTopics[i])),
@@ -733,7 +757,7 @@ class _StudyTabState extends State<StudyTab> {
           ),
         ),
       );
-      if (!Money.unlocked && ti >= freePhraseTopics) {
+      if (!Money.unlocked && ti >= _freePhraseTopics) {
         out.add(_lockedCard(theme, s.t(tp), s.t('pro_phr_locked')));
         continue;
       }

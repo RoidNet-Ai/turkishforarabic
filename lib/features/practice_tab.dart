@@ -2,6 +2,7 @@ import 'dart:math';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../core/ad_unlocks.dart';
 import '../core/back.dart';
 import '../core/data.dart';
 import '../core/logic.dart';
@@ -63,6 +64,10 @@ class _PracticeTabState extends State<PracticeTab> {
   final rnd = Random();
   final typed = TextEditingController();
 
+  /// Extra questions opened today by opt-in rewarded videos, same counter the
+  /// lock row uses, so one video means one thing in both places.
+  int _extra = 0;
+
   String? topic;
   int skill = 0;
   List<_Q> qs = [];
@@ -76,6 +81,9 @@ class _PracticeTabState extends State<PracticeTab> {
   void initState() {
     super.initState();
     BackGuard.add(_onBack);
+    AdUnlocks.of(pack.id).then((n) {
+      if (mounted) setState(() => _extra = n);
+    });
   }
 
   /// Back inside a round (or its result) returns to the mode list.
@@ -144,9 +152,68 @@ class _PracticeTabState extends State<PracticeTab> {
     _speakPrompt();
   }
 
-  void start(int sk) {
-    if (!Money.unlocked && st.d(_roundKey, 0) >= Money.freeRoundsPerDay) {
+  /// The same opt-in rewarded video as the lock row: it adds
+  /// [AdUnlocks.perVideo] more questions for today and every video stacks, so a
+  /// video means the same thing whether it is watched here or on a locked row.
+  Future<void> _offerQuizUnlock(int sk) async {
+    final choice = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.t('ad_unlock_title')),
+        content: Text(s.t('ad_unlock_body')),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('later'),
+            child: Text(s.t('ad_later')),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop('pro'),
+            child: Text(s.t('pro')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(ctx).pop('ad'),
+            child: Text(s.t('ad_watch')),
+          ),
+        ],
+      ),
+    );
+    if (!mounted || choice == null || choice == 'later') return;
+    if (choice == 'pro') {
       showPaywallWithDiscount(context, st, s);
+      return;
+    }
+    var earned = false;
+    final shown = await FullScreenAds.showRewarded(
+      onEarned: () => earned = true,
+    );
+    if (!mounted) return;
+    if (!shown || !earned) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('ad_not_ready'))),
+      );
+      return;
+    }
+    final granted = await AdUnlocks.grant(pack.id, pack.lessons.length);
+    final now = await AdUnlocks.of(pack.id);
+    if (!mounted) return;
+    setState(() => _extra = now);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          granted > 0
+              ? 'Bugün için $granted soru daha açıldı.'
+              : 'Bugünkü tüm sorular açık.',
+        ),
+      ),
+    );
+    start(sk);
+  }
+
+  void start(int sk) {
+    final perRound = st.d('roundn', 10).toInt().clamp(1, 50);
+    final allowedRounds = Money.freeRoundsPerDay + _extra ~/ perRound;
+    if (!Money.unlocked && st.d(_roundKey, 0) >= allowedRounds) {
+      _offerQuizUnlock(sk);
       return;
     }
     if (!Money.unlocked) st.setD(_roundKey, st.d(_roundKey, 0) + 1);

@@ -23,11 +23,15 @@ class Money {
 
   /// Free tier: first lessons and dialogues of each course; the rest need Pro.
   static const freeRoundsPerDay = 3;
-  static const freeLessons = 5;
-  static const freeDialogues = 3;
-  static int freeLessonsFor(String packId) => packId == 'tr3' ? 2 : freeLessons;
-  static int freeDialoguesFor(String packId) =>
-      packId == 'tr3' ? 3 : freeDialogues;
+
+  /// Free tier for one section: 35% of its items, rounded to the nearest item
+  /// and capped at 100, so a small section gives its 35% and a big one stops at
+  /// 100. Both conditions apply in every section.
+  static int freeFor(int total) {
+    if (total <= 0) return 0;
+    final n = (total * 0.35).round();
+    return n > 100 ? 100 : n;
+  }
   static const discountOfferingId = 'discount';
   static const _proKey = 'is_pro';
 
