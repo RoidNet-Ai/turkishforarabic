@@ -72,7 +72,9 @@ jobs:
               --dart-define-from-file=revenuecat.dart_defines.json \
               -PADMOB_APP_ID_ANDROID=${{ secrets.ADMOB_APP_ID_ANDROID }}
           } 2>&1 | tee qa-build.log
+          mkdir -p apk
           cp build/app/outputs/flutter-apk/app-debug.apk apk/app-release.apk
+          ls -l apk
 
       - name: Enable KVM
         run: |
@@ -80,15 +82,6 @@ jobs:
             | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-
-      - name: Fetch the APK from the release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p apk
-          gh release download "${{ inputs.tag }}" -R "$GITHUB_REPOSITORY" \
-            -p 'app-release.apk' -D apk --clobber
-          ls -l apk
 
       - name: Walk the app on the emulator
         uses: reactivecircus/android-emulator-runner@v2
@@ -125,6 +118,7 @@ jobs:
           mkdir -p out
           cp -r shots/* out/ 2>/dev/null || true
           cp logcat.txt out/logcat.txt 2>/dev/null || true
+          cp qa-build.log out/qa-build.log 2>/dev/null || true
           cd out
           git init -q
           git config user.email 'agent@instinct.com'
@@ -144,3 +138,4 @@ jobs:
           path: |
             shots
             logcat.txt
+            qa-build.log
