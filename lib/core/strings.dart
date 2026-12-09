@@ -54,6 +54,8 @@ class S {
     'حتى', 'مذ', 'منذ', 'بعد', 'قبل', 'بين', 'لدى', 'ضمن',
     // construct (idafa) heads also govern the genitive: سلسلة يومين
     'سلسلة', 'مراجعة',
+    // verbs governing the accusative: أنجزت درسين
+    'أنجزت',
   };
 
   /// True when [placeholder] in [value] directly follows an Arabic
@@ -73,6 +75,7 @@ class S {
   /// oblique two].
   static const arCountForms = <String, Map<String, List<String>>>{
     'hero_lessons': {
+      'done': ['درس واحد', 'درسان', 'N دروس', 'N درسًا', 'درسين'],
       'total': ['درس واحد', 'درسان', 'N دروس', 'N درسًا', 'درسين']
     },
     'pw_free4': {
