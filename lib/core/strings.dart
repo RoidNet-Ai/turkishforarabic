@@ -23,13 +23,16 @@ class S {
       final forms = formMap == null ? null : formMap[a];
       final n = forms == null ? null : (b is int ? b : int.tryParse('$b'));
       if (forms != null && n != null) {
-        final form = n == 1
+        var form = n == 1
             ? forms[0]
             : n == 2
                 ? forms[1]
                 : (n >= 3 && n <= 10)
                     ? forms[2]
                     : forms[3];
+        if (n == 2 && forms.length > 4 && _arObliqueContext(s, '{$a}')) {
+          form = forms[4];
+        }
         s = s.replaceAll('{$a}', form.replaceAll('N', '$n'));
         return;
       }
@@ -44,16 +47,37 @@ class S {
     return rtl ? isolate(s) : s;
   }
 
-  /// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+)].
+  /// Arabic prepositions that put a following dual into the oblique form
+  /// (في يومين / من درسين / نحو دقيقتين, not يومان/درسان/دقيقتان).
+  static const Set<String> _arPrepositions = {
+    'في', 'من', 'إلى', 'الى', 'على', 'عن', 'ب', 'ل', 'خلال', 'نحو', 'مع',
+    'حتى', 'مذ', 'منذ', 'بعد', 'قبل', 'بين', 'لدى', 'ضمن',
+    // construct (idafa) heads also govern the genitive: سلسلة يومين
+    'سلسلة', 'مراجعة',
+  };
+
+  /// True when [placeholder] in [value] directly follows an Arabic
+  /// preposition, so a dual count form must use its oblique variant.
+  static bool _arObliqueContext(String value, String placeholder) {
+    final i = value.indexOf(placeholder);
+    if (i <= 0) return false;
+    final before = value.substring(0, i).trimRight();
+    final sp = before.lastIndexOf(' ');
+    final word = sp < 0 ? before : before.substring(sp + 1);
+    return _arPrepositions.contains(word);
+  }
+
+  /// Arabic count phrases per key+arg: [one, two, few (3-10), many (11+),
+  /// oblique two].
   static const arCountForms = <String, Map<String, List<String>>>{
     'hero_lessons': {
-      'total': ['درس واحد', 'درسان', 'N دروس', 'N درسًا']
+      'total': ['درس واحد', 'درسان', 'N دروس', 'N درسًا', 'درسين']
     },
     'pw_free4': {
-      'n': ['موضوع واحد', 'موضوعان', 'N مواضيع', 'N موضوعًا']
+      'n': ['موضوع واحد', 'موضوعان', 'N مواضيع', 'N موضوعًا', 'موضوعين']
     },
     'pw_free5': {
-      'n': ['جولة واحدة', 'جولتان', 'N جولات', 'N جولة']
+      'n': ['جولة واحدة', 'جولتان', 'N جولات', 'N جولة', 'جولتين']
     },
   };
 
