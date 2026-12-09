@@ -58,8 +58,8 @@ void main() {
           final off = Offering('default', 'x', const <String, Object>{}, [
             _pkg(PackageType.weekly, 'w', 1.99, r'$1.99'),
             _pkg(PackageType.monthly, 'm', 4.99, r'$4.99'),
-            _pkg(PackageType.annual, 'a', 19.99, r'$19.99'),
-            _pkg(PackageType.lifetime, 'l', 39.99, r'$39.99'),
+            _pkg(PackageType.annual, 'a', 29.99, r'$29.99'),
+            _pkg(PackageType.lifetime, 'l', 59.99, r'$59.99'),
           ]);
           final key = GlobalKey();
           await tester.pumpWidget(
@@ -82,7 +82,7 @@ void main() {
             final b =
                 key.currentContext!.findRenderObject()!
                     as RenderRepaintBoundary;
-            final img = await b.toImage(pixelRatio: 1);
+            final img = await b.toImage(pixelRatio: 2);
             final bytes = await img.toByteData(format: ui.ImageByteFormat.png);
             File('build/pw/${lang}_${dark ? 'dark' : 'light'}.png')
               ..createSync(recursive: true)
