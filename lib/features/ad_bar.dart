@@ -1,13 +1,27 @@
 import 'dart:io' show Platform;
 
+import 'package:flutter/foundation.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/money.dart';
 
-/// Bottom banner for free users. Shows nothing for Pro, without keys, or in tests.
+/// Bottom banner for free users. Shows nothing for Pro, without a unit id, in
+/// tests, or before the ads SDK has finished initializing: an ad requested
+/// before initialize() never loads, so the banner waits for [Money.adsReady]
+/// and retries a few times instead of giving up.
 class AdBar extends StatefulWidget {
   const AdBar({super.key});
+
+  /// The one gate for loading a banner, so it can be checked in a test.
+  @visibleForTesting
+  static bool canLoad({
+    required bool isTest,
+    required bool pro,
+    required bool sdkReady,
+    required String unitId,
+  }) => !isTest && !pro && sdkReady && unitId.isNotEmpty;
+
   @override
   State<AdBar> createState() => _AdBarState();
 }
@@ -15,18 +29,32 @@ class AdBar extends StatefulWidget {
 class _AdBarState extends State<AdBar> {
   BannerAd? _ad;
   bool _ready = false;
+  int _tries = 0;
+
+  bool get _isTest =>
+      !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
+
+  bool get _allowed => AdBar.canLoad(
+    isTest: _isTest,
+    pro: Money.pro.value,
+    sdkReady: Money.adsReady.value,
+    unitId: Money.bannerUnitId,
+  );
 
   @override
   void initState() {
     super.initState();
-    if (Platform.environment.containsKey('FLUTTER_TEST')) return;
-    if (Money.pro.value || Money.bannerUnitId.isEmpty) return;
-    _load();
+    if (_isTest) return;
+    Money.adsReady.addListener(_onSdkReady);
+    if (Money.adsReady.value) _load();
   }
 
-  int _tries = 0;
+  void _onSdkReady() {
+    if (_allowed && _ad == null) _load();
+  }
 
   void _load() {
+    if (!_allowed) return;
     _ad?.dispose();
     _ad = BannerAd(
       adUnitId: Money.bannerUnitId,
@@ -40,9 +68,9 @@ class _AdBarState extends State<AdBar> {
           a.dispose();
           _ad = null;
           debugPrint('Banner failed: ${e.code} ${e.message}');
-          if (++_tries <= 4) {
-            Future<void>.delayed(Duration(seconds: 20 * _tries), () {
-              if (mounted && !Money.pro.value) _load();
+          if (++_tries <= 6) {
+            Future<void>.delayed(Duration(seconds: 15 * _tries), () {
+              if (mounted && _allowed) _load();
             });
           }
         },
@@ -52,6 +80,7 @@ class _AdBarState extends State<AdBar> {
 
   @override
   void dispose() {
+    Money.adsReady.removeListener(_onSdkReady);
     _ad?.dispose();
     super.dispose();
   }

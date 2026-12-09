@@ -1,8 +1,9 @@
+import 'dart:async';
+
 import 'core/reminders/reminders.dart';
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'core/ads/fullscreen_ads.dart';
 import 'core/money.dart';
@@ -27,30 +28,11 @@ Future<void> main() async {
   // Ads do not depend on the store keys: free users see the banner.
   // Ask for consent where required (EEA/UK), then start the ads SDK.
   // Never block app start on it.
-  if (!Money.disabled) {
-    Future<void> startAdsWhenAllowed() async {
-      // canRequestAds() reflects the UMP state, so this stays policy-safe.
-      if (await ConsentInformation.instance.canRequestAds()) {
-        await MobileAds.instance.initialize();
-        Money.adsReady.value = true;
-      }
-    }
-
-    ConsentInformation.instance.requestConsentInfoUpdate(
-      ConsentRequestParameters(),
-      () async {
-        await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
-        await startAdsWhenAllowed();
-      },
-      (_) {
-        // Consent-info failure must not silently kill ads: start when allowed.
-        startAdsWhenAllowed();
-      },
-    );
-  }
+  // Consent, then the SDK, then ad loading. FullScreenAds.start owns that
+  // order and retries, so nothing is ever requested before the SDK is ready.
+  unawaited(FullScreenAds.start());
   Tts.rate = store.speechRate;
   await Reminders.refresh(store.prefs);
-  FullScreenAds.preloadInterstitial();
   WidgetsBinding.instance.addObserver(_AdLifecycle());
   ErrorWidget.builder = (details) => _BuildErrorCard(details);
   runApp(TurkishForArabic(store: store));

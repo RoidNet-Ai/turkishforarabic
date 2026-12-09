@@ -39,6 +39,13 @@ const extraEn = {
   'tp_phone': 'Phone and internet',
   'tp_transport': 'Transport',
   'tp_travel2': 'Travel talk',
+  'ad_diag': 'Ads diagnostics',
+  'ad_diag_sdk': 'Ads SDK ready',
+  'ad_diag_units': 'Ad units configured',
+  'ad_diag_error': 'Last error',
+  'yes': 'Yes',
+  'no': 'No',
+  'none': 'None',
 };
 
 const extraAr = {
@@ -78,4 +85,11 @@ const extraAr = {
   'tp_phone': 'الهاتف والإنترنت',
   'tp_transport': 'المواصلات',
   'tp_travel2': 'حديث السفر',
+  'ad_diag': 'تشخيص الإعلانات',
+  'ad_diag_sdk': 'محرك الإعلانات جاهز',
+  'ad_diag_units': 'وحدات الإعلان مهيأة',
+  'ad_diag_error': 'آخر خطأ',
+  'yes': 'نعم',
+  'no': 'لا',
+  'none': 'لا يوجد',
 };

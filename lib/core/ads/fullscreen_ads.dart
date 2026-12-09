@@ -65,6 +65,73 @@ class FullScreenAds {
     _lastFullScreen = DateTime.now();
   }
 
+  // ---------------- boot ----------------
+
+  /// Why ad loading is not running, for the long-press diagnostics in
+  /// Settings. Null when everything is healthy.
+  static final ValueNotifier<String?> lastError = ValueNotifier(null);
+
+  /// The only place that decides when ad loading may start. AdMob refuses to
+  /// load any ad before initialize() completes, so consent, initialization and
+  /// the first preload all happen here, in that order, with retries: a consent
+  /// check that comes back false or a failed init must not leave the app with
+  /// no ads for the whole session.
+  static Future<void> start() async {
+    if (_isTest || Money.disabled) return;
+    try {
+      final done = Completer<void>();
+      void finish() {
+        if (!done.isCompleted) done.complete();
+      }
+
+      ConsentInformation.instance.requestConsentInfoUpdate(
+        ConsentRequestParameters(),
+        finish,
+        (e) {
+          lastError.value = 'consent: ${e.message}';
+          finish();
+        },
+      );
+      await done.future.timeout(const Duration(seconds: 8), onTimeout: finish);
+      await ConsentForm.loadAndShowConsentFormIfRequired((e) {
+        if (e != null) lastError.value = 'consent form: ${e.message}';
+      }).timeout(const Duration(seconds: 20), onTimeout: () {});
+    } catch (e) {
+      lastError.value = 'consent: $e';
+    }
+    await _initialize(0);
+  }
+
+  static Future<void> _initialize(int attempt) async {
+    if (Money.adsReady.value) return;
+    var allowed = false;
+    try {
+      allowed = await ConsentInformation.instance.canRequestAds();
+    } catch (e) {
+      lastError.value = 'consent: $e';
+    }
+    if (!allowed) {
+      if (attempt < 4) {
+        await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+        return _initialize(attempt + 1);
+      }
+      lastError.value ??= 'consent not granted';
+      return;
+    }
+    try {
+      await MobileAds.instance.initialize();
+      Money.adsReady.value = true;
+      lastError.value = null;
+      await preloadInterstitial();
+    } catch (e) {
+      lastError.value = 'init: $e';
+      if (attempt < 4) {
+        await Future<void>.delayed(Duration(seconds: 3 * (attempt + 1)));
+        return _initialize(attempt + 1);
+      }
+    }
+  }
+
   // ---------------- interstitial ----------------
 
   static InterstitialAd? _interstitial;
@@ -86,9 +153,10 @@ class FullScreenAds {
           _interstitial = ad;
           _interLoading = false;
         },
-        onAdFailedToLoad: (_) {
+        onAdFailedToLoad: (e) {
           _interstitial = null;
           _interLoading = false;
+          lastError.value = 'interstitial: ${e.code} ${e.message}';
         },
       ),
     );
@@ -103,7 +171,10 @@ class FullScreenAds {
     if (ad == null) return;
     await _stamp(_interLastKey, _interDayKey, _interCountKey);
     ad.fullScreenContentCallback = FullScreenContentCallback(
-      onAdDismissedFullScreenContent: (a) => a.dispose(),
+      onAdDismissedFullScreenContent: (a) {
+        a.dispose();
+        preloadInterstitial();
+      },
       onAdFailedToShowFullScreenContent: (a, _) => a.dispose(),
     );
     ad.show();

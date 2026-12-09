@@ -10,6 +10,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../core/config/app_config.dart' as std;
+import '../core/ads/fullscreen_ads.dart';
 import '../core/money.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
@@ -94,6 +95,36 @@ class _SettingsTabState extends State<SettingsTab> {
       onTap: on,
     ),
   );
+
+  /// Hidden behind a long press on the version: what the ads SDK is doing,
+  /// so a tester can read the real reason from the phone instead of guessing.
+  void _adsDiagnostics() {
+    final units = <String>[
+      if (Money.bannerUnitId.isNotEmpty) 'banner',
+      if (Money.interstitialUnitId.isNotEmpty) 'interstitial',
+      if (Money.appOpenUnitId.isNotEmpty) 'app-open',
+      if (Money.rewardedUnitId.isNotEmpty) 'rewarded',
+      if (Money.nativeUnitId.isNotEmpty) 'native',
+    ];
+    final text = [
+      '${s.t('ad_diag_sdk')}: ${s.t(Money.adsReady.value ? 'yes' : 'no')}',
+      '${s.t('ad_diag_units')}: ${units.isEmpty ? s.t('none') : units.join(', ')}',
+      '${s.t('ad_diag_error')}: ${FullScreenAds.lastError.value ?? s.t('none')}',
+    ].join('\n');
+    showDialog<void>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(s.t('ad_diag')),
+        content: Text(text),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(c),
+            child: Text(s.t('close')),
+          ),
+        ],
+      ),
+    );
+  }
 
   Future<void> _reset() async {
     final ok = await showDialog<bool>(
@@ -362,7 +393,13 @@ class _SettingsTabState extends State<SettingsTab> {
         _h('set_about'),
         Text(s.t('disclaimer'), style: theme.textTheme.bodySmall),
         const SizedBox(height: 8),
-        Text(s.f('version', {'v': _version}), style: theme.textTheme.bodySmall),
+        GestureDetector(
+          onLongPress: _adsDiagnostics,
+          child: Text(
+            s.f('version', {'v': _version}),
+            style: theme.textTheme.bodySmall,
+          ),
+        ),
         const SizedBox(height: 16),
       ],
     );
