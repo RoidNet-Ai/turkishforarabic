@@ -189,18 +189,18 @@ void main() {
     await sp.setBool('onboarded', true);
     await sp.setDouble('level', 1);
     await sp.setDouble('daily_goal', 10);
-    for (var i = 0; i < 5; i++) {
+    for (var i = 0; i < 7; i++) {
       await sp.setDouble('seen_tr_$i', 1.0);
     }
-    for (var i = 0; i < 42; i++) {
+    for (var i = 0; i < 98; i++) {
       await sp.setDouble('b_tr_${i}_0', (i % 5).toDouble());
       await sp.setDouble('d_tr_${i}_0', (_tday - 2 + (i % 4)).toDouble());
     }
-    for (var i = 0; i < 18; i++) {
+    for (var i = 0; i < 54; i++) {
       await sp.setDouble('b_tr_${i}_1', (i % 4).toDouble());
       await sp.setDouble('d_tr_${i}_1', (_tday - 1 + (i % 3)).toDouble());
     }
-    const _acts = [24, 18, 27, 14, 21, 16, 25];
+    const _acts = [34, 28, 41, 22, 37, 26, 39];
     for (var k = 0; k < _acts.length; k++) {
       await sp.setDouble('act_${_tday - k}', _acts[k].toDouble());
     }
