@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';
@@ -7,12 +8,36 @@ import 'package:material_ui/material_ui.dart';
 import '../core/ads/fullscreen_ads.dart';
 import '../core/money.dart';
 
-/// Bottom banner for free users. Shows nothing for Pro, without a unit id, in
-/// tests, or before the ads SDK has finished initializing: an ad requested
-/// before initialize() never loads, so the banner waits for [Money.adsReady]
-/// and retries a few times instead of giving up.
+/// Bottom banner for free users.
+///
+/// Two rules keep it on screen, because a banner that vanishes looks like the
+/// app has no ads at all:
+///
+/// * The strip keeps [bannerHeight] whenever ads are on for this user, loaded
+///   or not. It never collapses to zero, so the layout does not jump and a
+///   slow or failed load cannot remove the banner.
+/// * One load is in flight at a time, and every load carries a generation
+///   token: a callback from an older request can never clear the ad that a
+///   newer request is holding.
 class AdBar extends StatefulWidget {
   const AdBar({super.key});
+
+  /// Height reserved for the strip. AdSize.banner is 320x50.
+  static const double bannerHeight = 50;
+
+  /// Widget tests run without the ads SDK. Setting this renders the bar's real
+  /// layout in a test so the reserved strip can be measured.
+  @visibleForTesting
+  static bool debugForceVisible = false;
+
+  /// Whether this build shows the banner at all, ignoring the load state: a
+  /// free user, a unit id, and not a test.
+  @visibleForTesting
+  static bool showsAds({
+    required bool isTest,
+    required bool pro,
+    required String unitId,
+  }) => (!isTest || debugForceVisible) && !pro && unitId.isNotEmpty;
 
   /// The one gate for loading a banner, so it can be checked in a test.
   @visibleForTesting
@@ -21,7 +46,20 @@ class AdBar extends StatefulWidget {
     required bool pro,
     required bool sdkReady,
     required String unitId,
-  }) => !isTest && !pro && sdkReady && unitId.isNotEmpty;
+  }) =>
+      showsAds(isTest: isTest, pro: pro, unitId: unitId) && sdkReady;
+
+  /// The bar's layout: a fixed-height strip that holds [ad] when there is one
+  /// and stays empty otherwise.
+  @visibleForTesting
+  static Widget layout({required bool showAds, required Widget? ad}) {
+    if (!showAds) return const SizedBox.shrink();
+    return SizedBox(
+      height: bannerHeight,
+      width: double.infinity,
+      child: ad == null ? const SizedBox.expand() : Center(child: ad),
+    );
+  }
 
   /// Why the banner is or is not on screen, for the Settings diagnostics.
   static final ValueNotifier<String?> lastBanner = ValueNotifier(null);
@@ -32,14 +70,23 @@ class AdBar extends StatefulWidget {
 
 class _AdBarState extends State<AdBar> {
   BannerAd? _ad;
-  bool _ready = false;
+  bool _loading = false;
+  int _gen = 0;
   int _tries = 0;
+  Timer? _retry;
 
   bool get _isTest =>
       !kIsWeb && Platform.environment.containsKey('FLUTTER_TEST');
 
+  /// A test build or a build with money switched off counts as "no ads".
+  bool get _show => AdBar.showsAds(
+    isTest: _isTest || Money.disabled,
+    pro: Money.pro.value,
+    unitId: Money.bannerUnitId,
+  );
+
   bool get _allowed => AdBar.canLoad(
-    isTest: _isTest,
+    isTest: _isTest || Money.disabled,
     pro: Money.pro.value,
     sdkReady: Money.adsReady.value,
     unitId: Money.bannerUnitId,
@@ -49,57 +96,84 @@ class _AdBarState extends State<AdBar> {
   void initState() {
     super.initState();
     if (_isTest) return;
-    Money.adsReady.addListener(_onSdkReady);
+    Money.adsReady.addListener(_kick);
     FullScreenAds.fullScreenClosed.addListener(_reload);
-    if (Money.adsReady.value) _load();
+    if (_allowed) _request();
   }
 
-  void _onSdkReady() {
-    if (_allowed && _ad == null) _load();
+  void _kick() {
+    if (_allowed) _request();
   }
 
-  /// A full-screen ad blanks the banner view. Ask for a fresh one instead of
-  /// leaving an empty strip for the rest of the session.
+  /// A full-screen ad blanks the banner view. Drop the blanked one and ask for
+  /// a fresh ad; the strip stays at its reserved height meanwhile.
   void _reload() {
-    if (!_allowed) return;
-    if (mounted) setState(() => _ready = false);
-    _load();
+    if (!_show) return;
+    final stale = _ad;
+    if (stale != null) {
+      if (mounted) setState(() => _ad = null);
+      // Dispose after the frame that removes the old AdWidget.
+      WidgetsBinding.instance.addPostFrameCallback((_) => stale.dispose());
+    }
+    if (_allowed) _request();
   }
 
-  void _load() {
-    if (!_allowed) return;
-    _ad?.dispose();
-    _ad = BannerAd(
+  void _request() {
+    if (!_allowed || _loading) return;
+    _loading = true;
+    final gen = ++_gen;
+    final ad = BannerAd(
       adUnitId: Money.bannerUnitId,
       size: AdSize.banner,
       request: const AdRequest(),
       listener: BannerAdListener(
-        onAdLoaded: (_) {
+        onAdLoaded: (a) {
+          _loading = false;
+          if (!mounted || gen != _gen) {
+            a.dispose();
+            return;
+          }
+          final old = _ad;
+          setState(() {
+            _ad = a as BannerAd;
+            _tries = 0;
+          });
           AdBar.lastBanner.value = 'loaded';
-          if (mounted) setState(() => _ready = true);
+          if (old != null) {
+            // Dispose after the frame that swapped the AdWidget over.
+            WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+          }
         },
         onAdFailedToLoad: (a, e) {
           a.dispose();
-          _ad = null;
+          if (gen != _gen) {
+            _loading = false;
+            return;
+          }
+          _loading = false;
+          _tries++;
           AdBar.lastBanner.value = 'failed: ${e.code} ${e.message}';
           debugPrint('Banner failed: ${e.code} ${e.message}');
-          if (mounted) setState(() => _ready = false);
-          // Keep trying for the whole session, at most a minute apart: a banner
-          // that gives up leaves the app with no ad at all.
-          _tries++;
+          // Keep whatever ad is already on screen; the strip stays reserved
+          // either way. Retry for the whole session, at most a minute apart.
           final wait = 15 * _tries > 60 ? 60 : 15 * _tries;
-          Future<void>.delayed(Duration(seconds: wait), () {
-            if (mounted && _allowed) _load();
+          _retry?.cancel();
+          _retry = Timer(Duration(seconds: wait), () {
+            if (mounted) _request();
           });
         },
       ),
-    )..load();
+    );
+    ad.load();
   }
 
   @override
   void dispose() {
-    Money.adsReady.removeListener(_onSdkReady);
-    FullScreenAds.fullScreenClosed.removeListener(_reload);
+    _retry?.cancel();
+    if (!_isTest) {
+      Money.adsReady.removeListener(_kick);
+      FullScreenAds.fullScreenClosed.removeListener(_reload);
+    }
     _ad?.dispose();
     super.dispose();
   }
@@ -107,12 +181,18 @@ class _AdBarState extends State<AdBar> {
   @override
   Widget build(BuildContext context) => ValueListenableBuilder<bool>(
     valueListenable: Money.pro,
-    builder: (_, p, _) => (_ready && _ad != null && !p)
-        ? SizedBox(
-            height: _ad!.size.height.toDouble(),
-            width: _ad!.size.width.toDouble(),
-            child: AdWidget(ad: _ad!),
-          )
-        : const SizedBox.shrink(),
+    builder: (_, p, _) {
+      final ad = _ad;
+      return AdBar.layout(
+        showAds: AdBar.showsAds(
+          isTest: _isTest || Money.disabled,
+          pro: p,
+          unitId: Money.bannerUnitId,
+        ),
+        ad: ad == null
+            ? null
+            : AdWidget(key: ValueKey<int>(identityHashCode(ad)), ad: ad),
+      );
+    },
   );
 }
