@@ -1,4 +1,5 @@
 import 'bidi.dart';
+import 'strings_extra.dart';
 import 'strings_more.dart';
 
 /// UI strings. Locale tables hold every user-visible string (no hardcoded UI text).
@@ -84,13 +85,16 @@ class S {
     'pw_free5': {
       'n': ['جولة واحدة', 'جولتان', 'N جولات', 'N جولة', 'جولتين']
     },
+    'n_lessons': {
+      'n': ['درس واحد', 'درسان', 'N دروس', 'N درسًا', 'درسين']
+    },
   };
 
   static Set<String> debugKeys(String l) => _tables[l]!.keys.toSet();
 
   static final _tables = <String, Map<String, String>>{
-    'en': {..._en, ...moreEn},
-    'ar': {..._ar, ...moreAr},
+    'en': {..._en, ...moreEn, ...extraEn},
+    'ar': {..._ar, ...moreAr, ...extraAr},
   };
 
   static const _en = {

@@ -1,17 +1,74 @@
-/// Keeps Latin (Turkish) words readable inside right-to-left Arabic text.
-/// Wraps each run of Latin words in a left-to-right isolate, and leaves any
-/// run that is already isolated untouched.
-final _run = RegExp(
-  '\u2066[^\u2069]*\u2069|'
-  r"[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû][A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû0-9]*(?:['’\-][A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû0-9]+)*"
-  r"(?: +[A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû][A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû0-9]*(?:['’\-][A-Za-zÇĞİÖŞÜçğıöşüÂÎÛâîû0-9]+)*)*",
+/// Keeps each script readable inside a line written in the other one.
+///
+/// Turkish is Latin and left-to-right, Arabic is right-to-left. A line that
+/// mixes them (a Turkish example inside an Arabic explanation, or an Arabic
+/// translation inside the English interface) needs the minority script
+/// isolated, otherwise numbers, punctuation and word order jump around.
+library;
+
+/// Left-to-right isolate.
+const _lri = '\u2066';
+const _pdi = '\u2069';
+
+/// Right-to-left embedding (for Arabic inside a Latin paragraph).
+const _rle = '\u202B';
+const _pdf = '\u202C';
+
+const _tr = r'ÇĞİÖŞÜçğıöşüÂÎÛâîû';
+const _latin = '[A-Za-z$_tr]';
+const _word = '$_latin[A-Za-z0-9$_tr]*(?:[\'’\\-][A-Za-z0-9$_tr]+)*';
+
+/// A run of Latin words, with the spaces between them, or one already
+/// isolated run (so a second pass changes nothing).
+final _latinRun = RegExp('$_lri[^$_pdi]*$_pdi|$_word(?: +$_word)*');
+
+/// A run of Arabic words, with the spaces between them, or one already
+/// embedded run (so a second pass changes nothing).
+final _arabicRun = RegExp(
+  '$_rle[^$_pdf]*$_pdf|'
+  '[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]'
+  '(?:[ \u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]*'
+  '[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF])?',
 );
 
 final _arabic = RegExp('[\u0600-\u06FF]');
+final _latinChar = RegExp(_latin);
 
-String isolate(String text) => !_arabic.hasMatch(text)
+bool hasArabic(String s) => _arabic.hasMatch(s);
+bool hasLatin(String s) => _latinChar.hasMatch(s);
+
+/// True when the line should be laid out right-to-left: it holds Arabic and
+/// more Arabic letters than Latin ones.
+bool arabicFirst(String s) {
+  if (!hasArabic(s)) return false;
+  var ar = 0, la = 0;
+  for (final r in s.runes) {
+    if (r >= 0x0600 && r <= 0x06FF) ar++;
+    if ((r >= 0x41 && r <= 0x5A) || (r >= 0x61 && r <= 0x7A)) la++;
+  }
+  return ar >= la;
+}
+
+/// Wraps each run of Latin words in a left-to-right isolate. Runs that are
+/// already isolated are left alone, so the call is idempotent.
+String isolate(String text) => !hasArabic(text)
     ? text
-    : text.replaceAllMapped(_run, (m) {
+    : text.replaceAllMapped(_latinRun, (m) {
         final g = m[0]!;
-        return g.startsWith('\u2066') ? g : '\u2066$g\u2069';
+        return g.startsWith(_lri) ? g : '$_lri$g$_pdi';
       });
+
+/// Wraps each run of Arabic words in a right-to-left embedding, for Arabic
+/// shown inside a left-to-right line.
+String arEmbed(String text) => !hasArabic(text)
+    ? text
+    : text.replaceAllMapped(_arabicRun, (m) {
+        final g = m[0]!;
+        return g.startsWith(_rle) ? g : '$_rle$g$_pdf';
+      });
+
+/// The text with the minority script isolated, chosen by which script leads.
+String bidi(String text) {
+  if (!hasArabic(text) || !hasLatin(text)) return text;
+  return arabicFirst(text) ? isolate(text) : arEmbed(text);
+}

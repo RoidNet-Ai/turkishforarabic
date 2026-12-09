@@ -27,13 +27,15 @@ class Tts {
     _ready = true;
   }
 
-  static Future<void> speak(String text) async {
+  /// [slow] repeats a sentence at two thirds of the chosen speed, for the
+  /// first listen of a new sentence.
+  static Future<void> speak(String text, {bool slow = false}) async {
     if (disabled || text.trim().isEmpty) return;
     try {
       await _init();
       final t = _t!;
       await t.stop();
-      await t.setSpeechRate(rate);
+      await t.setSpeechRate(slow ? rate * 0.65 : rate);
       await t.speak(text);
     } catch (e) {
       debugPrint('TTS speak: $e');

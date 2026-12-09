@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../core/calc.dart';
 import '../core/reminders/reminders.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,7 +9,6 @@ import 'package:in_app_review/in_app_review.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../core/config.dart';
 import '../core/config/app_config.dart' as std;
 import '../core/money.dart';
 import '../core/store.dart';
@@ -41,21 +39,6 @@ class _SettingsTabState extends State<SettingsTab> {
     PackageInfo.fromPlatform().then((p) {
       if (mounted) setState(() => _version = p.version);
     });
-  }
-
-  late final ctrls = {
-    for (final d in AppConfig.settings)
-      d.key: TextEditingController(
-        text: fmt(widget.store.d(d.key, d.def), d.dec),
-      ),
-  };
-
-  @override
-  void dispose() {
-    for (final c in ctrls.values) {
-      c.dispose();
-    }
-    super.dispose();
   }
 
   S get s => widget.s;
@@ -287,28 +270,24 @@ class _SettingsTabState extends State<SettingsTab> {
               ),
           ],
         ),
-        const SizedBox(height: 12),
-        for (final d in AppConfig.settings)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: TextField(
-              controller: ctrls[d.key],
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
+        const SizedBox(height: 14),
+        Text(s.t('roundn')),
+        const SizedBox(height: 6),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final n in const [5, 10, 15, 20, 30])
+              ChoiceChip(
+                label: Text('$n'),
+                selected: store.d('roundn', 10).toInt() == n,
+                onSelected: (_) async {
+                  await store.setD('roundn', n.toDouble());
+                  setState(() {});
+                },
               ),
-              decoration: InputDecoration(
-                labelText: s.t(d.label),
-                border: const OutlineInputBorder(),
-              ),
-              onChanged: (t) async {
-                final v = num_(t);
-                if (v != null && v >= d.min && v <= d.max) {
-                  await store.setD(d.key, v);
-                  widget.onChanged();
-                }
-              },
-            ),
-          ),
+          ],
+        ),
+        const SizedBox(height: 8),
         Text(s.t('defaults_note'), style: theme.textTheme.bodySmall),
         _h('set_data'),
         Align(

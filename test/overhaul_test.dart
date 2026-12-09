@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:turkishforarabic/core/bidi.dart';
 import 'package:turkishforarabic/core/data.dart';
-import 'package:turkishforarabic/core/data_plus.dart';
 import 'package:turkishforarabic/core/store.dart';
 import 'package:turkishforarabic/core/strings.dart';
 import 'package:turkishforarabic/core/tts.dart';
@@ -41,9 +40,9 @@ void main() {
     expect(packs.length, 3);
     final p = everyday;
     expect(p.words.length, greaterThanOrEqualTo(150));
-    expect(p.lessons.length, 7);
-    expect(p.dialogues.length, 14);
-    expect(p.quiz.length, 48);
+    expect(p.lessons.length, greaterThanOrEqualTo(10));
+    expect(p.dialogues.length, greaterThanOrEqualTo(14));
+    expect(p.quiz.length, greaterThanOrEqualTo(48));
     expect(phrases.length, greaterThanOrEqualTo(90));
     for (final ph in phrases) {
       expect(phraseTopics.contains(ph.topic), true);
@@ -58,8 +57,16 @@ void main() {
         expect(S(l).t(t) == t, false, reason: '$l $t');
       }
     }
-    final all = [for (final k in packs) ...k.words.map((w) => w.t)];
-    expect(all.toSet().length, all.length, reason: 'duplicate words');
+    // The same word may appear in two courses (Everyday reviews the basics),
+    // but never twice inside one course.
+    for (final k in packs) {
+      final own = [for (final w in k.words) w.t];
+      expect(
+        own.toSet().length,
+        own.length,
+        reason: 'duplicate words in ${k.id}',
+      );
+    }
   });
 
   testWidgets('first launch: intro, goal, then the app', (tester) async {

@@ -82,14 +82,12 @@ void main() {
         await _font('MaterialIcons', [
           '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
         ]);
-        await _font('Oxygen', [
-          'assets/fonts/oxygen/Oxygen-Bold.ttf',
-          'assets/fonts/oxygen/Oxygen-Regular.ttf',
-        ]);
-        await _font('Almarai', [
-          'assets/fonts/almarai/Almarai-Bold.ttf',
-          'assets/fonts/almarai/Almarai-Regular.ttf',
-        ]);
+        await _font('Cairo', [
+        'assets/fonts/cairo/Cairo-Regular.ttf',
+        'assets/fonts/cairo/Cairo-SemiBold.ttf',
+        'assets/fonts/cairo/Cairo-ExtraBold.ttf',
+      ]);
+        
         t.view.physicalSize = const Size(1080, 3300);
         t.view.devicePixelRatio = 3;
         addTearDown(t.view.reset);

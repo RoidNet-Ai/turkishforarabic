@@ -12,7 +12,9 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
 import 'flashcard_page.dart';
+import 'listening_page.dart';
 import 'paywall_page.dart';
+import 'reading_page.dart';
 import 'widgets.dart';
 
 class _Q {
@@ -28,6 +30,8 @@ const _modeIcons = [
   Icons.spellcheck_rounded,
   Icons.style_rounded,
   Icons.assignment_turned_in_rounded,
+  Icons.article_rounded,
+  Icons.headphones_rounded,
 ];
 const _modeColors = [
   Color(0xFFAD1457),
@@ -36,6 +40,8 @@ const _modeColors = [
   Color(0xFF5E35B1),
   Color(0xFF2E7D6B),
   Color(0xFF1565C0),
+  Color(0xFF3F6FD1),
+  Color(0xFFB7791F),
 ];
 
 /// Modes 2 (typing) and 3 (grammar quiz) are Pro.
@@ -355,7 +361,7 @@ class _PracticeTabState extends State<PracticeTab> {
           const SizedBox(height: 16),
           Text(s.t('mode'), style: theme.textTheme.titleMedium),
           const SizedBox(height: 8),
-          for (var k = 0; k < skillCount + 2; k++)
+          for (var k = 0; k < skillCount + 4; k++)
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
@@ -372,6 +378,18 @@ class _PracticeTabState extends State<PracticeTab> {
                         MaterialPageRoute<void>(
                           builder: (_) =>
                               FlashcardPage(store: st, s: s, topic: topic),
+                        ),
+                      );
+                    } else if (k == 6) {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => PassagesPage(store: st, s: s),
+                        ),
+                      );
+                    } else if (k == 7) {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => ListeningPage(store: st, s: s),
                         ),
                       );
                     } else {

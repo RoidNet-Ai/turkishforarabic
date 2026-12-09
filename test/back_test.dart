@@ -98,6 +98,7 @@ void main() {
     await boot(t, {'onboarded': true});
     await t.tap(find.text('Lessons'));
     await t.pumpAndSettle();
+    await t.scrollUntilVisible(find.text('Verb tables'), 200);
     await t.tap(find.text('Verb tables'));
     await t.pumpAndSettle();
     expect(find.byType(VerbPage), findsOneWidget);

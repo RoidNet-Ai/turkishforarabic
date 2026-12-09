@@ -34,16 +34,12 @@ void main() {
       await _font('MaterialIcons', [
         '$sdk/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
       ]);
-      await _font('Oxygen', [
-        'assets/fonts/oxygen/Oxygen-Bold.ttf',
-        'assets/fonts/oxygen/Oxygen-Regular.ttf',
+      await _font('Cairo', [
+        'assets/fonts/cairo/Cairo-Regular.ttf',
+        'assets/fonts/cairo/Cairo-SemiBold.ttf',
+        'assets/fonts/cairo/Cairo-ExtraBold.ttf',
       ]);
-      await _font('Almarai', [
-        'assets/fonts/almarai/Almarai-Bold.ttf',
-        'assets/fonts/almarai/Almarai-ExtraBold.ttf',
-        'assets/fonts/almarai/Almarai-Light.ttf',
-        'assets/fonts/almarai/Almarai-Regular.ttf',
-      ]);
+      
       await _font('Roboto', [
         '/tmp/fonts/Roboto-Regular.ttf',
         '/tmp/fonts/Roboto-Bold.ttf',

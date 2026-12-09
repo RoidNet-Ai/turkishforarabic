@@ -7,7 +7,7 @@ import 'package:turkishforarabic/core/data.dart';
 import 'package:turkishforarabic/core/logic.dart';
 
 void main() {
-  final p = turkish;
+  final p = a1;
   test('data sane', () {
     expect(p.letters.length, 29);
     expect(p.words.map((w) => w.t).toSet().length, p.words.length);

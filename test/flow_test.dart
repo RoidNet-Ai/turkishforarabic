@@ -19,7 +19,7 @@ void main() {
     await tester.ensureVisible(find.text('Words'));
     await tester.tap(find.text('Words'));
     await tester.pumpAndSettle();
-    expect(find.text('${turkish.words.length} words'), findsOneWidget);
+    expect(find.text('${a1.words.length} words'), findsOneWidget);
 
     await tester.tap(find.text('Practice'));
     await tester.pumpAndSettle();
@@ -32,7 +32,7 @@ void main() {
     await tester.scrollUntilVisible(find.text('Next'), 200);
     expect(find.text('Next'), findsOneWidget);
     var seenAny = false;
-    for (var i = 0; i < turkish.quiz.length; i++) {
+    for (var i = 0; i < a1.quiz.length; i++) {
       if (seen(store, 'tr', i, 3)) seenAny = true;
     }
     expect(seenAny, true);
@@ -40,7 +40,7 @@ void main() {
     await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();
     expect(
-      find.textContaining('Seen 1 of ${turkish.quiz.length}'),
+      find.textContaining('Seen 1 of ${a1.quiz.length}'),
       findsOneWidget,
     );
 
