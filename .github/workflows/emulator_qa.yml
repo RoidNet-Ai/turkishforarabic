@@ -64,11 +64,14 @@ jobs:
         # the same tree with x86_64 included; a debug build also picks up the
         # AdMob test unit ids, which is what an emulator can actually fill.
         run: |
-          flutter clean
-          flutter pub get
-          flutter build apk --debug --target-platform android-x64 --no-pub \
-            --dart-define-from-file=revenuecat.dart_defines.json \
-            -PADMOB_APP_ID_ANDROID=${{ secrets.ADMOB_APP_ID_ANDROID }}
+          set -o pipefail
+          {
+            flutter clean
+            flutter pub get
+            flutter build apk --debug --target-platform android-x64 --no-pub \
+              --dart-define-from-file=revenuecat.dart_defines.json \
+              -PADMOB_APP_ID_ANDROID=${{ secrets.ADMOB_APP_ID_ANDROID }}
+          } 2>&1 | tee qa-build.log
           cp build/app/outputs/flutter-apk/app-debug.apk apk/app-release.apk
 
       - name: Enable KVM
@@ -106,6 +109,12 @@ jobs:
           echo '--- logcat signals ---'
           grep -iE 'banner|interstitial|app.?open|rewarded|Purchases|offerings|BillingClient|ConfigurationError' \
             logcat.txt | tail -200 || echo 'no matching lines'
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-build-log
+          path: qa-build.log
 
       - name: Publish to the qa-shots branch
         if: always()
