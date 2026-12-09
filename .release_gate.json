@@ -1,0 +1,6 @@
+{
+  "allow": [
+    {"file": "lib/features/settings_tab.dart", "why": "the phrase 'Merhaba! Türkçe öğreniyorum.' is a sample sentence of the language being taught, shown on purpose in Turkish"},
+    {"file": "lib/features/verb_page.dart", "why": "Arabic example sentences are the course content of this Arabic-to-Turkish app"}
+  ]
+}
