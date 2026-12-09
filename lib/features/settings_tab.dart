@@ -96,26 +96,34 @@ class _SettingsTabState extends State<SettingsTab> {
     ),
   );
 
-  /// Hidden behind a long press on the version: what the ads SDK is doing,
-  /// so a tester can read the real reason from the phone instead of guessing.
+  /// Hidden behind a long press on the version: what the ads SDK is doing and
+  /// which unit ids this build carries, so a tester can screenshot the real
+  /// reason instead of guessing between "not wired" and "no fill".
   void _adsDiagnostics() {
-    final units = <String>[
-      if (Money.bannerUnitId.isNotEmpty) 'banner',
-      if (Money.interstitialUnitId.isNotEmpty) 'interstitial',
-      if (Money.appOpenUnitId.isNotEmpty) 'app-open',
-      if (Money.rewardedUnitId.isNotEmpty) 'rewarded',
-      if (Money.nativeUnitId.isNotEmpty) 'native',
-    ];
-    final text = [
+    final ids = <String, String>{
+      'Banner': Money.bannerUnitId,
+      'Interstitial': Money.interstitialUnitId,
+      'App open': Money.appOpenUnitId,
+      'Rewarded': Money.rewardedUnitId,
+      'Native': Money.nativeUnitId,
+    };
+    final lines = <String>[
       '${s.t('ad_diag_sdk')}: ${s.t(Money.adsReady.value ? 'yes' : 'no')}',
-      '${s.t('ad_diag_units')}: ${units.isEmpty ? s.t('none') : units.join(', ')}',
+      for (final e in ids.entries)
+        '${e.key}: ${e.value.isEmpty ? s.t('not_set') : e.value}',
       '${s.t('ad_diag_error')}: ${FullScreenAds.lastError.value ?? s.t('none')}',
-    ].join('\n');
+    ];
     showDialog<void>(
       context: context,
       builder: (c) => AlertDialog(
         title: Text(s.t('ad_diag')),
-        content: Text(text),
+        content: SingleChildScrollView(
+          child: SelectableText(
+            lines.join('\n'),
+            textDirection: TextDirection.ltr,
+            style: const TextStyle(fontSize: 12.5, height: 1.5),
+          ),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(c),

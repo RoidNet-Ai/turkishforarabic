@@ -46,6 +46,7 @@ const extraEn = {
   'yes': 'Yes',
   'no': 'No',
   'none': 'None',
+  'not_set': 'Not set',
 };
 
 const extraAr = {
@@ -92,4 +93,5 @@ const extraAr = {
   'yes': 'نعم',
   'no': 'لا',
   'none': 'لا يوجد',
+  'not_set': 'غير مهيأ',
 };

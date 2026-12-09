@@ -35,7 +35,7 @@ void main() {
         PackageInfo.setMockInitialValues(
           appName: 'Turkish for Arabic Speakers',
           packageName: 'com.roidnet.turkishforarabic',
-          version: '1.3.0',
+          version: '1.3.1',
           buildNumber: '1',
           buildSignature: '',
         );
@@ -136,6 +136,8 @@ void main() {
         await shoot(); // 14 settings middle
         await tester.drag(find.byType(ListView).first, const Offset(0, -900));
         await shoot(); // 15 settings bottom
+        await tester.longPress(find.textContaining('1.3.1'));
+        await shoot(); // 16 ads diagnostics
       },
     );
   }
