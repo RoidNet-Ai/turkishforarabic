@@ -13,11 +13,11 @@ const a1Letters = <Letter>[
       'أم',
       'mother',
     ),
-    Letter('B', 'b', 'Like Arabic ب.', 'مثل حرف ب.', 'baba', 'أب', 'father'),
+    Letter('B', 'b', 'Like the "b" in "book".', 'مثل حرف ب.', 'baba', 'أب', 'father'),
     Letter(
       'C',
       'c',
-      'Like Arabic ج in "جمل" (not the Egyptian g).',
+      'The "j" in "jam". Never a "k".',
       'مثل حرف ج في "جمل" (وليس الجيم المصرية).',
       'cam',
       'زجاج',
@@ -26,27 +26,27 @@ const a1Letters = <Letter>[
     Letter(
       'Ç',
       'ç',
-      '"ch" as in "church". Arabic has no single letter for it: say ت + ش quickly.',
+      '"ch" as in "church", as in "chair".',
       'صوت "تش" مثل "church". لا يوجد له حرف في العربية: انطق ت ثم ش بسرعة.',
       'çay',
       'شاي',
       'tea',
     ),
-    Letter('D', 'd', 'Like Arabic د.', 'مثل حرف د.', 'deniz', 'بحر', 'sea'),
+    Letter('D', 'd', 'Like the "d" in "door".', 'مثل حرف د.', 'deniz', 'بحر', 'sea'),
     Letter(
       'E',
       'e',
-      'Like "e" in "bed", between a fatha and a kasra.',
+      'Like the "e" in "bed", short and open.',
       'مثل "e" في "bed"، بين الفتحة والكسرة.',
       'el',
       'يد',
       'hand',
     ),
-    Letter('F', 'f', 'Like Arabic ف.', 'مثل حرف ف.', 'fil', 'فيل', 'elephant'),
+    Letter('F', 'f', 'Like the "f" in "fish".', 'مثل حرف ف.', 'fil', 'فيل', 'elephant'),
     Letter(
       'G',
       'g',
-      'Always hard, like the Egyptian ج or "g" in "go", even before e and i.',
+      'Always hard, like the "g" in "go", even before e and i.',
       'دائماً شديدة مثل الجيم المصرية أو "g" في "go"، حتى قبل e وi.',
       'gece',
       'ليل',
@@ -64,7 +64,7 @@ const a1Letters = <Letter>[
     Letter(
       'H',
       'h',
-      'Like Arabic ه and always pronounced, even at the end of a syllable.',
+      'Like the "h" in "hello", always pronounced, even at the end of a syllable.',
       'مثل حرف ه وتُنطق دائماً حتى في آخر المقطع.',
       'hava',
       'هواء، طقس',
@@ -73,7 +73,7 @@ const a1Letters = <Letter>[
     Letter(
       'I',
       'ı',
-      'No Arabic equivalent. A short vowel made with the tongue back and lips not rounded, between a kasra and a damma.',
+      'A short vowel with the tongue pulled back and the lips not rounded, close to the "i" in "bit" but further back.',
       'لا مقابل له في العربية. حركة قصيرة اللسان فيها إلى الخلف والشفتان غير مستديرتين، بين الكسرة والضمة.',
       'ışık',
       'ضوء',
@@ -82,7 +82,7 @@ const a1Letters = <Letter>[
     Letter(
       'İ',
       'i',
-      'Short "i", like a kasra. Note the dot: İ is a different letter from I.',
+      'The "i" in "sit". Note the dot: İ is a different letter from I.',
       '"i" قصيرة مثل الكسرة. انتبه للنقطة: İ حرف مختلف عن I.',
       'iki',
       'اثنان',
@@ -91,7 +91,7 @@ const a1Letters = <Letter>[
     Letter(
       'J',
       'j',
-      'Like the French "j" or Persian ژ. Rare, mostly in loan words.',
+      'Like the "s" in "measure", the French j. Rare, mostly in loan words.',
       'مثل "j" الفرنسية أو الحرف الفارسي ژ. نادر وأكثره في الكلمات المستعارة.',
       'garaj',
       'مرآب',
@@ -100,7 +100,7 @@ const a1Letters = <Letter>[
     Letter(
       'K',
       'k',
-      'Like Arabic ك. Before e, i, ö, ü it is a little softer.',
+      'Like the "k" in "kite". Before e, i, ö, ü it is a little softer.',
       'مثل حرف ك. قبل e وi وö وü تكون أنعم قليلاً.',
       'kedi',
       'قط',
@@ -109,18 +109,18 @@ const a1Letters = <Letter>[
     Letter(
       'L',
       'l',
-      'Like Arabic ل.',
+      'Like the "l" in "lamp".',
       'مثل حرف ل.',
       'lale',
       'زهرة التوليب',
       'tulip',
     ),
-    Letter('M', 'm', 'Like Arabic م.', 'مثل حرف م.', 'masa', 'طاولة', 'table'),
-    Letter('N', 'n', 'Like Arabic ن.', 'مثل حرف ن.', 'ne', 'ماذا', 'what'),
+    Letter('M', 'm', 'Like the "m" in "moon".', 'مثل حرف م.', 'masa', 'طاولة', 'table'),
+    Letter('N', 'n', 'Like the "n" in "night".', 'مثل حرف ن.', 'ne', 'ماذا', 'what'),
     Letter(
       'O',
       'o',
-      'Rounded "o", like a short damma with rounded lips.',
+      'Rounded "o", like the "o" in "more" but shorter.',
       '"o" مستديرة مثل ضمة قصيرة مع استدارة الشفتين.',
       'okul',
       'مدرسة',
@@ -129,7 +129,7 @@ const a1Letters = <Letter>[
     Letter(
       'Ö',
       'ö',
-      'Not in Arabic. Say "o" with the tongue forward, as in German ö or French "eu".',
+      'Not in English. Say "e" with the lips rounded, as in German ö.',
       'غير موجودة في العربية. انطق "o" مع تقديم اللسان كما في ö الألمانية.',
       'göz',
       'عين',
@@ -138,7 +138,7 @@ const a1Letters = <Letter>[
     Letter(
       'P',
       'p',
-      'Not in Arabic. Like ب but with no voice, with a small puff of air.',
+      'Like the "p" in "pen", with a small puff of air.',
       'غير موجودة في العربية. مثل ب لكن بلا اهتزاز في الأحبال الصوتية وبنفَس خفيف.',
       'para',
       'مال',
@@ -147,18 +147,18 @@ const a1Letters = <Letter>[
     Letter(
       'R',
       'r',
-      'Like Arabic ر, a light tap of the tongue.',
+      'A light tap of the tongue, like the Scottish r.',
       'مثل حرف ر بنقرة خفيفة من اللسان.',
       'renk',
       'لون',
       'colour',
     ),
-    Letter('S', 's', 'Like Arabic س.', 'مثل حرف س.', 'su', 'ماء', 'water'),
-    Letter('Ş', 'ş', 'Like Arabic ش.', 'مثل حرف ش.', 'şeker', 'سكر', 'sugar'),
+    Letter('S', 's', 'Like the "s" in "sun".', 'مثل حرف س.', 'su', 'ماء', 'water'),
+    Letter('Ş', 'ş', 'Like the "sh" in "ship".', 'مثل حرف ش.', 'şeker', 'سكر', 'sugar'),
     Letter(
       'T',
       't',
-      'Like Arabic ت (not the heavy ط).',
+      'Like the "t" in "top".',
       'مثل حرف ت (وليس ط المفخمة).',
       'tuz',
       'ملح',
@@ -167,7 +167,7 @@ const a1Letters = <Letter>[
     Letter(
       'U',
       'u',
-      'Rounded "u", like a long damma.',
+      'Rounded "u", like the "oo" in "boot" but shorter.',
       '"u" مستديرة مثل الضمة الطويلة.',
       'uzun',
       'طويل',
@@ -176,7 +176,7 @@ const a1Letters = <Letter>[
     Letter(
       'Ü',
       'ü',
-      'Not in Arabic. Shape the lips as for و but say ي with the tongue.',
+      'Not in English. Shape the lips as for "oo" but say "ee" with the tongue, as in German ü.',
       'غير موجودة في العربية. استدر الشفتين كما لحرف و وانطق ي باللسان.',
       'üç',
       'ثلاثة',
@@ -185,7 +185,7 @@ const a1Letters = <Letter>[
     Letter(
       'V',
       'v',
-      'Like English "v" (Arabic ڤ), between ف and و.',
+      'Like the "v" in "van".',
       'مثل "v" الإنجليزية (ڤ)، بين ف وو.',
       'vapur',
       'باخرة',
@@ -194,13 +194,13 @@ const a1Letters = <Letter>[
     Letter(
       'Y',
       'y',
-      'The consonant ي, like "y" in "yes".',
+      'Like the "y" in "yes".',
       'حرف ي الساكن مثل "y" في "yes".',
       'yol',
       'طريق',
       'road',
     ),
-    Letter('Z', 'z', 'Like Arabic ز.', 'مثل حرف ز.', 'zaman', 'وقت', 'time'),
+    Letter('Z', 'z', 'Like the "z" in "zoo".', 'مثل حرف ز.', 'zaman', 'وقت', 'time'),
 ];
 
 final a1Lessons = parseLessons('''
@@ -470,7 +470,7 @@ ex|Kitabım.|كتابي.|My book.
 ex|Araban nerede?|أين سيارتك؟|Where is your car?
 ex|Gözlerim.|عيوني.|My eyes.
 ex|Adınız ne?|ما اسمكم؟|What is your name?
-tip|Arabic says كتابي with one suffix. Turkish can add the owner too: Ali-nin kitab-ı, with an ending on both words.|العربية تقول «كتابي» بلاحقة واحدة. التركية تضيف المالك أيضاً: Ali-nin kitab-ı، لاحقة على الكلمتين.
+tip|Turkish marks the owner on both words: Ali-nin kitab-ı, with an ending on the name and on the thing owned.|العربية تقول «كتابي» بلاحقة واحدة. التركية تضيف المالك أيضاً: Ali-nin kitab-ı، لاحقة على الكلمتين.
 === lesson
 title|Whose? The genitive -ın|الإضافة
 unit|3|الحالات|Cases
@@ -1087,8 +1087,8 @@ q|Which is the correct question: "How are you?" to a group|أي سؤال صحي�
 q|Which number is "on beş"?|أي عدد هو on beş؟|15~50~5~25|0|on beş is ten plus five: 15.|‎on beş هي عشرة وخمسة: 15.
 q|Which number is "yirmi"?|أي عدد هو yirmi؟|20~12~2~200|0|yirmi is twenty.|‎yirmi هي عشرون.
 q|"Three books"|«ثلاثة كتب»|üç kitap~üç kitaplar~üç kitabı~üç kitap lar|0|After a number the noun stays singular.|بعد العدد يبقى الاسم مفرداً.
-q|Which letter is read like Arabic ج?|أي حرف يُقرأ كالجيم العربية؟|c~ç~ş~j|0|c is the Arabic ج, as in cam.|‎c هي الجيم العربية كما في cam.
-q|Which letter is read like Arabic ش?|أي حرف يُقرأ كالشين العربية؟|ş~s~ç~z|0|ş is the Arabic ش, as in şeker.|‎ş هي الشين العربية كما في şeker.
+q|Which letter sounds like the "j" in "jam"?|أي حرف يُقرأ كالجيم العربية؟|c~ç~ş~j|0|c is the "j" in "jam", as in cam.|‎c هي الجيم العربية كما في cam.
+q|Which letter sounds like the "sh" in "ship"?|أي حرف يُقرأ كالشين العربية؟|ş~s~ç~z|0|ş is the "sh" in "ship", as in şeker.|‎ş هي الشين العربية كما في şeker.
 q|Which letter is never pronounced as a consonant?|أي حرف لا يُنطق كحرف صحيح أبداً؟|ğ~g~y~h|0|ğ lengthens the vowel before it: dağ is said "daa".|‎ğ تُطيل الحركة قبلها: dağ تُنطق «داا».
 q|"There is water"|«يوجد ماء»|Su var.~Su yok.~Su değil.~Var su?|0|var means there is.|‎var تعني «يوجد».
 q|"There is no water"|«لا يوجد ماء»|Su yok.~Su var değil.~Su değil var.~Yok su var.|0|The negative of var is yok.|نفي var هو yok.
