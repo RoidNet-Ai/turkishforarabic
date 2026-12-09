@@ -363,20 +363,30 @@ Future<void> showPaywallWithDiscount(
   BuildContext context,
   Store store,
   S s,
+) =>
+    showPaywallWithDiscountOn(Navigator.of(context), store, s);
+
+/// Same as [showPaywallWithDiscount], for a caller that no longer has the
+/// context it started with: onboarding leaves for the app before the paywall
+/// opens, so no store call can strand its last button.
+Future<void> showPaywallWithDiscountOn(
+  NavigatorState nav,
+  Store store,
+  S s,
 ) async {
-  final bought = await Navigator.of(context).push<bool>(
+  final bought = await nav.push<bool>(
     MaterialPageRoute<bool>(
       fullscreenDialog: true,
       builder: (_) => PaywallPage(store: store, s: s),
     ),
   );
-  if (bought == true || Money.pro.value || !context.mounted) return;
+  if (bought == true || Money.pro.value || !nav.mounted) return;
   if (store.flag('disc_shown')) return;
   final d = await Money.discountOffering();
-  if (d == null || !context.mounted) return;
+  if (d == null || !nav.mounted) return;
   await store.setFlag('disc_shown', true);
-  if (!context.mounted) return;
-  await Navigator.of(context).push<bool>(
+  if (!nav.mounted) return;
+  await nav.push<bool>(
     MaterialPageRoute<bool>(
       fullscreenDialog: true,
       builder: (_) => PaywallPage(store: store, s: s, discount: true),

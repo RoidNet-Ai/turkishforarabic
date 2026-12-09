@@ -37,17 +37,23 @@ class _OnboardingPageState extends State<OnboardingPage> {
   }
 
   Future<void> _finish() async {
-    await st.setOnboarded();
-    if (!mounted) return;
-    // The paywall is the last screen of the introduction; closing it shows
-    // the one-time discount (if a real one exists), then the app.
-    if (Money.available && !Money.pro.value) {
-      await showPaywallWithDiscount(context, st, s);
+    final nav = Navigator.of(context);
+    try {
+      await st.setOnboarded();
+    } catch (e) {
+      debugPrint('onboarding flag: $e');
     }
     if (!mounted) return;
-    Navigator.of(context).pushReplacement(
+    // Leave onboarding for good BEFORE anything else happens. The paywall and
+    // the one-time discount open on top of the app and are never awaited, so
+    // no store call can strand this button. Awaiting that flow was the dead
+    // end: the discount step waits on the store.
+    nav.pushReplacement(
       MaterialPageRoute<void>(builder: (_) => HomePage(store: st)),
     );
+    if (Money.available && !Money.pro.value) {
+      showPaywallWithDiscountOn(nav, st, s);
+    }
   }
 
   void _next() {

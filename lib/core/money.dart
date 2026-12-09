@@ -105,7 +105,7 @@ class Money {
   static bool disabled = false; // tests
   static bool _configured = false;
 
-  static bool get available => !disabled && _configured;
+  static bool get available => debugAvailable ?? (!disabled && _configured);
 
   /// Tests can force the entitlement without RevenueCat.
   @visibleForTesting
@@ -133,10 +133,29 @@ class Money {
     pro.value = v;
   }
 
+  /// Test hooks: force the store as available, and replace the store call so
+  /// a stalled network can be reproduced.
+  @visibleForTesting
+  static bool? debugAvailable;
+  @visibleForTesting
+  static Future<Offerings?> Function()? offeringsOverride;
+
+  /// Never waits on the store forever: a stalled RevenueCat call gives up
+  /// after this, so no screen can sit on a spinner or a stuck button.
+  static const Duration storeTimeout = Duration(seconds: 5);
+
   static Future<Offerings?> offerings() async {
+    final override = offeringsOverride;
+    if (override != null) {
+      try {
+        return await override().timeout(storeTimeout);
+      } catch (_) {
+        return null;
+      }
+    }
     if (!available) return null;
     try {
-      return await Purchases.getOfferings();
+      return await Purchases.getOfferings().timeout(storeTimeout);
     } catch (_) {
       return null;
     }
