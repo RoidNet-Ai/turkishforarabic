@@ -93,8 +93,14 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: |
             adb install -r apk/app-release.apk
-            python3 .github/qa/walk.py "${{ inputs.package }}" shots || true
+            # The walk fails the step when a tap changes nothing: a run that
+            # publishes the same screen twice is worse than no run.
+            set +e
+            python3 .github/qa/walk.py "${{ inputs.package }}" shots
+            walk_rc=$?
             adb logcat -d > logcat.txt || true
+            echo "walk exit code: $walk_rc"
+            exit $walk_rc
 
       - name: Ad and billing signals
         if: always()

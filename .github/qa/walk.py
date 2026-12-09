@@ -23,13 +23,28 @@ def adb(*args, timeout=30):
                           timeout=timeout)
 
 
-def shot(name):
+_last_frame = [None]
+
+
+def shot(name, must_change=False):
+    """Capture a frame. With must_change, an identical frame to the previous
+    one means the input sequence landed on nothing: the run goes red instead of
+    publishing the same screen twice."""
     shot_no[0] += 1
     path = os.path.join(out, '%02d-%s.png' % (shot_no[0], name))
+    frame = subprocess.run(['adb', 'exec-out', 'screencap', '-p'],
+                           capture_output=True, timeout=60).stdout
+    same = frame == _last_frame[0]
+    if same:
+        path = os.path.join(out, '%02d-%s-DUPLICATE.png' % (shot_no[0], name))
     with open(path, 'wb') as f:
-        f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'],
-                               capture_output=True, timeout=60).stdout)
-    print('shot', path)
+        f.write(frame)
+    print('shot', path, '(identical to the previous frame)' if same else '')
+    _last_frame[0] = frame
+    if same and must_change:
+        raise SystemExit('walk stopped: %s is identical to the previous frame, '
+                         'so the tap before it did nothing' % os.path.basename(path))
+    return path
 
 
 def ui():
@@ -64,16 +79,33 @@ def tap_bounds(bounds):
     return True
 
 
-def tap(*cands):
-    """Tap the first node whose text matches any candidate, else a fallback."""
+def signature():
+    return tuple(sorted(text for text, _ in labels()))
+
+
+def tap_and_wait(*cands, wait=8.0):
+    """Tap the first matching node, then wait until the screen actually
+    changes. Returns True only when a node was found and the next screen
+    arrived, so a tap that lands on nothing is visible in the result."""
+    before = signature()
     for c in cands:
         for text, bounds in labels():
             if c.lower() in text.lower():
-                if tap_bounds(bounds):
-                    time.sleep(1.5)
-                    return True
-    # A short list of common tab positions, so a missing label still moves.
+                if not tap_bounds(bounds):
+                    continue
+                deadline = time.time() + wait
+                while time.time() < deadline:
+                    time.sleep(0.6)
+                    if signature() != before:
+                        time.sleep(0.8)  # let the transition finish
+                        return True
+                return False
     return False
+
+
+def tap(*cands):
+    """Backwards-compatible tap used by the walk steps."""
+    return tap_and_wait(*cands)
 
 
 def back():
@@ -84,6 +116,17 @@ def back():
 def swipe_up():
     adb('shell', 'input', 'swipe', '540', '1500', '540', '600', '300')
     time.sleep(1.2)
+
+
+def skip_onboarding(max_steps=8):
+    """Walk past onboarding before anything else. The first run tapped 'Learn'
+    while the app was still on the welcome screen, so every later frame was the
+    same screen."""
+    for _ in range(max_steps):
+        if not tap_and_wait('Next', 'İleri', 'التالي', 'Continue', 'Devam',
+                            'Skip', 'Atla', 'Başla', 'Start', 'ابدأ'):
+            break
+        shot('onboarding-step', must_change=True)
 
 
 def walk(tag):
@@ -100,7 +143,7 @@ def walk(tag):
         if steps:
             for cands in steps:
                 tap(*cands)
-        shot(tag + '-' + name)
+        shot(tag + '-' + name, must_change=True)
         if name in ('lesson', 'quiz'):
             swipe_up()
             shot(tag + '-' + name + '-scrolled')
@@ -134,6 +177,7 @@ adb('shell', 'pm', 'clear', pkg)
 adb('shell', 'monkey', '-p', pkg, '-c', 'android.intent.category.LAUNCHER', '1')
 time.sleep(6)
 
+skip_onboarding()
 walk('en')
 switch_language()
 walk('ar')
