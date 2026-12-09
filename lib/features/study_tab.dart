@@ -500,7 +500,7 @@ class _StudyTabState extends State<StudyTab> {
                   child: const Icon(Icons.lock_outline),
                 ),
                 title: Text(s.a('${i + 1}. ${ar ? l.titleAr : l.titleEn}')),
-                subtitle: Text(s.t('pro_locked')),
+                subtitle: Text(s.f('pro_locked', {'n': Money.freeLessonsFor(p.id) + 1})),
                 onTap: () => _offerLessonUnlock('${p.id}_$i'),
               ),
             ),
