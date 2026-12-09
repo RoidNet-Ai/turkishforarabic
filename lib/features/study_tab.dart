@@ -131,8 +131,8 @@ class _StudyTabState extends State<StudyTab> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(
       content: Text(granted > 0
-          ? 'Bugün 1 $noun daha açıldı.'
-          : 'Bugün bu bölümün tamamı açık.'),
+          ? s.f('ad_unlocked_item', {'n': granted})
+          : s.t('ad_unlocked_section')),
     ));
   }
 
@@ -523,7 +523,10 @@ class _StudyTabState extends State<StudyTab> {
               const SizedBox(width: 6),
               Expanded(
                 child: Text(
-                  'Ücretsiz ${_freeLessons(p)} ders · Pro ile ${p.lessons.length - _freeLessons(p)} ders',
+                  s.f('free_line', {
+                    'n': _freeLessons(p),
+                    'm': p.lessons.length - _freeLessons(p),
+                  }),
                   style: theme.textTheme.bodySmall,
                 ),
               ),
@@ -531,7 +534,7 @@ class _StudyTabState extends State<StudyTab> {
                 onPressed: () =>
                     _offerAdUnlock(_lessonsUnit(p), p.lessons.length, 'ders'),
                 icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
-                label: const Text('+${AdUnlocks.perItem} ders'),
+                label: Text(s.f('add_items', {'n': AdUnlocks.perItem})),
               ),
             ],
           ),
@@ -603,7 +606,7 @@ class _StudyTabState extends State<StudyTab> {
                 onPressed: () =>
                     _offerAdUnlock(_lessonsUnit(p), p.lessons.length, 'ders'),
                 icon: const Icon(Icons.play_circle_outline_rounded, size: 18),
-                label: const Text('+${AdUnlocks.perItem} ders'),
+                label: Text(s.f('add_items', {'n': AdUnlocks.perItem})),
               ),
               onTap: () =>
                   _offerAdUnlock(_lessonsUnit(p), p.lessons.length, 'ders'),

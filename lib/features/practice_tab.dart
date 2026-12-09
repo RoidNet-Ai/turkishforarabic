@@ -208,8 +208,8 @@ class _PracticeTabState extends State<PracticeTab> {
       SnackBar(
         content: Text(
           granted > 0
-              ? 'Bugün için $granted soru daha açıldı.'
-              : 'Bugünkü tüm sorular açık.',
+              ? s.f('ad_unlocked_q', {'n': granted})
+              : s.t('ad_unlocked_all'),
         ),
       ),
     );
