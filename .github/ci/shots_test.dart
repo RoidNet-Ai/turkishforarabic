@@ -183,7 +183,27 @@ void main() {
     }
 
     final sp = await SharedPreferences.getInstance();
+    // Fixture: a plausible used device, for screenshots only. Never runs in a real install.
+    final _tn = DateTime.now();
+    final _tday = DateTime.utc(_tn.year, _tn.month, _tn.day).millisecondsSinceEpoch ~/ 86400000;
     await sp.setBool('onboarded', true);
+    await sp.setDouble('level', 1);
+    await sp.setDouble('daily_goal', 10);
+    for (var i = 0; i < 5; i++) {
+      await sp.setDouble('seen_tr_$i', 1.0);
+    }
+    for (var i = 0; i < 42; i++) {
+      await sp.setDouble('b_tr_${i}_0', (i % 5).toDouble());
+      await sp.setDouble('d_tr_${i}_0', (_tday - 2 + (i % 4)).toDouble());
+    }
+    for (var i = 0; i < 18; i++) {
+      await sp.setDouble('b_tr_${i}_1', (i % 4).toDouble());
+      await sp.setDouble('d_tr_${i}_1', (_tday - 1 + (i % 3)).toDouble());
+    }
+    const _acts = [24, 18, 27, 14, 21, 16, 25];
+    for (var k = 0; k < _acts.length; k++) {
+      await sp.setDouble('act_${_tday - k}', _acts[k].toDouble());
+    }
     await Future.any([app.main(), Future<void>.delayed(const Duration(seconds: 45))]);
     await pumpFor(t, 7000);
 
