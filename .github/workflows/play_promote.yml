@@ -1,0 +1,42 @@
+name: Promote Play release (internal only)
+
+# Rolls an existing draft release on the internal track out to internal
+# testers. Never uploads, never touches alpha, beta or production, and never
+# submits anything for review: internal testing needs no Google review.
+# Secret: FIREBASE_SA_JSON, the same roidnet-ci service account play_upload uses.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: 'Version code of the draft release to roll out (e.g. 25)'
+        required: true
+      track:
+        description: 'Track (internal only)'
+        required: true
+        default: 'internal'
+
+permissions:
+  contents: read
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install deps
+        run: pip install google-auth requests
+
+      - name: Roll out on internal
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          python3 .github/play_promote.py com.roidnet.turkishforarabic "${{ github.event.inputs.track }}" "${{ github.event.inputs.version_code }}"
