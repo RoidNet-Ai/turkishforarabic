@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'core/ads/fullscreen_ads.dart';
 import 'core/money.dart';
 import 'core/store.dart';
+import 'core/strings.dart';
 import 'core/theme.dart';
 import 'core/tts.dart';
 import 'features/home_page.dart';
@@ -53,6 +54,12 @@ class TurkishForArabic extends StatelessWidget {
       // Counts in-app screen changes so the interstitial fires on navigation
       // (a capped cadence, never on every tap).
       navigatorObservers: [AdNavObserver()],
+      // The stored choice drives the whole app, not only our own strings, so
+      // framework-supplied text and direction follow it too (date pickers,
+      // dialogs, text selection menus).
+      locale: Locale(store.locale),
+      supportedLocales: [for (final c in kLocales) Locale(c)],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       theme: AppTheme.of(Brightness.light),
       darkTheme: AppTheme.of(Brightness.dark),
       themeMode: switch (store.themeMode) {
