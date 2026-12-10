@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:turkishforarabic/main.dart' as app;
+import 'package:turkishforarabic/features/paywall_page.dart';
 
 Future<void> pumpFor(WidgetTester t, int ms) async {
   for (var i = 0; i < ms ~/ 100; i++) {
