@@ -135,13 +135,31 @@ void main() {
       await run();
       // Turkish is a shipped locale now, so its listing frames come from the
       // app in Turkish rather than English frames under Turkish captions.
+      //
+      // The Turkish set shoots chrome and course structure only: the course
+      // content itself exists in English and Arabic, so a frame that showed a
+      // letter note or a word meaning would advertise English text as Turkish.
       await tester.tap(find.byIcon(Icons.settings));
       await settle();
       await tester.tap(find.text('Türkçe'));
       await settle();
       lang = 'tr';
       n = 0;
-      await run();
+      await tester.tap(find.byIcon(Icons.school));
+      await settle();
+      await shoot(); // 1 home
+      await tester.tap(find.byIcon(Icons.quiz));
+      await settle();
+      await shoot(); // 2 practice
+      await tester.tap(find.byIcon(Icons.insights));
+      await settle();
+      await shoot(); // 3 progress
+      await tester.tap(find.byIcon(Icons.menu_book));
+      await settle();
+      await shoot(); // 4 about
+      await tester.tap(find.byIcon(Icons.settings));
+      await settle();
+      await shoot(); // 5 settings
     },
   );
 }
