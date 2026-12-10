@@ -110,6 +110,9 @@ class S {
 
   static Set<String> debugKeys(String l) => _tables[l]!.keys.toSet();
 
+  /// The whole table, for the shared completeness guard. Test-facing only.
+  static Map<String, Map<String, String>> get debugTables => _tables;
+
   static final _tables = <String, Map<String, String>>{
     'en': {..._en, ...moreEn, ...extraEn},
     'ar': {..._ar, ...moreAr, ...extraAr},
