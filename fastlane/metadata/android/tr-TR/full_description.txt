@@ -7,7 +7,7 @@ Arapça açıklamalarla Türkçe öğren.
 - Arapça anlatılan gramer, fiiller, testler, seri ve günlük hedef
 - Hesap gerekmez
 
-Ücretsiz: her kursun ilk ders ve diyalogları, günde 3 alıştırma turu, reklamlarla. Pro: tüm dersler, diyaloglar ve ifade konuları, fiil tabloları, bilgi kartları ve deneme sınavları, sınırsız alıştırma, tüm reklamlar kaldırılır.
+Ücretsiz: her kursun ders, diyalog ve ifade konularının %35'i (en fazla 100 içerik), günde 3 alıştırma turu, reklamlarla. Pro: tüm dersler, diyaloglar ve ifade konuları, fiil tabloları, bilgi kartları ve deneme sınavları, sınırsız alıştırma, tüm reklamlar kaldırılır.
 
 Uygulamada reklamlar bulunur (Google AdMob); reklamlar cihazınızın reklam kimliğini kullanabilir. Herhangi bir satın alma tüm reklamları kaldırır.
 
