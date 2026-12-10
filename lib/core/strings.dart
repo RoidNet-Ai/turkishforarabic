@@ -3,8 +3,8 @@ import 'strings_extra.dart';
 import 'strings_more.dart';
 
 /// UI strings. Locale tables hold every user-visible string (no hardcoded UI text).
-const kLocales = ['en', 'ar'];
-const localeNames = {'en': 'English', 'ar': 'العربية'};
+const kLocales = ['en', 'ar', 'tr'];
+const localeNames = {'en': 'English', 'ar': 'العربية', 'tr': 'Türkçe'};
 
 class S {
   S(this.code);
@@ -113,6 +113,7 @@ class S {
   static final _tables = <String, Map<String, String>>{
     'en': {..._en, ...moreEn, ...extraEn},
     'ar': {..._ar, ...moreAr, ...extraAr},
+    'tr': {..._tr, ...moreTr, ...extraTr},
   };
 
   static const _en = {
@@ -267,5 +268,82 @@ class S {
     'i1_b': 'ابدأ بالأصوات ثم الدروس بالترتيب. تدرّب على الكلمات والقواعد في تبويب التدريب. تعرض الحوارات الكلمات في محادثات قصيرة.',
     'i2_t': 'التكرار المتباعد',
     'i2_b': 'تقع العناصر في خمسة صناديق. الإجابة الصحيحة ترفع العنصر صندوقاً ويتأخر الاستعراض التالي (في اليوم نفسه، ثم بعد 1، 3، 7، 21 يومًا). والخاطئة تنزل به إلى الصندوق الأول.',
+  };
+
+  static const _tr = {
+    'app_name': 'Araplar için Türkçe',
+    'tab_learn': 'Öğren',
+    'tab_practice': 'Alıştırma',
+    'tab_stats': 'İlerleme',
+    'tab_info': 'Bilgi',
+    'tab_settings': 'Ayarlar',
+    'all': 'Tümü',
+    'hero_continue': 'Derslere devam et',
+    'sec0': 'Sesler',
+    'sec1': 'Dersler',
+    'sec2': 'Diyaloglar',
+    'sec3': 'Kelimeler',
+    'tp_greet': 'Selamlaşma',
+    'tp_num': 'Sayılar',
+    'tp_fam': 'Aile',
+    'tp_food': 'Yemek',
+    'tp_place': 'Yerler',
+    'tp_verb': 'Fiiller',
+    'tp_adj': 'Sıfatlar',
+    'tp_time': 'Zaman',
+    'tp_colour': 'Renkler',
+    'tp_q': 'Soru kelimeleri',
+    'tp_thing': 'Nesneler',
+    'tp_health': 'Sağlık',
+    'tp_travel': 'Yolculuk',
+    'tp_work': 'İş ve eğitim',
+    'tp_verb2': 'Daha çok fiil',
+    'tp_link2': 'Bağlaçlar',
+    'tp_daily': 'Günlük hayat',
+    'tp_feel': 'Duygular',
+    'tp_city': 'Şehirde',
+    'tp_nature': 'Doğa ve hava',
+    'sounds_intro': 'Türkçe yazıldığı gibi okunur: her harfin tek bir sesi vardır. Bunlar, Arapçadaki en yakın sesiyle birlikte 29 harf ve dikkat edilecek farklar.',
+    'n_words': '{n} kelime',
+    'topic': 'Konu',
+    'mode': 'Bir mod seç',
+    'mode0': 'Türkçe kelimeden anlamına (seçmeli)',
+    'mode1': 'Anlamdan Türkçe kelimeye (seçmeli)',
+    'mode2': 'Anlamdan Türkçe kelimeye (yazarak)',
+    'mode3': 'Dil bilgisi testi (seçmeli)',
+    'q0': 'Bu kelime ne demek?',
+    'q1': 'Bu anlam hangi Türkçe kelime?',
+    'q2': 'Şunun Türkçesini yaz:',
+    'q3': 'Doğru biçimi seç:',
+    'type_word': 'Türkçe kelimeyi yaz',
+    'check': 'Kontrol et',
+    'right': 'Doğru',
+    'wrong': 'Olmadı. Cevap: {a}',
+    'next': 'Sonraki',
+    'finish': 'Bitir',
+    'score': 'Puan: {r} / {n}',
+    'progress': 'Soru {i} / {n}',
+    'stats_h': 'İlerlemen',
+    'stat_row': 'Görülen {s} / {t}. Şimdi tekrar: {d}. Öğrenilen: {m}.',
+    'pro_go': 'Pro planları gör',
+    'pro_thanks': 'Teşekkürler! Pro açık.',
+    'pro_failed': 'Satın alma tamamlanmadı.',
+    'pro_restored': 'Satın alımlar geri yüklendi.',
+    'pro_none': 'Geri yüklenecek satın alım yok.',
+    'pro_none_yet': 'Planlar şu anda kullanılamıyor.',
+    'pro_restore': 'Satın alımları geri yükle',
+    'weekly': 'Haftalık',
+    'monthly': 'Aylık',
+    'yearly': 'Yıllık',
+    'lifetime': 'Ömür boyu',
+    'roundn': 'Bir turdaki soru sayısı',
+    'language': 'Dil',
+    'privacy': 'Gizlilik',
+    'disclaimer': 'Özgün öğrenme içeriği, yazarın kendi bilgisine dayanır; henüz bir Türkçe öğretmeni tarafından incelenmedi. Bağımsız uygulama; hiçbir kurum, okul veya sınav kuruluyla bağlantılı değildir.',
+    'info_title': 'Bu uygulama hakkında',
+    'i1_t': 'Nasıl çalışır',
+    'i1_b': 'Sesler ile başla, sonra dersleri sırayla izle. Kelimeleri ve dil bilgisini Alıştırma sekmesinde çalış. Diyaloglar kelimeleri kısa konuşmalarda gösterir.',
+    'i2_t': 'Aralıklı tekrar',
+    'i2_b': 'Öğeler beş kutuda durur. Doğru cevap öğeyi bir üst kutuya taşır ve sonraki tekrarı öteler (aynı gün, sonra 1, 3, 7 ve 21 gün). Yanlış cevap öğeyi ilk kutuya geri gönderir.',
   };
 }

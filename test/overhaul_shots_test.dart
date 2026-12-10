@@ -26,7 +26,7 @@ Future<void> _font(String family, List<String> paths) async {
 }
 
 void main() {
-  for (final lang in ['en', 'ar']) {
+  for (final lang in ['en', 'ar', 'tr']) {
     testWidgets(
       'overhaul shots $lang',
       skip: Platform.environment['OVERHAUL_SHOTS'] == null,
@@ -85,6 +85,11 @@ void main() {
                 key: ValueKey('page$page'),
                 child: MaterialApp(
                   debugShowCheckedModeBanner: false,
+                  // Pinned: the shots must render the language under test, not
+                  // whatever the test binding reports.
+                  locale: Locale(lang),
+                  supportedLocales: [for (final c in kLocales) Locale(c)],
+                  localizationsDelegates: GlobalMaterialLocalizations.delegates,
                   theme: AppTheme.of(Brightness.light),
                   home: Scaffold(body: child),
                 ),

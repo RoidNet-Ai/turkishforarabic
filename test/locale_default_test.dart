@@ -17,9 +17,15 @@ void main() {
   });
 
   test('a device language the app does not ship falls back to Arabic', () {
-    expect(deviceDefaultLocale('ar', device: const [Locale('tr')]), 'ar');
+    expect(deviceDefaultLocale('ar', device: const [Locale('fr')]), 'ar');
     expect(deviceDefaultLocale('ar', device: const [Locale('ar', 'SA')]), 'ar');
     expect(deviceDefaultLocale('ar', device: const [Locale('en', 'US')]), 'en');
+  });
+
+  test('a Turkish device opens the app in Turkish', () {
+    expect(deviceDefaultLocale('ar', device: const [Locale('tr')]), 'tr');
+    expect(deviceDefaultLocale('ar', device: const [Locale('de'), Locale('tr')]),
+        'tr');
   });
 
   test('the saved choice overrides the device language', () async {
@@ -30,5 +36,6 @@ void main() {
 
   test('a device language the app has a table for is used', () {
     expect(kLocales, contains('ar'));
+    expect(kLocales, contains('tr'));
   });
 }
