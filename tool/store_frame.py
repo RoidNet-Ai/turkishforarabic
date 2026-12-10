@@ -227,6 +227,63 @@ def compose(screen_path, caption, subtitle, out_path, lang, params=None,
     return img
 
 
+
+# --- feature graphic (1024x500) -------------------------------------------
+# The published banner is a composition of the gradient, the accent disc, the
+# app icon, the title block and two overlapping phone mockups. That layout is
+# committed as tool/assets/feature-<lang>.png and only the two mockup screens
+# are replaced here, with rectangles measured off that chrome and stored in
+# tool/feature_rects.json. Everything outside them stays the published design.
+FEATURE_CHROME = os.path.join(HERE, 'assets', 'feature-%s.png')
+FEATURE_RECTS = os.path.join(HERE, 'feature_rects.json')
+
+
+def feature_rects(lang):
+    import json
+    with open(FEATURE_RECTS, encoding='utf-8') as f:
+        return json.load(f)[lang]
+
+
+def feature_compose(lang, back_path, front_path, out_path):
+    base = Image.open(FEATURE_CHROME % lang).convert('RGB')
+    r = feature_rects(lang)
+    bx0, by0, bx1, by1 = r['back']
+    fx0, fy0, fx1, fy1 = r['front']
+    out = base.copy()
+    # back mockup first, then put the front phone's chrome back over the overlap
+    # and draw the front screen, so the two phones keep their original stacking.
+    out.paste(fit_cover(Image.open(back_path).convert('RGB'), (bx1 - bx0, by1 - by0)),
+              (bx0, by0))
+    out.paste(base.crop((fx0, fy0, fx1, fy1)), (fx0, fy0))
+    out.paste(fit_cover(Image.open(front_path).convert('RGB'), (fx1 - fx0, fy1 - fy0)),
+              (fx0, fy0))
+    if out_path:
+        os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
+        out.save(out_path, 'PNG')
+    return out
+
+
+def feature_selftest():
+    """Feed each banner its own mockup pixels back; a correct layout is a no-op."""
+    worst = 0.0
+    for lang in ('en-US', 'ar', 'tr-TR'):
+        base = Image.open(FEATURE_CHROME % lang).convert('RGB')
+        r = feature_rects(lang)
+        tmp = []
+        for k in ('back', 'front'):
+            x0, y0, x1, y1 = r[k]
+            p = '/tmp/feature_selftest_%s_%s.png' % (lang, k)
+            base.crop((x0, y0, x1, y1)).save(p)
+            tmp.append(p)
+        got = feature_compose(lang, tmp[0], tmp[1], None)
+        d = np.abs(np.asarray(got, dtype=np.float64) - np.asarray(base, dtype=np.float64))
+        d = d.max(axis=2)
+        print('%-6s feature selftest mean abs diff %.4f  >24 %.4f%%' % (
+            lang, d.mean(), 100.0 * (d > 24).mean()))
+        worst = max(worst, d.mean())
+    return 0 if worst < 0.01 else 1
+
+
 def captions():
     import json
     with open(os.path.join(HERE, 'store_captions.json'), encoding='utf-8') as f:
@@ -240,10 +297,25 @@ def main(argv=None):
     ap.add_argument('--out')
     ap.add_argument('--only', type=int, help='build a single frame number')
     ap.add_argument('--selftest', action='store_true')
+    ap.add_argument('--feature-selftest', action='store_true')
+    ap.add_argument('--feature', help='language code, e.g. tr-TR')
+    ap.add_argument('--frames', help='back,front screenshot numbers, e.g. 2,3')
     args = ap.parse_args(argv)
 
     if args.selftest:
         return selftest()
+    if args.feature_selftest:
+        return feature_selftest()
+    if args.feature:
+        if not (args.screens and args.frames and args.out):
+            ap.error('--feature needs --screens, --frames and --out')
+        b, f = [x.strip() for x in args.frames.split(',')]
+        feature_compose(args.feature,
+                        os.path.join(args.screens, b + '.png'),
+                        os.path.join(args.screens, f + '.png'),
+                        args.out)
+        print('wrote', args.out)
+        return 0
     if not (args.lang and args.screens and args.out):
         ap.error('--lang, --screens and --out are required')
     caps = captions()[args.lang]
