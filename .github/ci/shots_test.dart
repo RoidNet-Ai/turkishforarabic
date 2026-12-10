@@ -184,6 +184,61 @@ Offset? ctaButton(WidgetTester t) {
   return best;
 }
 
+// A section card on the Learn tab (Sounds, Lessons, ...). The label is the app's
+// own string, so the walker matches the words the card shows in each language.
+Offset? sectionCard(WidgetTester t, List<String> labels) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  Offset? best;
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim().toLowerCase();
+    if (s.isEmpty || !labels.any((k) => s == k)) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.15 || c.dy > size.height * 0.85) continue;
+      if (best == null || c.dy < best.dy) best = c;
+    } catch (_) {}
+  }
+  return best;
+}
+
+// A practice mode row. The list draws each mode as a Card wrapping an InkWell,
+// which is how the walker tells a mode from the topic chips above it: the chips
+// are not inside a Card, and tapping one only filters the list.
+Offset? firstModeRow(WidgetTester t) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  Offset? best;
+  for (final e in find.byType(InkWell).evaluate()) {
+    final inCard = find
+        .ancestor(of: find.byElementPredicate((x) => x == e), matching: find.byType(Card))
+        .evaluate()
+        .isNotEmpty;
+    if (!inCard) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.2 || c.dy > size.height * 0.9) continue;
+      if (best == null || c.dy < best.dy) best = c;
+    } catch (_) {}
+  }
+  return best;
+}
+
+// The first answer option of a practice round: each option is an OutlinedButton
+// and the question card sits above them, so the topmost one below the card is
+// the first option.
+Offset? firstOption(WidgetTester t) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  Offset? best;
+  for (final e in find.byType(OutlinedButton).evaluate()) {
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.3 || c.dy > size.height * 0.95) continue;
+      if (best == null || c.dy < best.dy) best = c;
+    } catch (_) {}
+  }
+  return best;
+}
+
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('store shots', (t) async {
@@ -387,6 +442,60 @@ void main() {
         await t.tapAt(row);
         await pumpFor(t, 2500);
         await shotScreen('detail');
+      }
+    }
+
+    // A lesson page. The Lessons section opens each lesson as an expansion with
+    // its rule table and examples, which is real content and a different screen
+    // from the Learn tab's own list. The Sounds section has no page of its own:
+    // its rows only speak the letter, so there is nothing to open there.
+    if (n < 9) {
+      await t.tapAt(home);
+      await pumpFor(t, 1500);
+      final sec = sectionCard(t, const [
+        'lessons',
+        'dersler',
+        '\u0627\u0644\u062f\u0631\u0648\u0633',
+      ]);
+      if (sec != null) {
+        debugPrint('STEP lesson');
+        await t.tapAt(sec);
+        await pumpFor(t, 2000);
+        final tiles = find.byType(ExpansionTile);
+        if (tiles.evaluate().isNotEmpty) {
+          await t.tapAt(t.getCenter(tiles.first));
+          await pumpFor(t, 2000);
+          await shotScreen('lesson');
+        } else {
+          debugPrint('NOTE lesson: the Lessons section showed no lesson to open');
+        }
+      } else {
+        debugPrint('NOTE lesson: no Lessons card on the Learn tab');
+      }
+    }
+
+    // An answered round: green on the right option, red on the one that was
+    // picked, and the app's verdict under them. A question nobody answered is a
+    // different screen, so tapping an option is part of this step.
+    if (n < 9 && tabs.length >= 2) {
+      await t.tapAt(tabs[1]);
+      await pumpFor(t, 2500);
+      final mode = firstModeRow(t);
+      if (mode != null) {
+        debugPrint('STEP round');
+        await t.tapAt(mode);
+        await pumpFor(t, 3000);
+        final opt = firstOption(t);
+        if (opt != null) {
+          debugPrint('STEP answer');
+          await t.tapAt(opt);
+          await pumpFor(t, 1500);
+          await shotScreen('answer');
+        } else {
+          debugPrint('NOTE answer: the round showed no option to tap');
+        }
+      } else {
+        debugPrint('NOTE answer: no mode row on the Practice tab');
       }
     }
   });
