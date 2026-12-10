@@ -227,6 +227,22 @@ Offset? firstTapTarget(WidgetTester t, {double minH = 44, double maxH = 170}) {
 // guessing where the question card ends.
 Offset? firstOption(WidgetTester t) => firstTapTarget(t, minH: 44, maxH: 200);
 
+// A control of the app's own, found by the words it shows.
+Offset? labelTap(WidgetTester t, List<String> labels) {
+  final size = t.view.physicalSize / t.view.devicePixelRatio;
+  for (final e in find.byType(Text).evaluate()) {
+    final w = e.widget as Text;
+    final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim().toLowerCase();
+    if (s.isEmpty || !labels.any((k) => s.contains(k))) continue;
+    try {
+      final c = t.getCenter(find.byElementPredicate((x) => x == e));
+      if (c.dy < size.height * 0.1 || c.dy > size.height * 0.92) continue;
+      return c;
+    } catch (_) {}
+  }
+  return null;
+}
+
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('store shots', (t) async {
@@ -455,20 +471,27 @@ void main() {
         'dersler',
         '\u0627\u0644\u062f\u0631\u0648\u0633',
       ]);
-      if (sec != null) {
+      if (sec == null) {
+        debugPrint('NOTE lesson: no Lessons card on the Learn tab');
+      } else {
         debugPrint('STEP lesson');
         await t.tapAt(sec);
         await pumpFor(t, 2000);
         final tiles = find.byType(ExpansionTile);
+        debugPrint('DBG lesson tiles=${tiles.evaluate().length} '
+            'rows=${find.byType(ListTile).evaluate().length}');
         if (tiles.evaluate().isNotEmpty) {
+          // The free tier opens the first lessons; the rest show a lock. Both are
+          // what a free user actually sees, so the walk takes the first one.
           await t.tapAt(t.getCenter(tiles.first));
           await pumpFor(t, 2000);
           await shotScreen('lesson');
         } else {
-          debugPrint('NOTE lesson: the Lessons section showed no lesson to open');
+          // Nothing is open on this pack: the locked list itself is the honest
+          // frame, and it is still a different screen from the Learn tab.
+          debugPrint('NOTE lesson: no unlocked lesson on this pack; shooting the locked list');
+          await shotScreen('lesson-locked');
         }
-      } else {
-        debugPrint('NOTE lesson: no Lessons card on the Learn tab');
       }
     }
 
@@ -499,5 +522,39 @@ void main() {
         debugPrint('NOTE answer: no mode row on the Practice tab');
       }
     }
+    // The Pro screen, with the plans and prices a free user is offered. It is a
+    // frame of its own: the listing should say what the purchase is.
+    if (n < 9) {
+      for (var i = 0; i < 3 && navTargets(t).length < 2; i++) {
+        await t.binding.handlePopRoute();
+        await pumpFor(t, 1200);
+      }
+      final nav = navTargets(t);
+      if (nav.length >= 2) {
+        await t.tapAt(nav.last);
+        await pumpFor(t, 2000);
+        final pro = labelTap(t, const [
+          'see pro plans',
+          'pro planlar',
+          '\u0627\u0644\u062e\u0637\u0637',
+        ]);
+        if (pro == null) {
+          debugPrint('NOTE pro: no Pro row on the Settings tab');
+        } else {
+          debugPrint('STEP pro');
+          await t.tapAt(pro);
+          await pumpFor(t, 3000);
+          await shotScreen('pro');
+        }
+      } else {
+        debugPrint('NOTE pro: the shell bar was not on screen to reach Settings');
+      }
+    }
+    // Leave the app on its shell before the test ends.
+    for (var i = 0; i < 4 && navTargets(t).length < 2; i++) {
+      await t.binding.handlePopRoute();
+      await pumpFor(t, 800);
+    }
+    debugPrint('TEST body end shots=$n');
   });
 }
