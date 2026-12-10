@@ -24,11 +24,11 @@ void main() {
     expect(await AdUnlocks.of('tr:questions'), 20);
   });
 
-  test('a section never opens past its own size', () async {
+  test('a section never opens its last paid item', () async {
     SharedPreferences.setMockInitialValues({});
+    // Two paid items: one video opens one, and the second always stays locked.
     await AdUnlocks.grant('tr:lessons', 2);
-    await AdUnlocks.grant('tr:lessons', 2);
-    expect(await AdUnlocks.of('tr:lessons'), 2);
+    expect(await AdUnlocks.of('tr:lessons'), 1);
     expect(await AdUnlocks.grant('tr:lessons', 2), 0);
   });
 
