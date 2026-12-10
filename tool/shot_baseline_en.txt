@@ -2,6 +2,7 @@
 # package: com.roidnet.turkishforarabic
 # Written by tool/verify_shots.sh. Commit it so a non-English pass can be checked.
 2b91249c84b7fedc217a9e25cabd4b1810192d66f7a442154e4c19338d78fdc7
+7522ce795fbcafc2d26acbbb45bbd185762bac9a78b44998d05802e05a6da128
 813bf691d930b2ac5215b118c16ec7920a1263e95b47e9f3d5de3a3bd522dc6a
 8cbff2ce046b9ecbccb945fd583ea4e6720f7d3262e8a61d11548be7743ed0ad
 a34a97712bfc21f2a8721caa72562b64693a565731e902ff1de81d69f5af30f1
