@@ -58,6 +58,14 @@ jobs:
           echo "storeFile=upload-key.jks" >> android/key.properties
           echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > android/app/upload-key.jks
 
+      - name: Use the walker from main, not the one frozen in the tag
+        # The tag pins the app code. The walker is tooling, and running the
+        # copy inside an old tag is what published 23 near-identical frames.
+        run: |
+          git fetch --depth=1 origin main
+          git checkout FETCH_HEAD -- .github/qa/walk.py
+          head -3 .github/qa/walk.py
+
       - name: Build an APK the emulator can actually run
         # The release APK ships arm64 only, so it dies on an x86_64 emulator
         # with UnsatisfiedLinkError: libflutter.so is EM_AARCH64. This builds

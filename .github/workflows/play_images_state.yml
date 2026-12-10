@@ -1,0 +1,25 @@
+name: Play listing images (read-only)
+
+# Lists the images live in the Play listing per language, with their store ids,
+# and hashes the repo's fastlane images the same way, so a live id can be
+# matched to a file. Never writes to the listing.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install google-auth requests
+      - name: Read listing images
+        env:
+          PLAY_SA_JSON: ${{ secrets.FIREBASE_SA_JSON }}
+        run: |
+          printf '%s' "$PLAY_SA_JSON" > play-sa.json
+          python3 .github/play_images_state.py com.roidnet.turkishforarabic
