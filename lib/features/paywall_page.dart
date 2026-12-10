@@ -57,8 +57,7 @@ class _PaywallPageState extends State<PaywallPage> {
       // Same lookup dgsprep uses: the named offering first, then whatever
       // RevenueCat marks current, so a missing current flag cannot blank the
       // price list.
-      final all = await Money.offerings();
-      o = all?.all['default'] ?? all?.current;
+      o = await Money.proOffering();
     }
     if (!mounted) return;
     final pk = _sorted(o);
@@ -88,6 +87,15 @@ class _PaywallPageState extends State<PaywallPage> {
     PackageType.lifetime => s.t('lifetime'),
     _ => p.storeProduct.title,
   };
+
+  /// The paywall used to show one line for every failure, so a build without a
+  /// store key looked the same as a store that was simply unreachable.
+  String _emptyReason() {
+    if (Money.lastBillingError != null) return s.t('pro_none_offline');
+    final st = Money.lastStore.value ?? '';
+    if (st.contains('no RevenueCat key')) return s.t('pro_none_unset');
+    return s.t('pro_none_yet');
+  }
 
   void _snack(String k) =>
       ScaffoldMessenger.of(context)
@@ -318,7 +326,7 @@ class _PaywallPageState extends State<PaywallPage> {
                 child: Center(child: CircularProgressIndicator()),
               )
             else if (pk.isEmpty) ...[
-              Text(s.t('pro_none_yet'), textAlign: TextAlign.center),
+              Text(_emptyReason(), textAlign: TextAlign.center),
               TextButton(onPressed: _load, child: Text(s.t('pw_retry'))),
             ] else ...[
               for (final p in pk) _plan(theme, p, pk),

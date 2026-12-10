@@ -35,6 +35,7 @@ class Money {
     return n > 100 ? 100 : n;
   }
   static const discountOfferingId = 'discount';
+  static const defaultOfferingId = 'default';
   static const _proKey = 'is_pro';
 
   static const _bannerAndroidRelease = String.fromEnvironment(
@@ -109,6 +110,11 @@ class Money {
   /// ran and what the last offerings fetch returned.
   static final ValueNotifier<String?> lastStore = ValueNotifier(null);
 
+  /// The last store failure, kept apart from [lastStore]: the fallback path
+  /// overwrites the state line, and the paywall still has to say whether the
+  /// store was unreachable or simply has no plans.
+  static String? lastBillingError;
+
   static final ValueNotifier<bool> pro = ValueNotifier(false);
   /// Set once the ads SDK has initialized (consent permitting).
   static final ValueNotifier<bool> adsReady = ValueNotifier(false);
@@ -164,7 +170,9 @@ class Money {
     if (override != null) {
       try {
         return await override().timeout(storeTimeout);
-      } catch (_) {
+      } catch (e) {
+        lastStore.value = 'offerings error: $e';
+        lastBillingError = 'offerings: $e';
         return null;
       }
     }
@@ -177,13 +185,124 @@ class Money {
     try {
       final o = await Purchases.getOfferings().timeout(storeTimeout);
       lastStore.value =
-          'offerings: ${o.all.length} total, current=${o.current?.identifier ?? 'none'}, '
+          'offerings: ${o.all.keys.join(', ')}, '
+          'current=${o.current?.identifier ?? 'none'}, '
           'packages=${o.current?.availablePackages.length ?? 0}';
       return o;
     } catch (e) {
+      // Recorded, not swallowed: the paywall tells "store unreachable" from
+      // "store has no plans" by reading this.
       lastStore.value = 'offerings error: $e';
+      lastBillingError = 'offerings: $e';
       return null;
     }
+  }
+
+  /// The RevenueCat offering the paywall should show, and what to do when the
+  /// dashboard has none: the offering named [defaultOfferingId], else the
+  /// current one, else any offering that carries packages, else the product
+  /// ids this app declares fetched straight from the store. The last case
+  /// keeps the paywall sellable when only the dashboard wiring is missing, and
+  /// names any product id the store does not know in [lastStore].
+  static Future<Offering?> proOffering() async {
+    lastBillingError = null;
+    final all = await offerings();
+    final pick = pickOffering(all);
+    if (pick != null) return pick;
+    // When the store call itself failed, asking it for products would fail the
+    // same way and only make the paywall wait twice as long.
+    if (lastBillingError != null) return null;
+    return productsOffering();
+  }
+
+  @visibleForTesting
+  static Offering? pickOffering(Offerings? all) {
+    if (all == null) return null;
+    final named = all.all[defaultOfferingId];
+    if (named != null && named.availablePackages.isNotEmpty) return named;
+    final cur = all.current;
+    if (cur != null && cur.availablePackages.isNotEmpty) return cur;
+    for (final o in all.all.values) {
+      if (o.availablePackages.isNotEmpty) return o;
+    }
+    return null;
+  }
+
+  /// Test hook: replaces the store product lookup.
+  @visibleForTesting
+  static Future<List<StoreProduct>> Function(
+    List<String> ids,
+    ProductCategory category,
+  )?
+  productsOverride;
+
+  static Future<List<StoreProduct>> _products(
+    List<String> ids, [
+    ProductCategory category = ProductCategory.subscription,
+  ]) async {
+    final o = productsOverride;
+    if (o != null) return o(ids, category).timeout(storeTimeout);
+    return Purchases.getProducts(ids, productCategory: category).timeout(
+      storeTimeout,
+    );
+  }
+
+  /// Builds the plan list straight from the four product ids this app
+  /// declares, for when RevenueCat has no sellable offering wired up.
+  @visibleForTesting
+  static Future<Offering?> productsOffering() async {
+    if (!available) return null;
+    final subs = <StoreProduct>[];
+    final once = <StoreProduct>[];
+    try {
+      subs.addAll(await _products([proWeekly, proMonthly, proYearly]));
+    } catch (e) {
+      lastStore.value = 'products error: $e';
+      lastBillingError = 'products: $e';
+    }
+    try {
+      once.addAll(
+        await _products([proLifetime], ProductCategory.nonSubscription),
+      );
+    } catch (e) {
+      lastBillingError = 'products: $e';
+    }
+    final found = {...subs, ...once}.map((p) => p.identifier).toSet();
+    final missing = [
+      for (final id in [proWeekly, proMonthly, proYearly, proLifetime])
+        if (!found.contains(id)) id,
+    ];
+    lastStore.value =
+        'products: found ${found.length} of 4'
+        '${missing.isEmpty ? '' : ', missing ${missing.join(', ')}'}';
+    final pk = <Package>[];
+    for (final p in subs) {
+      final t = p.identifier == proWeekly
+          ? PackageType.weekly
+          : p.identifier == proMonthly
+          ? PackageType.monthly
+          : PackageType.annual;
+      pk.add(
+        Package(
+          'pro_${t.name}',
+          t,
+          p,
+          PresentedOfferingContext('products', null, null),
+        ),
+      );
+    }
+    for (final p in once) {
+      pk.add(
+        Package(
+          'pro_lifetime',
+          PackageType.lifetime,
+          p,
+          PresentedOfferingContext('products', null, null),
+        ),
+      );
+    }
+    if (pk.isEmpty) return null;
+    return Offering('products', 'products', const <String, Object>{}, pk);
   }
 
   /// A real discounted offering configured in RevenueCat, or null.

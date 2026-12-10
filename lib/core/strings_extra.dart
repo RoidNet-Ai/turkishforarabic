@@ -48,6 +48,9 @@ const extraEn = {
   'no': 'No',
   'none': 'None',
   'not_set': 'Not set',
+  'pro_none_unset': 'Purchases are not set up in this build.',
+  'pro_none_offline':
+      'Could not reach the store. Check your connection and try again.',
 };
 
 const extraAr = {
@@ -96,4 +99,7 @@ const extraAr = {
   'no': 'لا',
   'none': 'لا يوجد',
   'not_set': 'غير مهيأ',
+  'pro_none_unset': 'الشراء غير مهيأ في هذا الإصدار.',
+  'pro_none_offline':
+      'تعذّر الوصول إلى المتجر. تحقق من الاتصال وحاول مرة أخرى.',
 };
