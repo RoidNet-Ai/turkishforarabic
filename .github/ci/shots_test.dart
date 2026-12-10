@@ -54,7 +54,10 @@ List<Offset> navTargets(WidgetTester t) {
 
 Offset? goButton(WidgetTester t) {
   Offset? best;
-  for (final e in find.byType(Text).evaluate()) {
+  // Only text the user can actually touch counts. A shell keeps every tab's
+  // body in the tree, so an offstage tab's row would otherwise answer for a
+  // label and the tap would land on whatever is really on screen.
+  for (final e in find.byType(Text).hitTestable().evaluate()) {
     final w = e.widget as Text;
     final s = (w.data ?? w.textSpan?.toPlainText() ?? '').trim().toLowerCase();
     if (s.isEmpty) continue;
@@ -544,6 +547,8 @@ void main() {
           debugPrint('STEP pro');
           await t.tapAt(pro);
           await pumpFor(t, 3000);
+          debugPrint('DBG pro paywall=${find.byType(PaywallPage).evaluate().length} '
+              'routes=${find.byType(Scaffold).evaluate().length}');
           await shotScreen('pro');
         }
       } else {
