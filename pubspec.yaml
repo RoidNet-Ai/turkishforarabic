@@ -55,6 +55,8 @@ dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_test:
     sdk: flutter
+  # The capture-rule gate hashes the shared script with it.
+  crypto: ^3.0.8
   roidnet_qa_guards:
     # Pinned to a commit, not a branch: a guard that changes under the app is
     # not a gate. Bump this SHA deliberately when the package changes.
