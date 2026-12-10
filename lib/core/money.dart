@@ -36,6 +36,8 @@ class Money {
   }
   static const discountOfferingId = 'discount';
   static const defaultOfferingId = 'default';
+  /// Offering id of the list built straight from the declared product ids.
+  static const productsOfferingId = 'products';
   static const _proKey = 'is_pro';
 
   static const _bannerAndroidRelease = String.fromEnvironment(
@@ -287,7 +289,7 @@ class Money {
           'pro_${t.name}',
           t,
           p,
-          PresentedOfferingContext('products', null, null),
+          PresentedOfferingContext(productsOfferingId, null, null),
         ),
       );
     }
@@ -297,12 +299,12 @@ class Money {
           'pro_lifetime',
           PackageType.lifetime,
           p,
-          PresentedOfferingContext('products', null, null),
+          PresentedOfferingContext(productsOfferingId, null, null),
         ),
       );
     }
     if (pk.isEmpty) return null;
-    return Offering('products', 'products', const <String, Object>{}, pk);
+    return Offering(productsOfferingId, productsOfferingId, const <String, Object>{}, pk);
   }
 
   /// A real discounted offering configured in RevenueCat, or null.
@@ -320,7 +322,14 @@ class Money {
   static Future<int> buy(Store store, Package p) async {
     if (!available) return -1;
     try {
-      final r = await Purchases.purchase(PurchaseParams.package(p));
+      // Packages from the [productsOffering] fallback carry a made-up offering
+      // id, so they are bought by store product: no offering context goes to
+      // RevenueCat that its dashboard cannot resolve.
+      final r = await Purchases.purchase(
+        p.presentedOfferingContext.offeringIdentifier == productsOfferingId
+            ? PurchaseParams.storeProduct(p.storeProduct)
+            : PurchaseParams.package(p),
+      );
       await _apply(store, r.customerInfo);
       return 1;
     } on PlatformException catch (e) {
