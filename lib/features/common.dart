@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/calc.dart';
+import '../core/num_format.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
 
@@ -48,9 +49,7 @@ String ltr(S s, String v) => s.rtl ? '\u2066$v\u2069' : v;
 TextEditingController ctrl(Store st, String k) {
   final v = st.d(k, 0);
   return TextEditingController(
-    text: v > 0
-        ? fmt(v, 2).replaceAll(',', '').replaceFirst(RegExp(r'\.?0+$'), '')
-        : '',
+    text: v > 0 ? plainNum(v) : '',
   );
 }
 

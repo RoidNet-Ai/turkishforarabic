@@ -55,13 +55,18 @@ class SpeakButton extends StatelessWidget {
   final Color? color;
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: 'Listen',
-    iconSize: size,
-    color: color ?? Theme.of(context).colorScheme.primary,
-    icon: const Icon(Icons.volume_up_rounded),
-    onPressed: () => Tts.speak(text),
-  );
+  Widget build(BuildContext context) {
+    // The tooltip is UI text like any other: it comes from the string tables,
+    // never a literal, so it reads in the language the app is set to.
+    final s = S(Localizations.localeOf(context).languageCode);
+    return IconButton(
+      tooltip: s.t('speak'),
+      iconSize: size,
+      color: color ?? Theme.of(context).colorScheme.primary,
+      icon: const Icon(Icons.volume_up_rounded),
+      onPressed: () => Tts.speak(text),
+    );
+  }
 }
 
 /// A line of Turkish: always left-to-right, in every UI language.

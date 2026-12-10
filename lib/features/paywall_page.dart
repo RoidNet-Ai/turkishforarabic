@@ -2,8 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 
 import '../core/money.dart';
+import '../core/num_format.dart';
 import '../core/store.dart';
 import '../core/strings.dart';
+import 'common.dart';
 import 'widgets.dart';
 
 /// Pro paywall: Free vs Pro table and weekly / monthly / yearly / lifetime
@@ -141,8 +143,11 @@ class _PaywallPageState extends State<PaywallPage> {
     }
     final weeks = p.packageType == PackageType.annual ? 52 : 4.345;
     final v = p.storeProduct.price / weeks;
+    // The amount is separated the way the reader's language writes numbers
+    // (Haftada TRY 1,52, not TRY 1.52), and the price keeps its reading order
+    // inside an Arabic sentence.
     return s.f('pw_per_week', {
-      'p': '${p.storeProduct.currencyCode} ${v.toStringAsFixed(2)}',
+      'p': ltr(s, fmtPrice(p.storeProduct.currencyCode, v, s.code)),
     });
   }
 
