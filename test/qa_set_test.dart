@@ -132,14 +132,6 @@ void main() {
           await settle();
         }
 
-        Future<bool> tapTab(int i) async {
-          final f = find.byType(NavigationDestination);
-          if (!tester.any(f) || f.evaluate().length <= i) return false;
-          await tester.tap(f.at(i));
-          await settle();
-          return true;
-        }
-
         Future<bool> tapText(String t) async {
           final f = find.text(t);
           if (!tester.any(f)) return false;

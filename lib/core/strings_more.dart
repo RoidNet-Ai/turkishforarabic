@@ -180,7 +180,7 @@ const moreEn = {
   'version': 'Version {v}',
   'defaults_note': 'How many questions each practice round has.',
   'i3_t': 'What is inside',
-  'i3_b': 'Three courses: A1 beginner, A2-B1 and Everyday Turkish. Letters and sounds, lessons, dialogues, about 390 words, a phrasebook, flashcards, verb tables, a mock test and grammar quizzes, with audio through your device\'s speech voice. Works offline.',
+  'i3_b': 'Three courses: A1 beginner, A2-B1 and Everyday Turkish. Letters and sounds, lessons, dialogues, about 700 words, a phrasebook, flashcards, verb tables, a mock test and grammar quizzes, with audio through your device\'s speech voice. Works offline.',
   'sr_note': 'Each round starts with the items due for review, then new ones. Right answers move an item to a longer gap (same day, then 1, 3, 7, 21 days). A wrong answer sends it back to the start. Typed answers ignore capitals and accents, so "cay" is accepted for "çay".',
 };
 
@@ -363,7 +363,7 @@ const moreAr = {
   'version': 'الإصدار {v}',
   'defaults_note': 'عدد الأسئلة في كل جولة تدريب.',
   'i3_t': 'ماذا بداخله',
-  'i3_b': 'ثلاث دورات: A1 للمبتدئين وA2-B1 والتركية اليومية. حروف وأصوات ودروس وحوارات ونحو 390 كلمة ودليل عبارات وبطاقات وجداول أفعال واختباراً تجريبياً واختبارات قواعد، مع صوت عبر القراءة الآلية في جهازك. يعمل بلا إنترنت.',
+  'i3_b': 'ثلاث دورات: A1 للمبتدئين وA2-B1 والتركية اليومية. حروف وأصوات ودروس وحوارات ونحو 700 كلمة ودليل عبارات وبطاقات وجداول أفعال واختباراً تجريبياً واختبارات قواعد، مع صوت عبر القراءة الآلية في جهازك. يعمل بلا إنترنت.',
   'sr_note': 'تبدأ كل جولة بالعناصر المستحقة للمراجعة ثم الجديدة. الإجابة الصحيحة تنقل العنصر إلى فاصل أطول (في اليوم نفسه ثم بعد 1 و3 و7 و21 يومًا) والخاطئة تعيده إلى البداية. الإجابات المكتوبة تتجاهل الحروف الكبيرة والعلامات التركية، فتُقبل «cay» بدل «çay».',
 };
 
@@ -543,6 +543,6 @@ const moreTr = {
   'version': 'Sürüm {v}',
   'defaults_note': 'Her alıştırma turunda kaç soru olacağı.',
   'i3_t': 'İçinde ne var',
-  'i3_b': 'Üç kurs: A1 başlangıç, A2-B1 ve Günlük Türkçe. Harfler ve sesler, dersler, diyaloglar, yaklaşık 390 kelime, bir kalıp kitabı, kartlar, fiil tabloları, bir deneme testi ve dil bilgisi testleri; ses, cihazının konuşma sesiyle. İnternetsiz çalışır.',
+  'i3_b': 'Üç kurs: A1 başlangıç, A2-B1 ve Günlük Türkçe. Harfler ve sesler, dersler, diyaloglar, yaklaşık 700 kelime, bir kalıp kitabı, kartlar, fiil tabloları, bir deneme testi ve dil bilgisi testleri; ses, cihazının konuşma sesiyle. İnternetsiz çalışır.',
   'sr_note': 'Her tur, tekrar zamanı gelen öğelerle başlar, sonra yenileri gelir. Doğru cevap öğeyi daha uzun bir aralığa taşır (aynı gün, sonra 1, 3, 7, 21 gün). Yanlış cevap öğeyi başa döndürür. Yazılı cevaplarda büyük harf ve aksanlar dikkate alınmaz; "çay" için "cay" da kabul edilir.',
 };

@@ -207,11 +207,11 @@ final a1Lessons = parseLessons('''
 === lesson
 title|Read Turkish in ten minutes|اقرأ التركية في عشر دقائق
 unit|1|الأصوات والقراءة|Sounds and reading
-en|Turkish has 29 letters: the 26 you know plus ç, ğ, ı, ö, ş and ü. Each letter keeps one sound, and every vowel is written, so a word is read exactly as it is spelled.
+en|Turkish has 29 letters: the 26 you know, without q, w and x, plus ç, ğ, ı, ö, ş and ü. Each letter keeps one sound, and every vowel is written, so a word is read exactly as it is spelled.
 en|Three letters are the ones learners miss. c is the "j" in jam (cam = glass). ç is "ch" (çay = tea). ğ is never a consonant: it lengthens the vowel before it (dağ = mountain, said "daa").
 en|ı is not i. It is a short vowel with the tongue pulled back, between the "i" in bit and the "u" in put (ışık = light). j is the French j (garaj). y is "y" as in yes (yol = road).
 en|Read every vowel you see, even in the middle of a word. Arabic drops short vowels; Turkish never does, so kitap is ki-tap, not "ktap".
-ar|التركية ٢٩ حرفاً: الـ٢٦ المعروفة زائد ç وğ وı وö وş وü. لكل حرف صوت واحد، وتُكتب كل الحركات، فتُقرأ الكلمة كما تُكتب تماماً.
+ar|التركية ٢٩ حرفاً: الـ٢٦ المعروفة دون q وw وx، زائد ç وğ وı وö وş وü. لكل حرف صوت واحد، وتُكتب كل الحركات، فتُقرأ الكلمة كما تُكتب تماماً.
 ar|ثلاثة حروف يخطئ فيها الناطق بالعربية: c هي الجيم (cam = زجاج)، وç هي «تش» (çay = شاي)، وğ ليست غيناً بل تُطيل الحركة قبلها (dağ = جبل، تُنطق «داا»).
 ar|ı ليست i: حركة قصيرة باللسان مسحوباً إلى الخلف، بين الكسرة والضمة (ışık = ضوء). وj هي الجيم الفرنسية (garaj)، وy هي الياء (yol = طريق).
 ar|انطق كل حركة تراها حتى في وسط الكلمة. العربية تحذف الحركات القصيرة، والتركية لا تحذفها أبداً: kitap هي «كي-تاب» لا «كْتاب».
