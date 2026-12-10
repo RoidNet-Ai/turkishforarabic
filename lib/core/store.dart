@@ -1,7 +1,15 @@
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'config.dart';
+import 'strings.dart';
+
+/// The device language when the app has a table for it, otherwise [fallback].
+String deviceDefaultLocale(String fallback, {List<Locale>? device}) {
+  for (final l in device ?? WidgetsBinding.instance.platformDispatcher.locales) {
+    if (kLocales.contains(l.languageCode)) return l.languageCode;
+  }
+  return fallback;
+}
 
 /// On-device settings and progress. Nothing leaves the phone.
 class Store extends ChangeNotifier {
@@ -11,7 +19,12 @@ class Store extends ChangeNotifier {
   static Future<Store> open() async =>
       Store(await SharedPreferences.getInstance());
 
-  String get locale => _p.getString('locale') ?? AppConfig.defaultLocale;
+  /// The saved choice, or the device language before the user has picked one:
+  /// the app ships an Arabic UI, so an Arabic phone must open in Arabic
+  /// instead of falling back to English.
+  /// The audience is Arabic speakers, so when the device language is not one
+  /// the app ships the Arabic UI is the right default, not English.
+  String get locale => _p.getString('locale') ?? deviceDefaultLocale('ar');
   Future<void> setLocale(String v) async {
     await _p.setString('locale', v);
     notifyListeners();
