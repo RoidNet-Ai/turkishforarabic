@@ -187,6 +187,10 @@ void main() {
     final _tn = DateTime.now();
     final _tday = DateTime.utc(_tn.year, _tn.month, _tn.day).millisecondsSinceEpoch ~/ 86400000;
     await sp.setBool('onboarded', true);
+    // This app takes its language from a stored pref, not the device locale,
+    // so a non-English run has to seed it here.
+    final _lng = Platform.environment['LANG_CODE'] ?? 'en';
+    await sp.setString('locale', _lng == 'ar' ? 'ar' : 'en');
     await sp.setDouble('level', 1);
     await sp.setDouble('daily_goal', 10);
     for (var i = 0; i < 7; i++) {
