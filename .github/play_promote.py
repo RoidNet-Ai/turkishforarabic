@@ -40,7 +40,11 @@ if hit is None:
     sys.exit(f'version code {code} not found on {track}')
 
 hit['status'] = 'completed'
-upd = s.put(f'{base}/edits/{eid}/tracks/{track}', json=tracks)
+# Play allows a single completed release per track, so the rollout replaces the
+# previous one instead of stacking beside it. Older versions stay in the app's
+# version history.
+body = {'track': track, 'releases': [hit]}
+upd = s.put(f'{base}/edits/{eid}/tracks/{track}', json=body)
 print('PUT', upd.status_code, upd.text[:500])
 if upd.status_code >= 300:
     s.delete(f'{base}/edits/{eid}')
