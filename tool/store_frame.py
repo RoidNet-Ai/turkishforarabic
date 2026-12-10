@@ -118,15 +118,24 @@ def paste_masked(base, patch, mask, box):
 
 
 def fit_cover(img, size):
-    """Scale to cover size and centre-crop; never distorts."""
+    """Scale by width, keep the top, crop or extend the bottom; never distorts.
+
+    Every screenshot keeps the same scale in the frame, so a shortened capture
+    (the Turkish home screen is cut above the letter list) does not make the app
+    look bigger than in the frames around it. The strip left under a shortened
+    capture is filled with the colour of its last row, which is the page
+    background it was cut on.
+    """
     tw, th = size
     sw, sh = img.size
-    scale = max(tw / sw, th / sh)
-    nw, nh = int(round(sw * scale)), int(round(sh * scale))
+    nw = tw
+    nh = int(round(sh * tw / sw))
     res = img.resize((nw, nh), Image.LANCZOS)
-    left = (nw - tw) // 2
-    top = 0
-    return res.crop((left, top, left + tw, top + th))
+    if nh >= th:
+        return res.crop((0, 0, tw, th))
+    out = Image.new('RGB', (tw, th), tuple(int(v) for v in res.getpixel((tw // 2, nh - 1))))
+    out.paste(res, (0, 0))
+    return out
 
 
 def draw_text(base, text, font_path, size, colour, anchor, rtl=False):
@@ -161,7 +170,7 @@ def text_layer(text, font_path, size, colour):
 
 
 def compose(screen_path, caption, subtitle, out_path, lang, params=None,
-            rtl=None, screen_crop=None):
+            rtl=None, screen_crop=None, crop=None):
     p = dict(PARAMS)
     if params:
         p.update(params)
@@ -193,6 +202,8 @@ def compose(screen_path, caption, subtitle, out_path, lang, params=None,
         shot = Image.open(screen_crop).convert('RGB')
     else:
         shot = Image.open(screen_path).convert('RGB')
+    if crop is not None:
+        shot = shot.crop((0, 0, shot.size[0], int(round(shot.size[1] * crop))))
     shot = fit_cover(shot, (sx1 - sx0, sy1 - sy0))
     scr = np.asarray(shot, dtype=np.float64)
     scr_mask = rounded_mask((sx1 - sx0, sy1 - sy0), p['screen_radius'])
@@ -238,12 +249,14 @@ def main(argv=None):
     caps = captions()[args.lang]
     numbers = [args.only] if args.only else list(range(1, len(caps) + 1))
     for n in numbers:
-        caption, subtitle = caps[n - 1]
+        entry = caps[n - 1]
+        caption, subtitle = entry[0], entry[1]
+        crop = entry[2] if len(entry) > 2 else None
         src = os.path.join(args.screens, '%d.png' % n)
         if not os.path.exists(src):
             raise SystemExit('missing screenshot: %s' % src)
         dst = os.path.join(args.out, '%02d.png' % n)
-        compose(src, caption, subtitle, dst, args.lang)
+        compose(src, caption, subtitle, dst, args.lang, crop=crop)
         print('wrote', dst)
 
 

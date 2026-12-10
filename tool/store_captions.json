@@ -54,7 +54,8 @@
   "tr-TR": [
     [
       "Sıfırdan üç kurs",
-      "Türkçe, A2 ve Günlük Türkçe"
+      "Türkçe, A2 ve Günlük Türkçe",
+      0.735
     ],
     [
       "Alıştırma ve kartlar",
@@ -71,6 +72,10 @@
     [
       "Ayarlar elinde",
       "Dil, tema, yazı boyutu ve ses"
+    ],
+    [
+      "Hedefini sen seç",
+      "Günlük hedef ve soru sayısı"
     ]
   ]
 }

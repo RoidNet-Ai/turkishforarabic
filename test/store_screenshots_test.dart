@@ -52,9 +52,11 @@ void main() {
         'assets/fonts/cairo/Cairo-ExtraBold.ttf',
       ]);
       
+      // Committed with the compositor: /tmp/fonts was a scratch path that no
+      // longer exists, which broke this capture.
       await _font('Roboto', [
-        '/tmp/fonts/Roboto-Regular.ttf',
-        '/tmp/fonts/Roboto-Bold.ttf',
+        'tool/fonts/Roboto-Regular.ttf',
+        'tool/fonts/Roboto-Bold.ttf',
       ]);
 
       tester.view.physicalSize = const Size(1290, 2796);
@@ -160,6 +162,10 @@ void main() {
       await tester.tap(find.byIcon(Icons.settings));
       await settle();
       await shoot(); // 5 settings
+      // Sixth frame: the lower half of settings, still pure Turkish chrome.
+      await tester.drag(find.byType(ListView).last, const Offset(0, -760));
+      await settle();
+      await shoot(); // 6 settings, scrolled
     },
   );
 }
