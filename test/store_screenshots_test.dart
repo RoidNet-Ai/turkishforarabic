@@ -5,12 +5,14 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:turkishforarabic/main.dart';
 import 'package:turkishforarabic/core/store.dart';
+import 'package:turkishforarabic/core/tts.dart';
 
 Future<void> _font(String family, List<String> paths) async {
   final loader = FontLoader(family);
@@ -27,6 +29,16 @@ void main() {
     'store screenshots',
     skip: Platform.environment['STORE_SHOTS'] == null,
     (tester) async {
+      // The capture never needs audio, and a real TTS call has no plugin in a
+      // test binding, which is what turned a finished capture into a red test.
+      Tts.disabled = true;
+      PackageInfo.setMockInitialValues(
+        appName: 'Turkish for Arabic Speakers',
+        packageName: 'com.roidnet.turkishforarabic',
+        version: '1.3.1',
+        buildNumber: '1',
+        buildSignature: '',
+      );
       SharedPreferences.setMockInitialValues({'onboarded': true});
       final sdk =
           Platform.environment['FLUTTER_ROOT'] ??
@@ -81,25 +93,28 @@ void main() {
       }
 
       await tester.pump(const Duration(seconds: 1));
+      // The labels the walk taps, per language: a frame set has to be captured
+      // in the language the listing will show, so a new locale adds one row here
+      // rather than another hardcoded if.
+      const lessons = {'en': 'Lessons', 'ar': 'الدروس', 'tr': 'Dersler'};
+      const mode0 = {
+        'en': 'Turkish word to meaning (choose)',
+        'ar': 'من الكلمة التركية إلى المعنى (اختيار)',
+        'tr': 'Türkçe kelimeden anlamına (seçmeli)',
+      };
       Future<void> run() async {
         await tester.tap(find.byIcon(Icons.school));
         await settle();
         await shoot();
-        await tester.tap(find.text(lang == 'en' ? 'Lessons' : 'الدروس'));
+        await tester.tap(find.text(lessons[lang]!));
         await settle();
-        await tester.tap(find.byType(ExpansionTile).at(2));
+        await tester.tap(find.byType(ExpansionTile).last);
         await settle();
         await shoot();
         await tester.tap(find.byIcon(Icons.quiz));
         await settle();
         await shoot();
-        await tester.tap(
-          find.text(
-            lang == 'en'
-                ? 'Turkish word to meaning (choose)'
-                : 'من الكلمة التركية إلى المعنى (اختيار)',
-          ),
-        );
+        await tester.tap(find.text(mode0[lang]!));
         await settle();
         await shoot();
         await tester.tap(find.byType(OutlinedButton).at(1));
@@ -116,6 +131,15 @@ void main() {
       await tester.tap(find.text('العربية'));
       await settle();
       lang = 'ar';
+      n = 0;
+      await run();
+      // Turkish is a shipped locale now, so its listing frames come from the
+      // app in Turkish rather than English frames under Turkish captions.
+      await tester.tap(find.byIcon(Icons.settings));
+      await settle();
+      await tester.tap(find.text('Türkçe'));
+      await settle();
+      lang = 'tr';
       n = 0;
       await run();
     },

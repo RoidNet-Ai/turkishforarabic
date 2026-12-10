@@ -366,7 +366,11 @@ class _PracticeTabState extends State<PracticeTab> {
               children: [
                 for (var i = 0; i < packs.length; i++)
                   ChoiceChip(
-                    label: Text(ar ? packs[i].nameAr : packs[i].nameEn),
+                    label: Text(ar
+                        ? packs[i].nameAr
+                        : s.code == 'tr'
+                            ? packs[i].nameTr
+                            : packs[i].nameEn),
                     selected: packs[i].id == p.id,
                     onSelected: (_) async {
                       await st.setD('pack', i.toDouble());

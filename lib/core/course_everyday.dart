@@ -1361,6 +1361,7 @@ final everyday = Pack(
   'tr3',
   'Everyday Turkish',
   'التركية اليومية',
+  'Günlük Türkçe',
   'Original content written for this app, checked against TDK spelling.',
   const [],
   everydayLessons,

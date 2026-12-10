@@ -955,7 +955,11 @@ class _StudyTabState extends State<StudyTab> {
             children: [
               for (var i = 0; i < packs.length; i++)
                 ChoiceChip(
-                  label: Text(ar ? packs[i].nameAr : packs[i].nameEn),
+                  label: Text(ar
+                        ? packs[i].nameAr
+                        : s.code == 'tr'
+                            ? packs[i].nameTr
+                            : packs[i].nameEn),
                   selected: packs[i].id == p.id,
                   onSelected: (_) async {
                     await widget.store.setD('pack', i.toDouble());

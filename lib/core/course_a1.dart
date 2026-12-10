@@ -1116,6 +1116,7 @@ final a1 = Pack(
   'tr',
   'Turkish A1',
   'التركية A1',
+  'Türkçe A1',
   'Original content written for this app, checked against TDK spelling.',
   a1Letters,
   a1Lessons,

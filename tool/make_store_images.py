@@ -10,7 +10,7 @@ caps={
 'en-US':[('Three courses, from zero','Turkish, A2 and Everyday Turkish'),('Lessons you can hear','Listen to Turkish, read the Arabic'),('Practice and flashcards','Modes and spaced-repetition cards'),('Test yourself','Choose an answer, see it at once'),('Learn from mistakes','The right answer is clearly shown'),('Track your progress','Streak and daily goal')],
 'tr-TR':[('Sıfırdan üç kurs','Türkçe, A2 ve Günlük Türkçe'),('Dinleyebileceğin dersler','Türkçeyi dinle, Arapçasını oku'),('Alıştırma ve kartlar','Modlar ve aralıklı tekrar kartları'),('Kendini sına','Cevabı seç, doğrusunu hemen gör'),('Hatalarından öğren','Doğru cevap net görünür'),('İlerlemeni takip et','Seri ve günlük hedef')]}
 ft={'ar':('تعلم التركية للعرب','دروس وتمارين من الصفر'),'en-US':('Turkish for Arabic Speakers','Lessons and practice from zero'),'tr-TR':('Araplar İçin Türkçe','Sıfırdan dersler ve alıştırmalar')}
-for loc,raw in (('ar','ar'),('en-US','en'),('tr-TR','en')):
+for loc,raw in (('ar','ar'),('en-US','en'),('tr-TR','tr')):
     rtl=loc=='ar'; od=f'{R}/fastlane/metadata/android/{loc}/images'
     if os.path.isdir(od+'/phoneScreenshots'):
         for f in os.listdir(od+'/phoneScreenshots'): os.remove(od+'/phoneScreenshots/'+f)

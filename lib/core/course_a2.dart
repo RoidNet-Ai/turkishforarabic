@@ -626,6 +626,7 @@ final a2 = Pack(
   'tr2',
   'Turkish A2-B1',
   'التركية A2-B1',
+  'Türkçe A2-B1',
   'Original content written for this app, checked against TDK spelling.',
   const [],
   a2Lessons,

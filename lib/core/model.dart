@@ -136,6 +136,7 @@ class Pack {
     this.id,
     this.nameEn,
     this.nameAr,
+    this.nameTr,
     this.sourceNote,
     this.letters,
     this.lessons,
@@ -143,7 +144,7 @@ class Pack {
     this.words,
     this.quiz,
   );
-  final String id, nameEn, nameAr, sourceNote;
+  final String id, nameEn, nameAr, nameTr, sourceNote;
   final List<Letter> letters;
   final List<Lesson> lessons;
   final List<Dialog> dialogues;
