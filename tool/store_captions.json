@@ -1,0 +1,76 @@
+{
+  "ar": [
+    [
+      "ثلاث دورات من الصفر",
+      "التركية وA2 والتركية اليومية"
+    ],
+    [
+      "دروس بصوت وأمثلة",
+      "استمع إلى النطق واقرأ بالعربية"
+    ],
+    [
+      "تدرب وبطاقات",
+      "أنماط تمرين وبطاقات بالتكرار المتباعد"
+    ],
+    [
+      "اختبر نفسك",
+      "اختر الإجابة وشاهد الصواب فورا"
+    ],
+    [
+      "تعلّم من أخطائك",
+      "الإجابة الصحيحة تظهر بوضوح"
+    ],
+    [
+      "تابع تقدمك",
+      "سلسلة أيام وهدف يومي"
+    ]
+  ],
+  "en-US": [
+    [
+      "Three courses, from zero",
+      "Turkish, A2 and Everyday Turkish"
+    ],
+    [
+      "Lessons you can hear",
+      "Listen to Turkish, read the Arabic"
+    ],
+    [
+      "Practice and flashcards",
+      "Modes and spaced-repetition cards"
+    ],
+    [
+      "Test yourself",
+      "Choose an answer, see it at once"
+    ],
+    [
+      "Learn from mistakes",
+      "The right answer is clearly shown"
+    ],
+    [
+      "Track your progress",
+      "Streak and daily goal"
+    ]
+  ],
+  "tr-TR": [
+    [
+      "Sıfırdan üç kurs",
+      "Türkçe, A2 ve Günlük Türkçe"
+    ],
+    [
+      "Alıştırma ve kartlar",
+      "Modlar, konular ve aralıklı tekrar"
+    ],
+    [
+      "İlerlemeni takip et",
+      "Görülen, tekrar zamanı ve öğrenilen"
+    ],
+    [
+      "Nasıl çalıştığını oku",
+      "Sesler, kurallar ve aralıklı tekrar"
+    ],
+    [
+      "Ayarlar elinde",
+      "Dil, tema, yazı boyutu ve ses"
+    ]
+  ]
+}
