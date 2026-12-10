@@ -2,7 +2,7 @@ import sys,os; sys.path.insert(0,'/tmp/frames')
 from lib import *
 R='/tmp/work/turkishforarabic'
 pal=dict(bg1=(74,8,40),bg2=(190,50,110),accent=(255,200,87),fg=(255,255,255),fg2=(250,222,234))
-B=f'{R}/assets/fonts/almarai/Almarai-ExtraBold.ttf'; Rg=f'{R}/assets/fonts/almarai/Almarai-Regular.ttf'
+B=f'{R}/assets/fonts/cairo/Cairo-ExtraBold.ttf'; Rg=f'{R}/assets/fonts/cairo/Cairo-Regular.ttf'
 LB='/tmp/fonts/Roboto-Bold.ttf'; LR='/tmp/fonts/Roboto-Regular.ttf'
 S=f'{R}/build/store_shots'
 caps={
