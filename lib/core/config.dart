@@ -20,8 +20,9 @@ class AppConfig {
   static const seed = Color(0xFFAD1457);
   static const defaultLocale = 'en';
 
-  /// RoidNet's company privacy policy and the store's standard terms of use.
-  static const privacyUrl = 'https://roidnet.com/privacy';
+  /// The store's standard terms of use. The privacy policy the app opens
+  /// lives in AppConfig.privacyUrl; the old company-wide URL was dead and is
+  /// gone so nobody copies the wrong one.
   static const termsUrl =
       'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
 
