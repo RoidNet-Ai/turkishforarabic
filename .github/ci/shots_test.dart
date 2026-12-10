@@ -202,42 +202,30 @@ Offset? sectionCard(WidgetTester t, List<String> labels) {
   return best;
 }
 
-// A practice mode row. The list draws each mode as a Card wrapping an InkWell,
-// which is how the walker tells a mode from the topic chips above it: the chips
-// are not inside a Card, and tapping one only filters the list.
-Offset? firstModeRow(WidgetTester t) {
+// A tap target of the app's own list, found by its size rather than by a fraction
+// of the screen: an option or a mode row is a tall row, and where it sits changes
+// with the device and the question length. A fixed fraction missed every option
+// on the phone pass.
+Offset? firstTapTarget(WidgetTester t, {double minH = 44, double maxH = 170}) {
   final size = t.view.physicalSize / t.view.devicePixelRatio;
   Offset? best;
   for (final e in find.byType(InkWell).evaluate()) {
-    final inCard = find
-        .ancestor(of: find.byElementPredicate((x) => x == e), matching: find.byType(Card))
-        .evaluate()
-        .isNotEmpty;
-    if (!inCard) continue;
     try {
-      final c = t.getCenter(find.byElementPredicate((x) => x == e));
-      if (c.dy < size.height * 0.2 || c.dy > size.height * 0.9) continue;
+      final f = find.byElementPredicate((x) => x == e);
+      final c = t.getCenter(f);
+      final box = t.getSize(f);
+      if (box.height < minH || box.height > maxH) continue;
+      if (c.dy < size.height * 0.06 || c.dy > size.height * 0.96) continue;
       if (best == null || c.dy < best.dy) best = c;
     } catch (_) {}
   }
   return best;
 }
 
-// The first answer option of a practice round: each option is an OutlinedButton
-// and the question card sits above them, so the topmost one below the card is
-// the first option.
-Offset? firstOption(WidgetTester t) {
-  final size = t.view.physicalSize / t.view.devicePixelRatio;
-  Offset? best;
-  for (final e in find.byType(OutlinedButton).evaluate()) {
-    try {
-      final c = t.getCenter(find.byElementPredicate((x) => x == e));
-      if (c.dy < size.height * 0.3 || c.dy > size.height * 0.95) continue;
-      if (best == null || c.dy < best.dy) best = c;
-    } catch (_) {}
-  }
-  return best;
-}
+// The first answer option of a practice round: the options are the tall tap
+// targets on the page, so the size-based finder covers the whole page instead of
+// guessing where the question card ends.
+Offset? firstOption(WidgetTester t) => firstTapTarget(t, minH: 44, maxH: 200);
 
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -452,6 +440,16 @@ void main() {
     if (n < 9) {
       await t.tapAt(home);
       await pumpFor(t, 1500);
+      // The scroll step above left the Learn tab part way down, which put the
+      // section cards off the top of the screen on the phone.
+      final top = find.byType(Scrollable);
+      if (top.evaluate().isNotEmpty) {
+        await t.drag(top.first, const Offset(0, 900));
+        await pumpFor(t, 900);
+      }
+      debugPrint('DBG lesson cards=${find.byType(Card).evaluate().length} '
+          'tiles=${find.byType(ExpansionTile).evaluate().length} '
+          'lists=${find.byType(ListTile).evaluate().length}');
       final sec = sectionCard(t, const [
         'lessons',
         'dersler',
@@ -480,7 +478,10 @@ void main() {
     if (n < 9 && tabs.length >= 2) {
       await t.tapAt(tabs[1]);
       await pumpFor(t, 2500);
-      final mode = firstModeRow(t);
+      debugPrint('DBG practice inkwells=${find.byType(InkWell).evaluate().length} '
+          'cards=${find.byType(Card).evaluate().length} '
+          'texts=${find.byType(Text).evaluate().length}');
+      final mode = firstTapTarget(t, minH: 50, maxH: 170);
       if (mode != null) {
         debugPrint('STEP round');
         await t.tapAt(mode);

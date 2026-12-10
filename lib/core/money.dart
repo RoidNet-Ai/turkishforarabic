@@ -128,7 +128,15 @@ class Money {
   /// Tests can force the entitlement without RevenueCat.
   @visibleForTesting
   static bool? debugUnlocked;
-  static bool get unlocked => debugUnlocked ?? (pro.value || !available);
+
+  /// A screenshot capture build opens the whole app, so the store images show the
+  /// real lessons, dialogues and question banks instead of rows with a lock on
+  /// them. The flag is a dart-define that only the capture workflow passes; a
+  /// release build never sets it, so shipped users are gated exactly as before.
+  static const bool captureUnlocked = bool.fromEnvironment('SHOTS_UNLOCKED');
+
+  static bool get unlocked =>
+      debugUnlocked ?? (captureUnlocked || pro.value || !available);
 
   static Future<void> init(Store store) async {
     pro.value = store.flag(_proKey);
