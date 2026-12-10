@@ -1,5 +1,9 @@
-# package: com.roidnet.turkishforarabic
 # Coarse 16x16 hashes of the English capture frames.
-# Written by tool/verify_shots.sh on an English run and committed here so a
-# non-English pass can be checked. Empty on purpose until that run happens:
-# the guard fails a non-English pass that has nothing to compare against.
+# package: com.roidnet.turkishforarabic
+# Written by tool/verify_shots.sh. Commit it so a non-English pass can be checked.
+2b91249c84b7fedc217a9e25cabd4b1810192d66f7a442154e4c19338d78fdc7
+813bf691d930b2ac5215b118c16ec7920a1263e95b47e9f3d5de3a3bd522dc6a
+8cbff2ce046b9ecbccb945fd583ea4e6720f7d3262e8a61d11548be7743ed0ad
+a34a97712bfc21f2a8721caa72562b64693a565731e902ff1de81d69f5af30f1
+f27b3825a9ef1b40b280d5a89965bad4a1b55a3338574f22e51be405891555a9
+ff97c04cbdf6b28f2ea7282a4519a4af74ace3c0a46b519dfdc4661a3a8f6b03
