@@ -171,6 +171,9 @@ void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('store shots', (t) async {
     const dirPath = String.fromEnvironment('SHOT_DIR', defaultValue: '/tmp/shots/x');
+    // The language comes from the app's own setting, not the simulator locale,
+    // so an Arabic pass really renders the Arabic UI.
+    const shotLang = String.fromEnvironment('SHOT_LANG', defaultValue: 'en');
     Directory(dirPath).createSync(recursive: true);
     var n = 0;
     Future<void> shot(String label) async {
@@ -189,8 +192,8 @@ void main() {
     await sp.setBool('onboarded', true);
     // This app takes its language from a stored pref, not the device locale,
     // so a non-English run has to seed it here.
-    final _lng = Platform.environment['LANG_CODE'] ?? 'en';
-    await sp.setString('locale', _lng == 'ar' ? 'ar' : 'en');
+    // The app's own setting, so the Arabic pass renders the Arabic UI.
+    await sp.setString('locale', shotLang == 'ar' ? 'ar' : 'en');
     await sp.setDouble('level', 1);
     await sp.setDouble('daily_goal', 10);
     for (var i = 0; i < 7; i++) {
@@ -231,7 +234,12 @@ void main() {
     await shot('main');
     var sig = pageSig(t);
     final tabs = navBar(t);
-    debugPrint('STEP tabs ${tabs.length}');
+    // The tab loop is only meaningful on the home screen. If onboarding never
+    // finished, fail here instead of photographing the same screen four times.
+    if (tabs.length < 2) {
+      throw StateError('home screen not reached: ${tabs.length} tabs after onboarding');
+    }
+    debugPrint('STEP tabs ${tabs.length} lang=$shotLang');
     for (final p in tabs) {
       if (n >= 6) break;
       await t.tapAt(p);
