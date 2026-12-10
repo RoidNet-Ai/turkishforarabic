@@ -185,6 +185,15 @@ class _PracticeTabState extends State<PracticeTab> {
       showPaywallWithDiscount(context, st, s);
       return;
     }
+    final qCap = pack.words.length + pack.quiz.length;
+    if (await AdUnlocks.grantsLeft(_questionsUnit) <= 0 ||
+        AdUnlocks.roomFor(qCap, await AdUnlocks.of(_questionsUnit)) <= 0) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('ad_bonus_used'))),
+      );
+      return;
+    }
     var earned = false;
     final shown = await FullScreenAds.showRewarded(
       onEarned: () => earned = true,

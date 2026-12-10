@@ -112,6 +112,16 @@ class _StudyTabState extends State<StudyTab> {
       _paywall();
       return;
     }
+    // No ad when the day's three videos are used or only the last paid item is
+    // left: the user would watch an ad and get nothing.
+    if (await AdUnlocks.grantsLeft(unit) <= 0 ||
+        AdUnlocks.roomFor(cap, await AdUnlocks.of(unit)) <= 0) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.t('ad_bonus_used'))),
+      );
+      return;
+    }
     // Reward granted only on the SDK reward callback, never on show.
     var earned = false;
     final shown = await FullScreenAds.showRewarded(
