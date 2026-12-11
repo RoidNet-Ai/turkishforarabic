@@ -607,7 +607,14 @@ void main() {
           // The frame this run took of the Settings tab shows "See Pro plans" at the top
           // of the list, so the row is there and the lookup is what fails. Print what the
           // walker can actually see, so the next run is a diagnosis and not another guess.
-          debugPrint('DBG pro texts=${visibleTexts(t).join(" | ")}');
+          final seen = <String>[
+            for (final e in find.byType(Text).evaluate())
+              ((e.widget as Text).data ??
+                      (e.widget as Text).textSpan?.toPlainText() ??
+                      '')
+                  .trim(),
+          ].where((String x) => x.isNotEmpty).toList();
+          debugPrint('DBG pro texts=${seen.join(" | ")}');
           debugPrint('GAP pro: no Pro row found on the Settings tab after a settle and a '
               'scroll');
           File('$dirPath/manifest.txt').writeAsStringSync(
