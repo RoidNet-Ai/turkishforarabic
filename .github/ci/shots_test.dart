@@ -291,10 +291,15 @@ String? arrivalReason(StackTop? before, StackTop? after) {
   return null;
 }
 
-void _gap(String dirPath, String id, String why) {
+/// Record a surface this walk did not photograph, with the reason the guard knows.
+///
+/// The reason is a parameter because not every gap is a tap that failed: a paywall we
+/// deliberately do not ship is a choice, and a manifest that calls it no-arrival sends
+/// the next reader looking for a bug in the tap.
+void _gap(String dirPath, String id, String why, {String reason = 'no-arrival'}) {
   debugPrint('GAP $id: $why; no frame is named $id');
   File('$dirPath/manifest.txt')
-      .writeAsStringSync('- $id#0 not-applicable:no-arrival\n', mode: FileMode.append);
+      .writeAsStringSync('- $id#0 not-applicable:$reason\n', mode: FileMode.append);
 }
 
 void main() {
