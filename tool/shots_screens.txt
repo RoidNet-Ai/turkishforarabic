@@ -6,11 +6,3 @@
 # the pixels, so a comparison with this table would refuse every translated pass.
 # The rows are cleared on purpose: the coarse hash became encoder-independent, so
 # the next English run writes this table from its own frames.
-answer f2eb3937dfcbacd546b0324add22d8b2f8b4476c7594091139ab4ae1e2a8d060 2064x2752
-lesson 24a4765d3838d80226dd843eaf2215c2714befdd7adc91243b4aa257b390e4da 2064x2752
-main ff97c04cbdf6b28f2ea7282a4519a4af74ace3c0a46b519dfdc4661a3a8f6b03 2064x2752
-scroll 8cbff2ce046b9ecbccb945fd583ea4e6720f7d3262e8a61d11548be7743ed0ad 2064x2752
-tab1 a34a97712bfc21f2a8721caa72562b64693a565731e902ff1de81d69f5af30f1 2064x2752
-tab2 813bf691d930b2ac5215b118c16ec7920a1263e95b47e9f3d5de3a3bd522dc6a 2064x2752
-tab3 2b91249c84b7fedc217a9e25cabd4b1810192d66f7a442154e4c19338d78fdc7 2064x2752
-tab4 a85ed1e9b83fd12e0ac6cc0938db629db41243c58a5e45a539a7f7016e9f0935 2064x2752
