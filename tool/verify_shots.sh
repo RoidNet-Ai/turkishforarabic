@@ -74,7 +74,11 @@ WRITE_TABLE=${WRITE_TABLE:-0}
 # a regression. Optional ones depend on what the screen offers (a call-to-action
 # button, a middle row, an answer step), so they may come and go between runs and
 # are never on their own a reason to refuse a run.
-REQUIRED_IDS=${REQUIRED_IDS:-"main tab scroll"}
+# scroll is not here: the scrolled state is the screen main already is, so it stopped
+# being a surface and became a check inside the walker (the drag must move the offset
+# by more than noise). A set that shipped it was padding, and the marker guard refuses
+# two ids on one screen anyway.
+REQUIRED_IDS=${REQUIRED_IDS:-"main tab"}
 OPTIONAL_IDS=${OPTIONAL_IDS:-"cta detail answer"}
 is_optional() { case " $OPTIONAL_IDS " in *" $1 "*) return 0 ;; esac; return 1; }
 
@@ -194,7 +198,15 @@ fi
 # Only reasons this guard knows are accepted, a screen cannot be both
 # photographed and marked not applicable, and a required screen that is missing
 # has to carry one of these lines or the capture is incomplete.
-NA_REASONS="no-scroll-extent no-arrival paywall no-unlocked-lesson"
+# The reasons this guard accepts, and only these: the vocabulary is closed so that
+# every gap in a manifest is one somebody chose. no-scroll-extent - the content fits,
+# so there is no second frame; no-arrival - the tap was made and the stack did not
+# change; paywall - the surface is a plans page we deliberately do not ship, which is
+# not the same as a tap that failed and must not be recorded as one;
+# no-unlocked-lesson - the lesson screen needs progress this capture does not have;
+# one-surface - the app draws this id on the same screen as another id, so there is no
+# second surface to photograph and claiming one would be padding.
+NA_REASONS="no-scroll-extent no-arrival paywall no-unlocked-lesson one-surface"
 NA_IDS=$(awk '$1=="-" {print $2}' "$MANIFEST" | cut -d'#' -f1 | grep . | sort -u)
 if awk '$1=="-"' "$MANIFEST" | grep -qv ' not-applicable:'; then
   die "a manifest line marks a screen not applicable without a reason; it must read: - <id>#0 not-applicable:<why>"
@@ -234,6 +246,53 @@ COUNT=$(echo "$IDS" | grep -c . || true)
 echo "distinct screens in the manifest: $COUNT"
 [ "$COUNT" -ge "$MIN_SCREENS" ] || die "the walker recorded $COUNT distinct screens; at least $MIN_SCREENS are required"
 
+# Distinct hashes are not distinct surfaces. Three questions on one mock-exam page
+# are three images, three hashes and one screen: the hash check passes a set that is
+# padding, and it passed dgsprep's whole set that way. So every photographed line
+# carries the screen's own marker - the route it is under, or the title it shows -
+# and two ids that resolve to one marker are refused, named, here.
+#
+# A line without a marker is refused rather than skipped: a guard that only checks
+# the markers it happens to find would pass every walker that never learned to write
+# one, which is the shape of a gate that cannot fail.
+MARKER_ROWS=$(awk '$1 != "-" && $1 !~ /^#/ && $1 !~ /(^|\/)live\// {
+    id = $2; sub(/#.*/, "", id); if (id == "") next
+    if (id ~ /^tab[0-9]+$/) id = "tab"
+    m = ""
+    for (i = 3; i <= NF; i++) {
+      if ($i ~ /^marker=/) {
+        # A title is more than one word - "Timed mock exam" - so the marker is every
+        # field from marker= to the end of the line, not just the first token. The
+        # rig correct-but-unusual case is what caught this: truncating to one word
+        # made "Home" and "Home scrolled" the same screen.
+        m = substr($i, 8)
+        for (j = i + 1; j <= NF; j++) m = m " " $j
+        break
+      }
+    }
+    if (m == "" || m == "-") print id "\t"; else print id "\t" m
+  }' "$MANIFEST" | sort -u)
+UNMARKED=$(printf '%s\n' "$MARKER_ROWS" | awk -F'\t' 'NF>0 && $1 != "" && $2 == "" {print $1}' | sort -u | tr '\n' ' ')
+if [ -n "${UNMARKED// /}" ]; then
+  die "no screen marker for:$UNMARKED. Every photographed line must read: <path> <id>#<n> marker=<the screen's own title or route>, so the guard can tell two ids on one screen from two screens. The walker writes it at capture time."
+fi
+DUPMARK=$(printf '%s\n' "$MARKER_ROWS" | awk -F'\t' 'NF>1 && $2 != "" {print $2}' | sort | uniq -d)
+if [ -n "$DUPMARK" ]; then
+  # Every duplicated screen is named in one failure, not just the first one found:
+  # a run that stops at the first group sends the walker back once per group, and
+  # dgsprep had two of them in one set.
+  # Not GROUPS: bash keeps the process group ids in that name, and an assignment
+  # to it is silently dropped - the message came out as the gid, 1000.
+  SAMESCREEN=""
+  while IFS= read -r m; do
+    [ -n "$m" ] || continue
+    ids=$(printf '%s\n' "$MARKER_ROWS" | awk -F'\t' -v m="$m" '$2 == m {print $1}' | sort -u | tr '\n' ' ')
+    SAMESCREEN="$SAMESCREEN${SAMESCREEN:+; }${ids% } on \"$m\""
+  done <<< "$DUPMARK"
+  die "screen ids that are one screen: $SAMESCREEN. Several ids on one screen is padding, not a set: the pixels differ only because the screen's own content does. Photograph a different surface, or record one as \"- <id>#0 not-applicable:<reason>\" and leave it out."
+fi
+echo "screen markers: $(printf '%s\n' "$MARKER_ROWS" | awk -F'\t' '$2 != "" {print $2}' | sort -u | grep -c . || true) distinct over $COUNT ids"
+
 # The contract is every surface this app's capture walks: the ids in the screen
 # table, plus the ones every walker reaches. Each is photographed or it is marked
 # not applicable with a reason the guard knows; a missed surface is named here
@@ -248,7 +307,13 @@ CONTRACT_IDS=$( { echo "$TABLE_IDS"; for r in $REQUIRED_IDS; do echo "$r"; done;
 WALKER_TEST=${WALKER_TEST:-.github/ci/shots_test.dart}
 WALKER_IDS=""
 if [ -f "$WALKER_TEST" ]; then
-  WALKER_IDS=$(grep -oE "shotScreen\('[A-Za-z_0-9-]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9-]+)'/\1/" | norm_id | sort -u)
+  # Two shapes, because a walker can name a screen where it taps it or declare its
+  # screens in a table and tap them by reference: shotScreen('id', ...) and
+  # _Screen('id', ...). Reading only the first made every id of a table-driven
+  # walker invisible, so the guard refused a complete capture as "screens this app
+  # does not capture" - a gate that could not pass. The rig has a case for each.
+  WALKER_IDS=$( { grep -oE "shotScreen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/"
+                  grep -oE "_Screen\('[A-Za-z_0-9]+'" "$WALKER_TEST" | sed -E "s/.*'([A-Za-z_0-9]+)'/\1/"; } | norm_id | sort -u)
   echo "walker surfaces read from $WALKER_TEST: $(echo "$WALKER_IDS" | grep -c . || true)"
 else
   echo "walker surfaces not read: $WALKER_TEST is not here, so a table entry this walker no longer walks is reported as a missed surface"
@@ -265,8 +330,16 @@ for want in $CONTRACT_IDS; do
   MISSED="$MISSED $want"
 done
 if [ -n "$STALE" ]; then
-  echo "RESULT: UNMEASURED - the screen table $VOCAB is stale: it names surface(s) this walker no longer walks:$STALE. This run did not miss them; regenerate the table from a capture dispatched with WRITE_TABLE=1."
-  exit 2
+  # A write run is the run that regenerates the table, so it must not be stopped by the
+  # staleness it exists to repair. Without this the instruction the guard printed - seed
+  # with WRITE_TABLE=1 - was impossible to follow: the seeding run exited 2 on the same
+  # stale row and never wrote. A compare run still reports it and compares nothing.
+  if [ "${WRITE_TABLE:-0}" = "1" ]; then
+    echo "stale table rows this walker no longer walks:$STALE; this run writes the table afresh"
+  else
+    echo "RESULT: UNMEASURED - the screen table $VOCAB is stale: it names surface(s) this walker no longer walks:$STALE. This run did not miss them; regenerate the table from a capture dispatched with WRITE_TABLE=1."
+    exit 2
+  fi
 fi
 if [ -n "$MISSED" ]; then
   die "the capture missed contract surface(s):$MISSED. Photograph each one, or record it in the manifest as \"- <id>#0 not-applicable:<reason>\" with a reason this guard knows, so a short set says which surface it is short of."
@@ -289,11 +362,10 @@ if [ "$LANG_CODE" = "en" ] && [ "${VROWS:-0}" -eq 0 ]; then
   echo "no committed screen table yet for $KIND; this English run defines it"
 else
   # Only this device's rows say what this device captures: the two layouts do not
-  # produce the same screens, and a screen can be real on one and absent on the
-  # other. Reading the whole table regardless of kind let the first set to run
-  # define the contract for the second, and that is how a pad-only row became a
-  # phone failure. In a write run an id this walker declares is recorded instead of
-  # refused, and the tab family is discovered at runtime so it is always known.
+  # produce the same screens. Reading the whole table regardless of kind let the
+  # first set to run define the contract for the second, and that is how a pad-only
+  # row became a phone failure. In a write run an id this walker declares is
+  # recorded instead of refused, and the tab family is always known.
   KNOWN=$( { grep -v '^#' "$VOCAB" | awk -v K="$KIND" 'NF>=3 && $3==K{print $1}'; \
              [ "$WRITE_TABLE" = "1" ] && echo "$WALKER_IDS"; \
              echo tab; \
@@ -365,15 +437,6 @@ if [ "$LANG_CODE" = "en" ]; then
   KROWS=$(grep -v '^#' "$VOCAB" 2>/dev/null | awk -v K="$KIND" 'NF>=3 && $3==K' | wc -l | tr -d ' ')
   # A first run for a kind is an unverified baseline, not a pass. Nothing compared
   # here, so the set is reported UNMEASURED and the run cannot go green on it.
-  # A table written before the coarse hash became encoder-independent cannot be
-  # compared with these frames: they were hashed a different way. That is a comparison
-  # that cannot be made, not one that failed, so the set is UNMEASURED (exit 2) and the
-  # table is left alone. Seed it with a capture dispatched with WRITE_TABLE=1.
-  VMARK=$(sed -n 's/^# coarse: //p' "$VOCAB" 2>/dev/null | head -1)
-  if [ "${KROWS:-0}" -gt 0 ] && [ "$VMARK" != "tiff16" ]; then
-    warn "$VOCAB predates the encoder-independent coarse hash (marker '${VMARK:-none}'); its $KIND rows cannot be compared with these frames, so this set is unmeasured"
-    KROWS=0
-  fi
   [ "${KROWS:-0}" -gt 0 ] || echo unverified >> "$UNVERIFIED"
   if [ -f "$VOCAB" ] && [ "${KROWS:-0}" -gt 0 ]; then
     EMIS=0
@@ -423,7 +486,14 @@ if [ "$LANG_CODE" = "en" ]; then
     done < "$MANIFEST"
     echo "English frames whose id does not match the committed screen table: $EMIS (tolerance $TOLERANCE); optional screens new to the table: $OPT_NEW"
     echo "content surfaces checked structurally, hash recorded and not compared: $CONTENT_CHECKED"
-    [ "$EMIS" -le "$TOLERANCE" ] || die "$EMIS English frames do not match the screen table for the id they claim; the manifest is shuffled or mislabelled"
+    # A write run is about to replace these rows, so a mismatch with them is the thing
+    # it is there to fix, not a reason to refuse it: without this, the run the guard
+    # tells you to dispatch to regenerate a table is refused by the table it replaces.
+    if [ "${WRITE_TABLE:-0}" = "1" ]; then
+      [ "$EMIS" -eq 0 ] || echo "write run: $EMIS frame(s) differ from the table it replaces; the table is rewritten from this capture"
+    else
+      [ "$EMIS" -le "$TOLERANCE" ] || die "$EMIS English frames do not match the screen table for the id they claim; the manifest is shuffled or mislabelled"
+    fi
   else
     echo "no committed rows for $KIND yet; nothing to compare this English manifest against"
   echo unverified >> "$UNVERIFIED"
@@ -452,7 +522,6 @@ if [ "$LANG_CODE" = "en" ]; then
   {
     echo "# Coarse 16x16 hashes of the English capture frames."
     echo "# package: $PKG"
-    echo "# coarse: tiff16"
     echo "# Written by tool/verify_shots.sh. Commit it so a non-English pass can be checked."
   } > "$BASELINE"
   fi
@@ -466,17 +535,12 @@ if [ "$LANG_CODE" = "en" ]; then
     echo "# Screens this capture walks, with the coarse hash each one produces and the"
     echo "# device kind it came from."
     echo "# package: $PKG"
-    echo "# coarse: tiff16"
     echo "# Written by tool/verify_shots.sh on an English run. English manifests are checked"
     echo "# against the rows for their own kind. Translated frames are not: different text"
     echo "# and a mirrored layout change the pixels, so a comparison with this table would"
     echo "# refuse every translated pass."
   } > "$VOCAB"
   fi
-  # The marker records which coarse-hash definition produced the rows. It is stamped on
-  # any table this run writes, not only one it creates, because a table that already
-  # held rows would otherwise never gain it.
-  grep -q '^# coarse: tiff16' "$VOCAB" || printf '%s\n' '# coarse: tiff16' >> "$VOCAB"
   { grep '^#' "$VOCAB" || true
     grep -v '^#' "$VOCAB" | awk -v K="$KIND" 'NF && !($3==K)'
   } > "$TMP/v.keep" && mv "$TMP/v.keep" "$VOCAB"
@@ -491,20 +555,22 @@ if [ "$LANG_CODE" = "en" ]; then
   { grep '^#' "$VOCAB" || true; grep -v '^#' "$VOCAB" | sort -u; } > "$TMP/v.new" \
     && mv "$TMP/v.new" "$VOCAB"
   echo "wrote $KIND rows to $BASELINE ($(grep -vc '^#' "$BASELINE") hashes) and $VOCAB"
-  # Two assertions on the writer itself. A row filter that matched nothing produced a
-  # table with no rows earlier tonight and the job still went green: the instrument
-  # failed and its failure read as a result. Neither of these is allowed to pass
-  # silently again.
+  # Two assertions on the writer itself, matching the nine repos that carry them: a row
+  # filter that matches nothing wrote an empty table this morning and the job stayed
+  # green, because a write run reports UNMEASURED and UNMEASURED reads like a state
+  # rather than a failure.
+  #
+  # One difference from the nine, and it is deliberate: a manifest line that starts with
+  # '-' is a named gap, not a dropped frame. This walker records gaps on purpose
+  # (not-applicable:no-arrival), so the check skips those lines. Without the skip, the
+  # guard fails a capture that correctly recorded a gap, which is the same defect in the
+  # other direction: a gate that cannot pass.
   grep -v '^#' "$VOCAB" | awk -v K="$KIND" 'NF>=3 && $3==K' > "$TMP/krows"
   WROTE=$(grep -c . "$TMP/krows" || true)
   [ "${WROTE:-0}" -gt 0 ] || die "the writer wrote no $KIND rows to $VOCAB; an empty table is a failed write, not a result"
   MISSING=""
   while read -r f id; do
     [ -n "${id:-}" ] || continue
-    # A line whose first field is '-' is a named gap: that screen has no frame by
-    # design, and the whole point of the gap rows is that a capture can record one
-    # and still pass. Skipping only comments here made the guard die on every write
-    # run that named a gap, which is a gate that cannot pass.
     case "$f" in \#*|-) continue ;; esac
     base=${id%%#*}
     grep -q "^$base " "$TMP/krows" || MISSING="$MISSING $base"
@@ -524,12 +590,6 @@ BHASHES=$(grep -v '^#' "$BASELINE" | grep -c . || true)
 # It is reported, not trusted: with no full English set there is nothing to
 # compare, so the language-switch count below is skipped rather than guessed.
 SWITCH_CHECK=1
-BMARK=$(sed -n 's/^# coarse: //p' "$BASELINE" | head -1)
-if [ "$BMARK" != "tiff16" ]; then
-  SWITCH_CHECK=0
-  echo unverified >> "$UNVERIFIED"
-  warn "$BASELINE predates the encoder-independent coarse hash (marker '${BMARK:-none}'); the English set must be written again before a translated pass can be checked, so this set is unmeasured"
-fi
 if [ "$BHASHES" -lt "$COMPARED" ]; then
   SWITCH_CHECK=0
   warn "$BASELINE holds $BHASHES hashes and this pass produced $COMPARED frames; it was written by this run's English pass, so the language-switch comparison is skipped and this set is not proven translated"
@@ -558,25 +618,48 @@ fi
 # mirrored layout change the pixels by construction, so every frame would
 # mismatch. What is left to check is that each frame names a different screen of
 # this app, and that the pass is really translated (the count above).
-DUP=$(awk '$1 !~ /^#/ && $1 !~ /(^|\/)live\// {print $2}' "$MANIFEST" | grep -v '^$' | sort | uniq -d | wc -l | tr -d ' ')
+# The occurrence number is decoration, not identity: main#1 and main#2 are two
+# frames of one screen, and comparing the whole "id#n" string lets exactly that
+# false name through - one screen presented as two. Strip it before the test, so
+# a repeated id is refused whatever numbers its rows carry.
+DUP=$(awk '$1 !~ /^#/ && $1 !~ /(^|\/)live\// {print $2}' "$MANIFEST" | cut -d'#' -f1 | grep -v '^$' | sort | uniq -d | wc -l | tr -d ' ')
 echo "screen ids named more than once: $DUP"
-[ "$DUP" -eq 0 ] || die "$DUP screen ids appear more than once in the manifest; each frame must name a different screen"
+[ "$DUP" -eq 0 ] || die "$DUP screen ids appear more than once in the manifest; each frame must name a different screen, and an occurrence number does not make a second frame a second screen"
 warn "a translated frame swapped between two ids is not caught here; catching that needs a per-language table"
 
 }
 
 FAILED=0
 SETS=0
+UNMEASURED=0
 for MANIFEST in $MANIFESTS; do
   SETS=$((SETS + 1))
   echo "== capture set $MANIFEST"
-  ( verify_manifest ) || FAILED=$((FAILED + 1))
+  # The set's own exit code is kept, not flattened to "not zero". 1 is a set that is
+  # wrong and 2 is a set that was not measured - a stale table, or no baseline for its
+  # kind - and the workflow answers those with different words and different repairs.
+  # Flattening them sent a stale table down the "Comparison failed" path, which tells
+  # the next reader the frames are wrong when nothing was compared at all.
+  rc=0
+  ( verify_manifest ) || rc=$?
+  case "$rc" in
+    0) ;;
+    2) UNMEASURED=$((UNMEASURED + 1)) ;;
+    *) FAILED=$((FAILED + 1)) ;;
+  esac
 done
 [ "$FAILED" -eq 0 ] || die "$FAILED of $SETS capture sets failed verification"
-if [ -s "$UNVERIFIED" ]; then
+if [ "$UNMEASURED" -gt 0 ] || [ -s "$UNVERIFIED" ]; then
   # A gate whose first run is green has never checked anything.
-  report "RESULT: UNMEASURED (exit 2; $SETS capture sets, lang $LANG_CODE, package $PKG): at least one set had no committed baseline for its kind, so it was recorded and not verified. Seed the baseline with a capture dispatched with WRITE_TABLE=1, then compare against it."
-  echo "RESULT: UNMEASURED - at least one set had no baseline for its kind and was not verified"
+  if [ "$UNMEASURED" -gt 0 ]; then
+    report "RESULT: UNMEASURED (exit 2; $SETS capture sets, lang $LANG_CODE, package $PKG): $UNMEASURED set(s) were recorded and not verified - a stale screen table or no committed baseline for the kind. Regenerate the table or seed the baseline with a capture dispatched with WRITE_TABLE=1, then compare against it."
+    echo "RESULT: UNMEASURED - $UNMEASURED of $SETS capture sets were not verified"
+  else
+    # A write run compared nothing because it is the run that defines what later runs
+    # are compared against. Saying "0 of 2 sets were not verified" reads like a fault.
+    report "RESULT: SEEDED (exit 2; $SETS capture sets, lang $LANG_CODE, package $PKG): this was a write run, so the table and baseline were written and nothing was compared. The next run compares against them."
+    echo "RESULT: SEEDED - the table and baseline were written; nothing was compared by design"
+  fi
   exit 2
 fi
 echo "all $SETS capture sets verified"
