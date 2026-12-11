@@ -652,19 +652,21 @@ void main() {
           File('$dirPath/manifest.txt').writeAsStringSync(
               '- pro#0 not-applicable:no-arrival\n', mode: FileMode.append);
         } else {
+          // A paywall is never a store screenshot. The row is real and it opens the
+          // plans page, which is a purchase screen: the honest set records the gap and
+          // says why, rather than photographing a page a reviewer would read as an
+          // advert. The tap still happens and its result is printed, so the next run
+          // knows whether the row works without a frame of it ever existing.
           debugPrint('STEP pro');
           final before = stackTop(t);
           await t.tapAt(pro);
           await pumpFor(t, 3000);
-          debugPrint('DBG pro paywall=${find.byType(PaywallPage).evaluate().length} '
-              'routes=${find.byType(Scaffold).evaluate().length}');
           final why = arrivalReason(before, stackTop(t));
-        if (why != null) {
-          debugPrint('ARRIVED $why');
-            await shotScreen('pro');
-          } else {
-            _gap(dirPath, 'pro', 'the Pro row is there but pushed no route');
-          }
+          debugPrint('DBG pro paywall=${find.byType(PaywallPage).evaluate().length} '
+              'routes=${find.byType(Scaffold).evaluate().length} arrival=${why ?? "none"}');
+          _gap(dirPath, 'pro',
+              'the Pro row opens the plans page, which is a paywall we do not ship',
+              reason: 'paywall');
         }
       } else {
         debugPrint('GAP pro: the shell bar was not on screen to reach Settings');
