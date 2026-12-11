@@ -217,6 +217,25 @@ Offset? labelTap(WidgetTester t, List<String> labels) {
   return null;
 }
 
+// Whether a route is stacked on top of the shell. The only arrival signal a scroll
+// cannot fake: a scroll changes the pixels and the texts and can move the tapped row
+// out of view, so a frame check or a text check reads a scroll as a navigation.
+bool canPopRoute(WidgetTester t) {
+  final f = find.byType(Navigator);
+  if (f.evaluate().isEmpty) return false;
+  try {
+    return t.state<NavigatorState>(f.first).canPop();
+  } catch (_) {
+    return false;
+  }
+}
+
+void _gap(String dirPath, String id, String why) {
+  debugPrint('GAP $id: $why; no frame is named $id');
+  File('$dirPath/manifest.txt')
+      .writeAsStringSync('- $id#0 not-applicable:no-arrival\n', mode: FileMode.append);
+}
+
 void main() {
   final b = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('store shots', (t) async {
@@ -408,18 +427,28 @@ void main() {
       final cta = ctaButton(t);
       if (cta != null) {
         debugPrint('STEP cta');
+        final popBefore = canPopRoute(t);
         await t.tapAt(cta);
         await pumpFor(t, 3000);
-        await shotScreen('cta');
+        if (!popBefore && canPopRoute(t)) {
+          await shotScreen('cta');
+        } else {
+          _gap(dirPath, 'cta', 'the tap pushed no route (canPop before=$popBefore)');
+        }
       }
     }
     if (n < 9) {
       final row = midRow(t);
       if (row != null) {
         debugPrint('STEP row');
+        final popBefore = canPopRoute(t);
         await t.tapAt(row);
         await pumpFor(t, 2500);
-        await shotScreen('detail');
+        if (!popBefore && canPopRoute(t)) {
+          await shotScreen('detail');
+        } else {
+          _gap(dirPath, 'detail', 'the tap pushed no route (canPop before=$popBefore)');
+        }
       }
     }
 
@@ -447,6 +476,8 @@ void main() {
       ]);
       if (sec == null) {
         debugPrint('NOTE lesson: no Lessons card on the Learn tab');
+        File('$dirPath/manifest.txt').writeAsStringSync(
+            '- lesson#0 not-applicable:no-arrival\n', mode: FileMode.append);
       } else {
         debugPrint('STEP lesson');
         await t.tapAt(sec);
@@ -516,11 +547,16 @@ void main() {
           debugPrint('NOTE pro: no Pro row on the Settings tab');
         } else {
           debugPrint('STEP pro');
+          final popBefore = canPopRoute(t);
           await t.tapAt(pro);
           await pumpFor(t, 3000);
           debugPrint('DBG pro paywall=${find.byType(PaywallPage).evaluate().length} '
               'routes=${find.byType(Scaffold).evaluate().length}');
-          await shotScreen('pro');
+          if (!popBefore && canPopRoute(t)) {
+            await shotScreen('pro');
+          } else {
+            _gap(dirPath, 'pro', 'the Pro row is there but pushed no route');
+          }
         }
       } else {
         debugPrint('NOTE pro: the shell bar was not on screen to reach Settings');
