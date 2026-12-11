@@ -492,10 +492,14 @@ void main() {
           await pumpFor(t, 2000);
           await shotScreen('lesson');
         } else {
-          // Nothing is open on this pack: the locked list itself is the honest
-          // frame, and it is still a different screen from the Learn tab.
-          debugPrint('NOTE lesson: no unlocked lesson on this pack; shooting the locked list');
-          await shotScreen('lesson-locked');
+          // No lesson expansion opened. Run 48720076234 photographed this branch and
+          // the frame it took was the Learn home screen again, a second picture of the
+          // screen already named main - so the branch was naming a duplicate as a
+          // lesson. A gap is the honest record: this pack shows no lesson this walk
+          // can open.
+          debugPrint('GAP lesson: no lesson expansion opened on this pack');
+          File('$dirPath/manifest.txt').writeAsStringSync(
+              '- lesson#0 not-applicable:no-unlocked-lesson\n', mode: FileMode.append);
         }
       }
     }
@@ -538,13 +542,39 @@ void main() {
       if (nav.length >= 2) {
         await t.tapAt(nav.last);
         await pumpFor(t, 2000);
-        final pro = labelTap(t, const [
+        var pro = labelTap(t, const [
           'see pro plans',
           'pro planlar',
           '\u0627\u0644\u062e\u0637\u0637',
         ]);
         if (pro == null) {
-          debugPrint('NOTE pro: no Pro row on the Settings tab');
+          // Run 48720076234 reported no Pro row on phone while its own Settings frame
+          // showed "See Pro plans" at the top of the list: the lookup ran once and
+          // gave up. Look again after the list settles, then after one scroll.
+          await pumpFor(t, 1200);
+          pro = labelTap(t, const [
+            'see pro plans',
+            'pro planlar',
+            '\u0627\u0644\u062e\u0637\u0637',
+          ]);
+        }
+        if (pro == null) {
+          final sc = find.byType(Scrollable);
+          if (sc.evaluate().isNotEmpty) {
+            await t.drag(sc.first, const Offset(0, -300));
+            await pumpFor(t, 1200);
+            pro = labelTap(t, const [
+              'see pro plans',
+              'pro planlar',
+              '\u0627\u0644\u062e\u0637\u0637',
+            ]);
+          }
+        }
+        if (pro == null) {
+          debugPrint('GAP pro: no Pro row found on the Settings tab after a settle and a '
+              'scroll');
+          File('$dirPath/manifest.txt').writeAsStringSync(
+              '- pro#0 not-applicable:no-arrival\n', mode: FileMode.append);
         } else {
           debugPrint('STEP pro');
           final popBefore = canPopRoute(t);
@@ -559,7 +589,9 @@ void main() {
           }
         }
       } else {
-        debugPrint('NOTE pro: the shell bar was not on screen to reach Settings');
+        debugPrint('GAP pro: the shell bar was not on screen to reach Settings');
+        File('$dirPath/manifest.txt').writeAsStringSync(
+            '- pro#0 not-applicable:no-arrival\n', mode: FileMode.append);
       }
     }
     // Leave the app on its shell before the test ends.
