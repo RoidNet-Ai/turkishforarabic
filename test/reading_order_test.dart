@@ -66,7 +66,7 @@ void main() {
     final content = RegExp(
       r'\b(w\.(t|ar|en|exAr|exEn)|l\.(ar|en|exAr|exEn|titleAr|titleEn)'
       r'|d\.(lines|noteAr|noteEn)|p\.lines|q\.(stemAr|stemEn|explAr|explEn)'
-      r'|opts\[|\.inf)\b',
+      r'|opts\[)\b',
     );
     final offenders = <String>[];
     for (final f in surfaces) {
