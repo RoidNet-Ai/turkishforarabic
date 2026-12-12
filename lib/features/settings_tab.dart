@@ -1,3 +1,5 @@
+import 'dart:io' show Platform;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../core/reminders/reminders.dart';
@@ -71,7 +73,7 @@ class _SettingsTabState extends State<SettingsTab> {
         return;
       }
     } catch (_) {}
-    await _open(std.AppConfig.playStoreUrl);
+    await _open(Platform.isIOS ? std.AppConfig.appStoreUrl : std.AppConfig.playStoreUrl);
   }
 
   Future<void> _feedback() => _open(
@@ -82,7 +84,7 @@ class _SettingsTabState extends State<SettingsTab> {
   Future<void> _share() async {
     try {
       await Share.share(
-        '${s.t('app_name')}\n${std.AppConfig.playStoreUrl}',
+        '${s.t('app_name')}\n${Platform.isIOS ? std.AppConfig.appStoreUrl : std.AppConfig.playStoreUrl}',
         sharePositionOrigin: const Rect.fromLTWH(0, 0, 1, 1),
       );
     } catch (_) {}

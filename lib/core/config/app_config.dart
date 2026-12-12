@@ -39,4 +39,10 @@ class AppConfig {
 
   static String get playStoreUrl =>
       'https://play.google.com/store/apps/details?id=$packageName';
+
+  /// App Store Connect app id for com.roidnet.turkishforarabic
+  /// (verified live via asc_iap_state inspect, 2026-12-12).
+  static const String appStoreId = '6844229229';
+  static String get appStoreUrl =>
+      'https://apps.apple.com/app/id$appStoreId';
 }
