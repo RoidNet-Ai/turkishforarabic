@@ -90,7 +90,7 @@ jobs:
         env:
           ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
         run: |
-          if [ -n "$ADMOB_APP_ID_IOS" ]; then sed -i '' "s|^ADMOB_APPLICATION_ID=.*|ADMOB_APPLICATION_ID=$ADMOB_APP_ID_IOS|" ios/Flutter/Release.xcconfig; else echo "::warning::no ADMOB_APP_ID_IOS secret, test app id kept"; fi
+          if [ -n "$ADMOB_APP_ID_IOS" ]; then sed -i '' "s|^ADMOB_APPLICATION_ID=.*|ADMOB_APPLICATION_ID=$ADMOB_APP_ID_IOS|" ios/Flutter/Release.xcconfig; else echo "::error::ADMOB_APP_ID_IOS secret missing; refusing to ship the test AdMob app id"; exit 1; fi
           grep ADMOB_APPLICATION_ID ios/Flutter/Release.xcconfig | sed 's|=.*|=<set>|'
       - run: flutter pub get
       - name: Build ipa
@@ -101,7 +101,11 @@ jobs:
           AD_APPOPEN_IOS: ${{ secrets.ADMOB_APPOPEN_IOS }}
           AD_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
           AD_NATIVE_IOS: ${{ secrets.ADMOB_NATIVE_IOS }}
-        run: flutter build ipa --release --dart-define=RC_IOS_KEY=$RC_IOS_KEY --dart-define=ADMOB_BANNER_IOS=$AD_BANNER_IOS --dart-define=ADMOB_INTERSTITIAL_IOS=$AD_INTERSTITIAL_IOS --dart-define=ADMOB_APPOPEN_IOS=$AD_APPOPEN_IOS --dart-define=ADMOB_REWARDED_IOS=$AD_REWARDED_IOS --dart-define=ADMOB_NATIVE_IOS=$AD_NATIVE_IOS --export-options-plist=ExportOptions.plist
+        run: |
+          for v in RC_IOS_KEY AD_BANNER_IOS AD_INTERSTITIAL_IOS AD_APPOPEN_IOS AD_REWARDED_IOS AD_NATIVE_IOS; do
+            if [ -z "${!v}" ]; then echo "::error::$v secret missing; refusing a release build without it"; exit 1; fi
+          done
+          flutter build ipa --release --dart-define=RC_IOS_KEY=$RC_IOS_KEY --dart-define=ADMOB_BANNER_IOS=$AD_BANNER_IOS --dart-define=ADMOB_INTERSTITIAL_IOS=$AD_INTERSTITIAL_IOS --dart-define=ADMOB_APPOPEN_IOS=$AD_APPOPEN_IOS --dart-define=ADMOB_REWARDED_IOS=$AD_REWARDED_IOS --dart-define=ADMOB_NATIVE_IOS=$AD_NATIVE_IOS --export-options-plist=ExportOptions.plist
       - name: Verify RevenueCat key is in the binary
         run: |
           unzip -p build/ios/ipa/*.ipa 'Payload/Runner.app/Frameworks/App.framework/App' | strings | grep -c 'appl_' 
