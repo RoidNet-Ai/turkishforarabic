@@ -1,1 +1,1 @@
-First release.
+Performance improvements and general fixes for a better learning experience.
