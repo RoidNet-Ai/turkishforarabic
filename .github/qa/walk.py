@@ -48,8 +48,13 @@ def shot(name, must_change=False):
 
 
 def ui():
-    adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml')
-    xml = adb('shell', 'cat', '/sdcard/ui.xml').stdout
+    # uiautomator dump can hang on animated screens (the paywall); a timeout
+    # means 'no labels this time', not a crashed walk.
+    try:
+        adb('shell', 'uiautomator', 'dump', '/sdcard/ui.xml', timeout=15)
+        xml = adb('shell', 'cat', '/sdcard/ui.xml', timeout=15).stdout
+    except Exception:
+        return None
     try:
         return ET.fromstring(xml[xml.index('<?xml'):])
     except Exception:
