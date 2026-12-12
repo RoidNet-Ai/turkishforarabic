@@ -11,7 +11,7 @@ from PIL import Image
 LOCALES = {"ar-SA": "store/frames/apple/ar",
            "en-US": "store/frames/apple/en",
            "tr": "store/frames/apple/tr"}
-CANVASES = {"APP_IPHONE_69": (1320, 2868),   # 6.9-inch iPhone
+CANVASES = {"APP_IPHONE_67": (1290, 2796),   # 6.7-inch iPhone (live set)
             "APP_IPAD_PRO_3GEN_129": (2064, 2752)}  # 13-inch iPad
 
 
