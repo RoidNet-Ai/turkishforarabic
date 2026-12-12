@@ -166,6 +166,10 @@ def walk(tag):
         ('stats', [('Progress', 'İlerleme', 'التقدم')]),
         ('settings', [('Settings', 'Ayarlar', 'الإعدادات')]),
     ]:
+        if name in ('lessons', 'phrases'):
+            # Section tiles sit below the hero + goal card; bring the
+            # grid on screen before tapping a tile.
+            swipe_up()
         if steps:
             for cands in steps:
                 tap(*cands)
