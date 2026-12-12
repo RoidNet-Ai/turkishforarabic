@@ -145,7 +145,7 @@ def apply_otp(suffix):
     for params in ({'updateMask': 'purchaseOptions'},
                    {'updateMask': 'purchaseOptions', 'regionsVersion.version': '2026/01'},
                    {'updateMask': 'purchaseOptions,taxAndComplianceSettings'}):
-        r = s.patch(f'{B}/oneTimeProducts/{pid}', params=params, json=otp)
+        r = s.patch(f'{B}/onetimeproducts/{pid}', params=params, json=otp)  # PATCH path is lowercase
         print('PATCH otp', suffix, before, '->', target, params, r.status_code,
               r.text[:300].replace('\n', ' '))
         if r.ok:
