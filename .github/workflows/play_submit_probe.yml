@@ -3,11 +3,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'probe | datasafety | commit'
+        description: 'probe | datasafety | commit | notes'
         required: true
         default: 'probe'
         type: choice
-        options: [probe, datasafety, commit]
+        options: [probe, datasafety, commit, notes]
 permissions:
   contents: read
 jobs:

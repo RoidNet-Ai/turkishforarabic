@@ -19,6 +19,20 @@ elif mode=='commit':
     e=s.post(B+'/edits',json={}); show('EDIT',e)
     eid=e.json()['id']
     show('COMMIT_SEND_FOR_REVIEW',s.post(B+f'/edits/{eid}:commit',params={'changesNotSentForReview':'false'}))
+
+elif mode=='notes':
+    e=s.post(B+'/edits',json={}); show('EDIT',e)
+    eid=e.json()['id']
+    tr=s.get(B+f'/edits/{eid}/tracks/production'); show('TRACK_BEFORE',tr)
+    rel=tr.json()['releases'][0]
+    notes=[]
+    for lang in ['ar','en-US','tr-TR']:
+        text=open(f'fastlane/metadata/android/{lang}/changelogs/default.txt',encoding='utf-8').read()
+        notes.append({'language':lang,'text':text})
+    body={'track':'production','releases':[{'name':rel['name'],'versionCodes':rel['versionCodes'],'status':rel['status'],'releaseNotes':notes}]}
+    show('TRACK_PUT',s.put(B+f'/edits/{eid}/tracks/production',json=body))
+    show('VALIDATE',s.post(B+f'/edits/{eid}:validate'))
+    show('COMMIT_SEND_FOR_REVIEW',s.post(B+f'/edits/{eid}:commit',params={'changesNotSentForReview':'false'}))
 else:
     e=s.post(B+'/edits',json={}); show('EDIT',e)
     eid=e.json()['id']
