@@ -88,9 +88,14 @@ def tap_and_wait(*cands, wait=8.0):
     changes. Returns True only when a node was found and the next screen
     arrived, so a tap that lands on nothing is visible in the result."""
     before = signature()
+    # Exact label first: substring matching tapped the paywall's
+    # 'Learn faster...' headline when looking for the Learn tab.
+    ordered = []
     for c in cands:
+        ordered += [(c, True), (c, False)]
+    for c, exact in ordered:
         for text, bounds in labels():
-            if c.lower() in text.lower():
+            if (text.lower() == c.lower()) if exact else (c.lower() in text.lower()):
                 if not tap_bounds(bounds):
                     continue
                 deadline = time.time() + wait
@@ -127,6 +132,20 @@ def skip_onboarding(max_steps=8):
                             'Skip', 'Atla', 'Başla', 'Start', 'ابدأ'):
             break
         shot('onboarding-step', must_change=True)
+    dismiss_paywall()
+
+
+def dismiss_paywall():
+    """Onboarding ends on the welcome paywall. Close it (X / back) so the
+    walk starts on the real home screen instead of tapping paywall copy."""
+    texts = [t for t, _ in labels()]
+    if any('restore purchases' in t.lower() or 'استعادة' in t for t in texts):
+        back()
+        time.sleep(1.5)
+        texts = [t for t, _ in labels()]
+        if any('restore purchases' in t.lower() for t in texts):
+            adb('shell', 'input', 'tap', '60', '120')  # the X, top-left
+            time.sleep(1.5)
 
 
 def walk(tag):
