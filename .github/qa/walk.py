@@ -167,7 +167,9 @@ def walk(tag):
         if steps:
             for cands in steps:
                 tap(*cands)
-        shot(tag + '-' + name, must_change=True)
+        # 'learn' is the home tab the app already opens on after onboarding,
+        # so tapping it legitimately changes nothing.
+        shot(tag + '-' + name, must_change=(name != 'learn'))
         if name in ('lesson', 'quiz'):
             swipe_up()
             shot(tag + '-' + name + '-scrolled')
