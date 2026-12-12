@@ -169,6 +169,59 @@ def differing_territories(current, targets):
     return sorted(out)
 
 
+def subscription_prices_patch(sub_id, territories, target_points):
+    """One PATCH body repricing many territories at once.
+
+    Muhammad's rule is one base (USA) price for every country. For
+    one-time IAPs the API supports that literally (baseTerritory + one
+    manual price; Apple equalizes the rest). For auto-renewable
+    subscriptions it does not: Apple docs require an individual
+    subscriptionPrices entry per territory, with no base-territory
+    schedule. The safe equivalent is a single
+    PATCH /v1/subscriptions/{id} (SubscriptionUpdateRequest) carrying
+    every differing territory as an inline-created subscriptionPrices
+    in `included` - one request per product instead of up to 175,
+    which is what tripped Apple's 429 rate limit. Only differing
+    territories are sent; matching ones are untouched (idempotent).
+    """
+    ids = [f'${{price-{i}}}' for i in range(len(territories))]
+    return {
+        'data': {'type': 'subscriptions', 'id': sub_id,
+                 'relationships': {'prices': {'data': [
+                     {'type': 'subscriptionPrices', 'id': i} for i in ids]}}},
+        'included': [
+            {'type': 'subscriptionPrices', 'id': ids[i],
+             'attributes': {'startDate': None, 'preserveCurrentPrice': False},
+             'relationships': {
+                 'subscriptionPricePoint': {'data': {
+                     'type': 'subscriptionPricePoints',
+                     'id': target_points[ter]['id']}},
+                 'territory': {'data': {'type': 'territories', 'id': ter}}}}
+            for i, ter in enumerate(territories)],
+    }
+
+
+def iap_price_schedule_body(iap_id, base_point_id):
+    """One base price for every country: baseTerritory USA + a single
+    manual price; Apple equalizes all other territories automatically
+    and keeps adjusting them. Never add per-territory manual prices."""
+    return {
+        'data': {'type': 'inAppPurchasePriceSchedules',
+                 'relationships': {
+                     'inAppPurchase': {'data': {'type': 'inAppPurchases',
+                                                'id': iap_id}},
+                     'baseTerritory': {'data': {'type': 'territories',
+                                                'id': 'USA'}},
+                     'manualPrices': {'data': [
+                         {'type': 'inAppPurchasePrices', 'id': '${price1}'}]}}},
+        'included': [{'type': 'inAppPurchasePrices', 'id': '${price1}',
+                      'attributes': {'startDate': None},
+                      'relationships': {'inAppPurchasePricePoint': {'data': {
+                          'type': 'inAppPurchasePricePoints',
+                          'id': base_point_id}}}}],
+    }
+
+
 def upload_review_screenshot(sub_id, pid):
     import hashlib, requests
     path = 'store/frames/apple/en/01.png'
@@ -416,20 +469,18 @@ def main():
             diff = differing_territories(current, targets)
             print(' ', pid, 'USA target point', price, 'target territories=', len(targets),
                   'already matching=', len(targets) - len(diff), 'to reprice=', len(diff))
-            ok = 0
-            for ter in diff:
-                epp = target_points[ter]
-                s2, _ = call('POST', '/v1/subscriptionPrices', {'data': {
-                    'type': 'subscriptionPrices',
-                    'attributes': {'preserveCurrentPrice': False},
-                    'relationships': {
-                        'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
-                        'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': epp['id']}},
-                        'territory': {'data': {'type': 'territories', 'id': ter}}}}})
-                ok += 1 if s2 < 300 else 0
-                time.sleep(0.3)  # pace writes; 429 handling backs off / aborts
             if diff:
-                print(' ', pid, 'prices created', ok, '/', len(diff))
+                # One request for every differing territory (see
+                # subscription_prices_patch): per-territory POSTs are
+                # what hit Apple's 429 and left stale prices behind.
+                s2, d2 = call('PATCH', f"/v1/subscriptions/{sub['id']}",
+                              subscription_prices_patch(sub['id'], diff,
+                                                        target_points))
+                print(' ', pid, 'one-request reprice of', len(diff),
+                      'territories ->', s2)
+                if s2 >= 300:
+                    print(' ', pid, 'reprice failed, NOT falling back to',
+                          'per-territory POSTs:', json.dumps(d2)[:400])
         # App Review screenshot (required to leave MISSING_METADATA).
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
         if s >= 300 or not d.get('data'):
@@ -476,16 +527,8 @@ def main():
             best = nearest_price_point(pts, TARGET_USD[pid])
             if best:
                 pp, price = best
-                s, d = call('POST', '/v1/inAppPurchasePriceSchedules', {
-                    'data': {'type': 'inAppPurchasePriceSchedules',
-                             'relationships': {
-                                 'inAppPurchase': {'data': {'type': 'inAppPurchases', 'id': iap['id']}},
-                                 'baseTerritory': {'data': {'type': 'territories', 'id': 'USA'}},
-                                 'manualPrices': {'data': [{'type': 'inAppPurchasePrices', 'id': '${price1}'}]}}},
-                    'included': [{'type': 'inAppPurchasePrices', 'id': '${price1}',
-                                  'attributes': {'startDate': None},
-                                  'relationships': {'inAppPurchasePricePoint':
-                                      {'data': {'type': 'inAppPurchasePricePoints', 'id': pp['id']}}}}]})
+                s, d = call('POST', '/v1/inAppPurchasePriceSchedules',
+                            iap_price_schedule_body(iap['id'], pp['id']))
                 print(' ', pid, 'set USA price', price, '->', s)
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability")
         if s >= 300 or not d.get('data'):
