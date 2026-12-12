@@ -32,8 +32,13 @@ def shot(name, must_change=False):
     publishing the same screen twice."""
     shot_no[0] += 1
     path = os.path.join(out, '%02d-%s.png' % (shot_no[0], name))
-    frame = subprocess.run(['adb', 'exec-out', 'screencap', '-p'],
-                           capture_output=True, timeout=60).stdout
+    frame = b''
+    for _ in range(4):
+        frame = subprocess.run(['adb', 'exec-out', 'screencap', '-p'],
+                               capture_output=True, timeout=60).stdout
+        if len(frame) > 1000:
+            break
+        time.sleep(1.5)
     same = frame == _last_frame[0]
     if same:
         path = os.path.join(out, '%02d-%s-DUPLICATE.png' % (shot_no[0], name))
