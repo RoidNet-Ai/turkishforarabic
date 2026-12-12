@@ -89,7 +89,7 @@ class FullScreenAds {
 
   /// Hard floor between two interstitials, enforced in the session and again
   /// across restarts through prefs.
-  static const _navGap = Duration(seconds: 45);
+  static const _navGap = Duration(seconds: 120);
 
   /// No interstitial in the first seconds of a session, so launch and the
   /// first screen never carry an ad.
@@ -180,6 +180,12 @@ class FullScreenAds {
       return;
     }
     try {
+      await MobileAds.instance.updateRequestConfiguration(
+        RequestConfiguration(
+          tagForChildDirectedTreatment: TagForChildDirectedTreatment.no,
+          tagForUnderAgeOfConsent: TagForUnderAgeOfConsent.no,
+        ),
+      );
       await MobileAds.instance.initialize();
       Money.adsReady.value = true;
       lastError.value = null;
