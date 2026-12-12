@@ -140,12 +140,17 @@ def apply_otp(suffix):
                 'eurPrice': other.get('eurPrice'),
                 'availability': 'AVAILABLE',
             }
-    r = s.patch(f'{B}/oneTimeProducts/{pid}',
-                params={'updateMask': 'purchaseOptions',
-                        'regionsVersion.version': '2026/01'},
-                json=otp)
-    print('PATCH otp', suffix, before, '->', target, r.status_code, r.text[:400])
-    return r.ok
+    # monetization.onetimeproducts.patch; try param variants (404 seen with
+    # regionsVersion on this endpoint while subscriptions accept it).
+    for params in ({'updateMask': 'purchaseOptions'},
+                   {'updateMask': 'purchaseOptions', 'regionsVersion.version': '2026/01'},
+                   {'updateMask': 'purchaseOptions,taxAndComplianceSettings'}):
+        r = s.patch(f'{B}/oneTimeProducts/{pid}', params=params, json=otp)
+        print('PATCH otp', suffix, before, '->', target, params, r.status_code,
+              r.text[:300].replace('\n', ' '))
+        if r.ok:
+            return True
+    return False
 
 
 print('--- BEFORE ---')
