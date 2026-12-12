@@ -196,7 +196,7 @@ def sync_metadata(client, app, ver, dry_run):
         say('metadata', 'unchanged (every file already matches the store)')
 
 
-def sync_screenshots(client, ver, dry_run):
+def sync_screenshots(client, ver, dry_run, only_missing=False):
     if not os.path.isdir(SHOT_DIR):
         say('shots', 'no %s, skipped' % SHOT_DIR)
         return
@@ -221,6 +221,13 @@ def sync_screenshots(client, ver, dry_run):
                 say('would', '%s %s: replace %d screenshot(s)' % (locale, display_type, len(files)))
                 continue
             existing = sets.get(display_type)
+            if only_missing and existing:
+                shots = client.all('/v1/appScreenshotSets/%s/appScreenshots' % existing['id'])
+                complete = [x for x in shots if (x['attributes'].get('assetDeliveryState') or {}).get('state') == 'COMPLETE']
+                if len(complete) >= len(files):
+                    say('shots', '%s %s: %d complete already, skipped' % (locale, display_type, len(complete)))
+                    continue
+                say('shots', '%s %s: only %d/%d complete, replacing' % (locale, display_type, len(complete), len(files)))
             if existing:
                 for shot in client.all('/v1/appScreenshotSets/%s/appScreenshots' % existing['id']):
                     client.call('DELETE', '/v1/appScreenshots/%s' % shot['id'])
@@ -236,6 +243,8 @@ def sync_screenshots(client, ver, dry_run):
             for name in files:
                 path = os.path.join(folder, display_type, name)
                 upload_screenshot(client, set_id, path)
+                if only_missing:
+                    time.sleep(1)  # be gentle with ASC rate limits
             say('shots', '%s %s: %d uploaded' % (locale, display_type, len(files)))
 
 
@@ -339,6 +348,8 @@ def main():
     ap.add_argument('--skip-build', action='store_true')
     ap.add_argument('--skip-metadata', action='store_true')
     ap.add_argument('--skip-screenshots', action='store_true')
+    ap.add_argument('--only-missing-screenshots', action='store_true',
+                    help='skip screenshot sets already complete; upload only missing ones')
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
 
@@ -386,7 +397,7 @@ def main():
     if not a.skip_metadata:
         sync_metadata(client, app, ver, a.dry_run)
     if not a.skip_screenshots:
-        sync_screenshots(client, ver, a.dry_run)
+        sync_screenshots(client, ver, a.dry_run, a.only_missing_screenshots)
 
     if a.skip_build:
         say('build', 'skipped')
@@ -415,3 +426,4 @@ def main():
 
 if __name__ == '__main__':
     sys.exit(main())
+
