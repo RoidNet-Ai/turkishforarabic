@@ -113,6 +113,6 @@ jobs:
             # saw two arguments.
             IPA=$(ls build/ios/ipa/*.ipa | head -1)
             test -n "$IPA" || { echo "no .ipa in build/ios/ipa"; exit 1; }
-            python3 tools/ios/asc_publish.py --ipa "$IPA"
+            python3 tools/ios/asc_publish.py --ipa "$IPA" $EXTRA
           fi
 
