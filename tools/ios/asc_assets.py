@@ -16,7 +16,7 @@ API = "https://api.appstoreconnect.apple.com"
 APP_ID = os.environ.get("ASC_APP_ID", "6844229229")
 LOCALES = ["ar-SA", "en-US", "tr"]
 PLACEMENTS = [("header", "PRODUCT_PAGE_HEADER_ASSET"),
-              ("search", "SEARCH_RESULTS_ASSET")]
+              ("search", "APP_STORE_SEARCH_RESULTS_ASSET")]
 
 class Client:
     def token(self):
@@ -177,8 +177,16 @@ def place(client):
             path = f"store/ios/{kind}/{locale}.png"
             if not os.path.exists(path):
                 print("PLACE missing file", path); continue
-            image_id = upload_image(client, lib_id, path,
-                                    f"turkishforarabic {kind} {locale}")
+            reference = f"turkishforarabic {kind} {locale}"
+            existing_imgs = client.all(
+                f"/v1/appAssetLibraries/{lib_id}/images", params={"limit": 200})
+            image_id = next((im["id"] for im in existing_imgs
+                             if im["attributes"].get("referenceName") == reference
+                             and im["attributes"].get("state") != "FAILED"), None)
+            if image_id:
+                print("PLACE reuse library image", reference, image_id)
+            else:
+                image_id = upload_image(client, lib_id, path, reference)
             if not image_id:
                 continue
             time.sleep(3)
