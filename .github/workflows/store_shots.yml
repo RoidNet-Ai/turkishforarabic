@@ -1,0 +1,36 @@
+name: Store screenshots capture
+
+# Captures the real app screens (10 per language: en/ar/tr) through the
+# widget-test walk in test/store_screenshots_test.dart and uploads them as
+# an artifact. Framing/compositing happens from these raw captures; this
+# workflow never touches a store.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Capture 10 screens per language
+        env:
+          STORE_SHOTS: '1'
+        run: flutter test test/store_screenshots_test.dart
+      - name: List captures
+        run: find build/store_shots -name '*.png' | sort
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-shots
+          path: build/store_shots/**
+          if-no-files-found: error
+          retention-days: 7
