@@ -138,8 +138,8 @@ def skip_onboarding(max_steps=8):
     while the app was still on the welcome screen, so every later frame was the
     same screen."""
     for _ in range(max_steps):
-        if not tap_and_wait('Next', 'İleri', 'التالي', 'Continue', 'Devam',
-                            'Skip', 'Atla', 'Başla', 'Start', 'ابدأ'):
+        if not tap_and_wait('Skip', 'Atla', 'تخطي', 'Next', 'İleri', 'التالي',
+                            'Continue', 'Devam', 'Başla', 'Start', 'ابدأ'):
             break
         shot('onboarding-step', must_change=True)
     dismiss_paywall()
