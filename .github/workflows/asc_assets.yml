@@ -1,0 +1,35 @@
+name: ASC assets (header / search)
+
+# Inspect or place product-page header and search-results creative assets.
+# Few, deliberate ASC calls; the script stops on 429. Never submits.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'inspect or place'
+        type: choice
+        options: [inspect, place]
+        default: inspect
+
+permissions:
+  contents: read
+
+jobs:
+  assets:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASC_APP_ID: '6844229229'
+      ASC_KEY_ID: XNCL6YSP92
+      ASC_ISSUER_ID: b2ce6a35-e81a-49bf-8d70-71266b8ae739
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyjwt cryptography requests
+      - name: ASC assets ${{ inputs.mode }}
+        env:
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tools/ios/asc_assets.py ${{ inputs.mode }}
