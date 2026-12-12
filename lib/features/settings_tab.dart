@@ -81,11 +81,17 @@ class _SettingsTabState extends State<SettingsTab> {
     '${Uri.encodeComponent('${std.AppConfig.appNameEn} feedback')}',
   );
 
+  Rect _shareOrigin() {
+    final box = context.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize) return const Rect.fromLTWH(0, 0, 1, 1);
+    return box.localToGlobal(Offset.zero) & box.size;
+  }
+
   Future<void> _share() async {
     try {
       await Share.share(
         '${s.t('app_name')}\n${Platform.isIOS ? std.AppConfig.appStoreUrl : std.AppConfig.playStoreUrl}',
-        sharePositionOrigin: const Rect.fromLTWH(0, 0, 1, 1),
+        sharePositionOrigin: _shareOrigin(),
       );
     } catch (_) {}
   }

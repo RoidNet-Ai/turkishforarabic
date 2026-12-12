@@ -339,7 +339,9 @@ class Money {
             : PurchaseParams.package(p),
       );
       await _apply(store, r.customerInfo);
-      return 1;
+      // A completed payment that does not activate pro is a store/RevenueCat
+      // misconfiguration, not a success to celebrate.
+      return pro.value ? 1 : -1;
     } on PlatformException catch (e) {
       return PurchasesErrorHelper.getErrorCode(e) ==
               PurchasesErrorCode.purchaseCancelledError

@@ -227,7 +227,8 @@ class _PracticeTabState extends State<PracticeTab> {
 
   void start(int sk) {
     final perRound = st.d('roundn', 10).toInt().clamp(1, 50);
-    final allowedRounds = Money.freeRoundsPerDay + _extra ~/ perRound;
+    final allowedRounds = Money.freeRoundsPerDay +
+        (_extra <= 0 ? 0 : (_extra + perRound - 1) ~/ perRound);
     if (!Money.unlocked && st.d(_roundKey, 0) >= allowedRounds) {
       _offerQuizUnlock(sk);
       return;
