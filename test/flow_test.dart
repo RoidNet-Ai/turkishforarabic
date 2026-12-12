@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:turkishforarabic/core/data.dart';
 import 'package:turkishforarabic/core/logic.dart';
+import 'package:turkishforarabic/core/money.dart';
 import 'package:turkishforarabic/core/store.dart';
 import 'package:turkishforarabic/core/strings.dart';
 import 'package:turkishforarabic/core/tts.dart';
@@ -12,6 +13,10 @@ void main() {
   testWidgets('learn, practice and progress flow', (tester) async {
     SharedPreferences.setMockInitialValues({'onboarded': true});
     Tts.disabled = true;
+    // Pro modes: paid content no longer opens just because no store key
+    // is configured in the test build.
+    Money.debugUnlocked = true;
+    addTearDown(() => Money.debugUnlocked = null);
     final store = await Store.open();
     await tester.pumpWidget(TurkishForArabic(store: store));
     await tester.pumpAndSettle();
