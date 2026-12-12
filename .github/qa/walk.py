@@ -19,8 +19,12 @@ shot_no = [0]
 
 
 def adb(*args, timeout=30):
-    return subprocess.run(['adb', *args], capture_output=True, text=True,
-                          timeout=timeout)
+    # A hung adb call (monkey, uiautomator) must not crash the walk.
+    try:
+        return subprocess.run(['adb', *args], capture_output=True, text=True,
+                              timeout=timeout)
+    except Exception:
+        return subprocess.CompletedProcess(args, 1, stdout='', stderr='')
 
 
 _last_frame = [None]
