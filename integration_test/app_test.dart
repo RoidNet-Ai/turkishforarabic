@@ -96,7 +96,13 @@ void main() {
     await tester.tap(find.text(lockedTitle));
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.text(s.t('ad_unlock_title')), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text(s.t('ad_unlock_title')),
+      ),
+      findsOneWidget,
+    );
     await shot(tester, '04_locked_dialog');
     await tester.tap(find.text(s.t('ad_later')));
     await tester.pumpAndSettle();
