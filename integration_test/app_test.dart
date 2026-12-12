@@ -21,8 +21,14 @@ void main() {
 
   // Screenshots land in the app-specific external dir; the workflow pulls
   // them with adb and uploads them as artifacts.
+  var surfaceConverted = false;
   Future<void> shot(WidgetTester tester, String name) async {
-    await binding.convertFlutterSurfaceToImage();
+    // Android requires converting the surface once before screenshots;
+    // converting again asserts.
+    if (!surfaceConverted) {
+      await binding.convertFlutterSurfaceToImage();
+      surfaceConverted = true;
+    }
     await tester.pump();
     final bytes = await binding.takeScreenshot(name);
     // App cache dir: external app-specific storage is not writable before
