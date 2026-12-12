@@ -25,10 +25,9 @@ void main() {
     await binding.convertFlutterSurfaceToImage();
     await tester.pump();
     final bytes = await binding.takeScreenshot(name);
-    final dir = Directory(
-      '/storage/emulated/0/Android/data/'
-      'com.roidnet.turkishforarabic/files/qa_shots',
-    );
+    // App cache dir: external app-specific storage is not writable before
+    // the system creates it. The workflow pulls these with run-as (debug).
+    final dir = Directory('${Directory.systemTemp.path}/qa_shots');
     await dir.create(recursive: true);
     await File('${dir.path}/$name.png').writeAsBytes(bytes);
   }

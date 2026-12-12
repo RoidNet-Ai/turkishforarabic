@@ -54,7 +54,9 @@ jobs:
           script: |
             flutter test integration_test/app_test.dart -d emulator-5554
             mkdir -p shots
-            adb pull /sdcard/Android/data/com.roidnet.turkishforarabic/files/qa_shots/. shots/ || true
+            for n in 01_onboarding 02_home 03_free_lesson 04_locked_dialog 05_settings_appearance; do
+              adb exec-out run-as com.roidnet.turkishforarabic cat cache/qa_shots/$n.png > shots/$n.png || true
+            done
             ls -l shots || true
       - uses: actions/upload-artifact@v4
         if: always()
