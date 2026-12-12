@@ -174,7 +174,13 @@ def walk(tag):
         ('stats', [('Progress', 'İlerleme', 'التقدم')]),
         ('settings', [('Settings', 'Ayarlar', 'الإعدادات')]),
     ]:
-        if steps:
+        if name == 'continue':
+            # Semantics bounds for the hero button tap to nothing on the
+            # emulator; tap the button's screen position directly.
+            print('labels:', [t for t, _ in labels()][:40])
+            adb('shell', 'input', 'tap', '540', '1120')
+            time.sleep(3)
+        elif steps:
             for cands in steps:
                 tap(*cands)
         # 'learn' is the home tab the app already opens on after onboarding,
