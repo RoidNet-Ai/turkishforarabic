@@ -25,6 +25,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Offline unit tests for the ASC pricing logic (per-territory diff,
+      # 429 backoff). No Apple contact, no extra packages needed.
+      - name: ASC pricing logic tests
+        run: python3 -m unittest discover -s tools/ios -p 'test_*.py' -v
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
