@@ -171,9 +171,14 @@ def walk(tag):
         ('stats', [('Progress', 'İlerleme', 'التقدم')]),
         ('settings', [('Settings', 'Ayarlar', 'الإعدادات')]),
     ]:
-        if name in ('lessons', 'phrases'):
+        if name == 'lessons':
             # Section tiles sit below the hero + goal card; bring the
             # grid on screen before tapping a tile.
+            swipe_up()
+        if name == 'phrases':
+            # Back to the top so the section grid is on screen again.
+            adb('shell', 'input', 'swipe', '540', '600', '540', '1700', '300')
+            time.sleep(1.2)
             swipe_up()
         if steps:
             for cands in steps:
