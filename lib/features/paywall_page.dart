@@ -152,7 +152,7 @@ class _PaywallPageState extends State<PaywallPage> {
   }
 
   Widget _benefit(IconData i, String t) => Padding(
-    padding: const EdgeInsets.symmetric(vertical: 5),
+    padding: const EdgeInsets.symmetric(vertical: 3),
     child: Row(
       children: [
         Icon(i, color: Pal.ok(context), size: 22),
@@ -297,7 +297,7 @@ class _PaywallPageState extends State<PaywallPage> {
                 children: [
                   const Icon(
                     Icons.workspace_premium_rounded,
-                    size: 56,
+                    size: 44,
                     color: Color(0xFFFFC857),
                   ),
                   const SizedBox(height: 8),
