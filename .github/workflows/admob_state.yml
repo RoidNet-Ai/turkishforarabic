@@ -1,0 +1,26 @@
+name: AdMob state (read-only)
+on:
+  workflow_dispatch:
+jobs:
+  state:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read AdMob state
+        env:
+          ADMOB_CLIENT_ID: ${{ secrets.ADMOB_CLIENT_ID }}
+          ADMOB_CLIENT_SECRET: ${{ secrets.ADMOB_CLIENT_SECRET }}
+          ADMOB_REFRESH_TOKEN: ${{ secrets.ADMOB_REFRESH_TOKEN }}
+          EXPECT_ADMOB_APP_ID_ANDROID: ${{ secrets.ADMOB_APP_ID_ANDROID }}
+          EXPECT_ADMOB_APP_ID_IOS: ${{ secrets.ADMOB_APP_ID_IOS }}
+          EXPECT_ADMOB_BANNER_ANDROID: ${{ secrets.ADMOB_BANNER_ANDROID }}
+          EXPECT_ADMOB_BANNER_IOS: ${{ secrets.ADMOB_BANNER_IOS }}
+          EXPECT_ADMOB_INTERSTITIAL_ANDROID: ${{ secrets.ADMOB_INTERSTITIAL_ANDROID }}
+          EXPECT_ADMOB_INTERSTITIAL_IOS: ${{ secrets.ADMOB_INTERSTITIAL_IOS }}
+          EXPECT_ADMOB_APPOPEN_ANDROID: ${{ secrets.ADMOB_APPOPEN_ANDROID }}
+          EXPECT_ADMOB_APPOPEN_IOS: ${{ secrets.ADMOB_APPOPEN_IOS }}
+          EXPECT_ADMOB_REWARDED_ANDROID: ${{ secrets.ADMOB_REWARDED_ANDROID }}
+          EXPECT_ADMOB_REWARDED_IOS: ${{ secrets.ADMOB_REWARDED_IOS }}
+          EXPECT_ADMOB_NATIVE_ANDROID: ${{ secrets.ADMOB_NATIVE_ANDROID }}
+          EXPECT_ADMOB_NATIVE_IOS: ${{ secrets.ADMOB_NATIVE_IOS }}
+        run: python3 .github/admob_state.py com.roidnet.turkishforarabic

@@ -1,1 +1,1 @@
-İlk sürüm.
+Daha iyi bir öğrenme deneyimi için performans iyileştirmeleri ve genel düzeltmeler.
