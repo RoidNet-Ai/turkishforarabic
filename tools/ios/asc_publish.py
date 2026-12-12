@@ -221,17 +221,18 @@ def sync_screenshots(client, ver, dry_run, only_missing=False):
                 say('would', '%s %s: replace %d screenshot(s)' % (locale, display_type, len(files)))
                 continue
             existing = sets.get(display_type)
-            if only_missing and existing:
+            if existing:
                 shots = client.all('/v1/appScreenshotSets/%s/appScreenshots' % existing['id'])
                 complete = [x for x in shots if (x['attributes'].get('assetDeliveryState') or {}).get('state') == 'COMPLETE']
                 if len(complete) >= len(files):
                     say('shots', '%s %s: %d complete already, skipped' % (locale, display_type, len(complete)))
                     continue
-                say('shots', '%s %s: only %d/%d complete, replacing' % (locale, display_type, len(complete), len(files)))
-            if existing:
-                for shot in client.all('/v1/appScreenshotSets/%s/appScreenshots' % existing['id']):
-                    client.call('DELETE', '/v1/appScreenshots/%s' % shot['id'])
+                # Append only the missing tail (files are ordered; the live
+                # set holds the first frames). Few ASC writes, no deletes,
+                # so a rate limit cannot leave the set empty.
+                say('shots', '%s %s: %d/%d complete, appending %d' % (locale, display_type, len(complete), len(files), len(files) - len(complete)))
                 set_id = existing['id']
+                files = files[len(complete):]
             else:
                 body = client.call('POST', '/v1/appScreenshotSets', {
                     'data': {'type': 'appScreenshotSets',
@@ -243,8 +244,7 @@ def sync_screenshots(client, ver, dry_run, only_missing=False):
             for name in files:
                 path = os.path.join(folder, display_type, name)
                 upload_screenshot(client, set_id, path)
-                if only_missing:
-                    time.sleep(1)  # be gentle with ASC rate limits
+                time.sleep(1)  # be gentle with ASC rate limits
             say('shots', '%s %s: %d uploaded' % (locale, display_type, len(files)))
 
 
