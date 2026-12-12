@@ -127,7 +127,27 @@ void main() {
         await shoot();
       }
 
+
+      const sections = {
+        'en': ['Dialogues', 'Phrases', 'Words', 'Reading'],
+        'ar': ['الحوارات', 'العبارات', 'الكلمات', 'القراءة'],
+        'tr': ['Diyaloglar', 'Kalıplar', 'Kelimeler', 'Okuma'],
+      };
+      Future<void> extra() async {
+        await tester.tap(find.byIcon(Icons.school));
+        await settle();
+        for (final label in sections[lang]!) {
+          final tile = find.text(label).first;
+          await tester.ensureVisible(tile);
+          await settle();
+          await tester.tap(tile);
+          await settle();
+          await shoot();
+        }
+      }
+
       await run();
+      await extra();
       await tester.tap(find.byIcon(Icons.settings));
       await settle();
       await tester.tap(find.text('العربية'));
@@ -135,37 +155,17 @@ void main() {
       lang = 'ar';
       n = 0;
       await run();
-      // Turkish is a shipped locale now, so its listing frames come from the
+      await extra();
+      // Turkish is a shipped locale, so its listing frames come from the
       // app in Turkish rather than English frames under Turkish captions.
-      //
-      // The Turkish set shoots chrome and course structure only: the course
-      // content itself exists in English and Arabic, so a frame that showed a
-      // letter note or a word meaning would advertise English text as Turkish.
       await tester.tap(find.byIcon(Icons.settings));
       await settle();
       await tester.tap(find.text('Türkçe'));
       await settle();
       lang = 'tr';
       n = 0;
-      await tester.tap(find.byIcon(Icons.school));
-      await settle();
-      await shoot(); // 1 home
-      await tester.tap(find.byIcon(Icons.quiz));
-      await settle();
-      await shoot(); // 2 practice
-      await tester.tap(find.byIcon(Icons.insights));
-      await settle();
-      await shoot(); // 3 progress
-      await tester.tap(find.byIcon(Icons.menu_book));
-      await settle();
-      await shoot(); // 4 about
-      await tester.tap(find.byIcon(Icons.settings));
-      await settle();
-      await shoot(); // 5 settings
-      // Sixth frame: the lower half of settings, still pure Turkish chrome.
-      await tester.drag(find.byType(ListView).last, const Offset(0, -760));
-      await settle();
-      await shoot(); // 6 settings, scrolled
+      await run();
+      await extra();
     },
   );
 }
