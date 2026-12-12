@@ -7,8 +7,9 @@ import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
 import 'store.dart';
 
 /// Monetization: free tier with a banner ad, plus Pro through RevenueCat.
-/// Keys come from dart-define; without a key nothing is gated and no ad or
-/// purchase is offered, so a keyless build never locks users out.
+/// Keys come from dart-define. The free tier is open with or without a key;
+/// the paid tier opens only for a confirmed Pro entitlement, so a keyless
+/// build or a failed RevenueCat init never leaks the paid content.
 class Money {
   Money._();
 
@@ -135,8 +136,11 @@ class Money {
   /// release build never sets it, so shipped users are gated exactly as before.
   static const bool captureUnlocked = bool.fromEnvironment('SHOTS_UNLOCKED');
 
+  /// Paid content is open only for Pro. An unavailable store (no key,
+  /// configure failure, offline) keeps the free tier open and the paid tier
+  /// locked; it must never unlock everything.
   static bool get unlocked =>
-      debugUnlocked ?? (captureUnlocked || pro.value || !available);
+      debugUnlocked ?? (captureUnlocked || pro.value);
 
   static Future<void> init(Store store) async {
     pro.value = store.flag(_proKey);
