@@ -322,6 +322,8 @@ class _PaywallPageState extends State<PaywallPage> {
             _benefit(Icons.block_rounded, s.t('pw_b1')),
             _benefit(Icons.school_rounded, s.t('pw_b2')),
             _benefit(Icons.forum_rounded, s.t('pw_b3')),
+            _benefit(Icons.fitness_center_rounded, s.t('pw_b4')),
+            _benefit(Icons.table_chart_rounded, s.t('pw_b6')),
             _benefit(Icons.auto_awesome_rounded, s.t('pw_b5')),
             const SizedBox(height: 12),
             const SizedBox(height: 8),
