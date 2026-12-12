@@ -65,5 +65,48 @@ class RateLimitTest(unittest.TestCase):
         self.assertEqual(align._retry_after_seconds(NoHeader(), 5), 120.0)
 
 
+
+@unittest.skipIf(align is None, 'pyjwt/requests not installed')
+class OneRequestPricingTest(unittest.TestCase):
+    def test_subscription_reprice_is_one_patch_for_all_differing(self):
+        # 148 stale territories must travel in ONE request body, not
+        # 148 POSTs (that is what tripped Apple's 429).
+        territories = [f'T{i:03d}' for i in range(148)]
+        points = {t: {'id': f'point-{t}'} for t in territories}
+        body = align.subscription_prices_patch('sub1', territories, points)
+        self.assertEqual(body['data']['type'], 'subscriptions')
+        self.assertEqual(body['data']['id'], 'sub1')
+        refs = body['data']['relationships']['prices']['data']
+        self.assertEqual(len(refs), 148)
+        self.assertEqual(len(body['included']), 148)
+        self.assertEqual([r['id'] for r in refs],
+                         [i['id'] for i in body['included']])
+        for inc, ter in zip(body['included'], territories):
+            self.assertEqual(inc['type'], 'subscriptionPrices')
+            self.assertIsNone(inc['attributes']['startDate'])
+            rel = inc['relationships']
+            self.assertEqual(rel['territory']['data']['id'], ter)
+            self.assertEqual(
+                rel['subscriptionPricePoint']['data']['id'], f'point-{ter}')
+
+    def test_subscription_patch_empty_diff_sends_nothing(self):
+        body = align.subscription_prices_patch('sub1', [], {})
+        self.assertEqual(body['included'], [])
+        self.assertEqual(body['data']['relationships']['prices']['data'], [])
+
+    def test_iap_schedule_is_one_base_price_only(self):
+        # One-time products: base territory + exactly one manual price;
+        # Apple equalizes every other country itself.
+        body = align.iap_price_schedule_body('iap1', 'point-usa')
+        rel = body['data']['relationships']
+        self.assertEqual(rel['baseTerritory']['data']['id'], 'USA')
+        self.assertEqual(len(rel['manualPrices']['data']), 1)
+        self.assertEqual(len(body['included']), 1)
+        inc = body['included'][0]
+        self.assertEqual(
+            inc['relationships']['inAppPurchasePricePoint']['data']['id'],
+            'point-usa')
+
+
 if __name__ == '__main__':
     unittest.main()
