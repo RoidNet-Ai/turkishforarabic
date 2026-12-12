@@ -155,13 +155,15 @@ def dismiss_paywall():
 
 def walk(tag):
     shot('launch')
+    # Real UI: home opens on Learn with the Sounds section already
+    # selected, so the walk switches sections/tabs that actually change
+    # the frame. Labels cover en/ar/tr.
     for name, steps in [
-        ('learn', [('Learn',), ('Dersler',)]),
-        ('letters', [('Sounds', 'Sesler', 'الأصوات'),]),
-        ('lesson', []),
-        ('practice', [('Practice', 'Pratik', 'تدريب')]),
-        ('quiz', [('Grammar quiz', 'Dilbilgisi', 'قواعد')]),
-        ('stats', [('Progress', 'İlerleme', 'تقدم')]),
+        ('learn', []),
+        ('lessons', [('Lessons', 'Dersler', 'الدروس')]),
+        ('phrases', [('Phrases', 'Kalıplar', 'العبارات')]),
+        ('practice', [('Practice', 'Alıştırma', 'تدريب')]),
+        ('stats', [('Progress', 'İlerleme', 'التقدم')]),
         ('settings', [('Settings', 'Ayarlar', 'الإعدادات')]),
     ]:
         if steps:
@@ -170,14 +172,16 @@ def walk(tag):
         # 'learn' is the home tab the app already opens on after onboarding,
         # so tapping it legitimately changes nothing.
         shot(tag + '-' + name, must_change=(name != 'learn'))
-        if name in ('lesson', 'quiz'):
+        if name in ('lessons',):
             swipe_up()
             shot(tag + '-' + name + '-scrolled')
-        if name in ('letters', 'lesson', 'quiz'):
+        if name in ('phrases',):
             back()
 
     # The paywall and the diagnostics screen: reach them from Settings, where
     # the Pro row and the long-press diagnostics live.
+    swipe_up()
+    shot(tag + '-settings-scrolled')
     tap('Settings', 'Ayarlar', 'الإعدادات')
     if tap('Pro', 'Go Pro', 'اشترك'):
         shot(tag + '-paywall')
