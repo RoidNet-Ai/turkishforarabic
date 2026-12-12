@@ -213,16 +213,15 @@ def main():
         usa_price = None
         if s < 300 and d.get('data'):
             sched_id = d['data']['id']
-            for mp in getall(f"/v1/inAppPurchasePriceSchedules/{sched_id}/manualPrices",
-                             include='inAppPurchasePricePoint,territory'):
-                # manualPrices are base-territory prices; resolve via included
-                usa_price = mp.get('attributes', {}).get('startDate')
-            s2, d2 = call('GET', f"/v1/inAppPurchasePriceSchedules/{sched_id}",
-                          include='baseTerritory,manualPrices,manualPrices.inAppPurchasePricePoint')
+            s2, d2 = call('GET', f"/v1/inAppPurchasePriceSchedules/{sched_id}/manualPrices",
+                          include='inAppPurchasePricePoint,territory', limit=200)
             inc = {i['id']: i for i in d2.get('included', [])}
-            for i in d2.get('included', []):
-                if i.get('type') == 'inAppPurchasePricePoints':
-                    usa_price = i.get('attributes', {}).get('customerPrice')
+            for mp in d2.get('data', []):
+                rel = mp.get('relationships', {})
+                ter = rel.get('territory', {}).get('data', {}).get('id')
+                pp = inc.get(rel.get('inAppPurchasePricePoint', {}).get('data', {}).get('id'), {})
+                if ter in (None, 'USA'):
+                    usa_price = pp.get('attributes', {}).get('customerPrice')
         print(' ', pid, 'PRICESCHEDULE', s, 'USA=', usa_price)
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/inAppPurchaseAvailability",
                     include='availableTerritories', **{'limit[availableTerritories]': 50})
@@ -376,11 +375,15 @@ def main():
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule")
         usa_now = None
         if s < 300 and d.get('data'):
-            s2, d2 = call('GET', f"/v1/inAppPurchasePriceSchedules/{d['data']['id']}",
-                          include='baseTerritory,manualPrices,manualPrices.inAppPurchasePricePoint')
-            for i in d2.get('included', []):
-                if i.get('type') == 'inAppPurchasePricePoints':
-                    usa_now = i.get('attributes', {}).get('customerPrice')
+            s2, d2 = call('GET', f"/v1/inAppPurchasePriceSchedules/{d['data']['id']}/manualPrices",
+                          include='inAppPurchasePricePoint,territory', limit=200)
+            inc = {i['id']: i for i in d2.get('included', [])}
+            for mp in d2.get('data', []):
+                rel = mp.get('relationships', {})
+                ter = rel.get('territory', {}).get('data', {}).get('id')
+                pp = inc.get(rel.get('inAppPurchasePricePoint', {}).get('data', {}).get('id'), {})
+                if ter in (None, 'USA'):
+                    usa_now = pp.get('attributes', {}).get('customerPrice')
         print(' ', pid, 'USA price now=', usa_now, 'target=', TARGET_USD[pid])
         if s >= 300 or not d.get('data') or usa_now is None or abs(float(usa_now) - TARGET_USD[pid]) > 0.005:
             pts = getall(f"/v2/inAppPurchases/{iap['id']}/pricePoints", **{'filter[territory]': 'USA'})
