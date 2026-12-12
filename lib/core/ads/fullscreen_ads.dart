@@ -182,7 +182,12 @@ class FullScreenAds {
     try {
       await MobileAds.instance.updateRequestConfiguration(
         RequestConfiguration(
+          // General-audience app: explicitly not child-directed. The SDK
+          // deprecates these in favour of ageRestrictedTreatment; keep the
+          // explicit tags until the mediation SDK migration.
+          // ignore: deprecated_member_use
           tagForChildDirectedTreatment: TagForChildDirectedTreatment.no,
+          // ignore: deprecated_member_use
           tagForUnderAgeOfConsent: TagForUnderAgeOfConsent.no,
         ),
       );
