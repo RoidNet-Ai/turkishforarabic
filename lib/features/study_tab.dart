@@ -744,7 +744,7 @@ class _StudyTabState extends State<StudyTab> {
             s.t('pro_dlg_locked'),
             watch: () =>
                 _offerAdUnlock(_dialoguesUnit(p), p.dialogues.length, 'diyalog'),
-            watchLabel: '+${AdUnlocks.perItem} diyalog',
+            watchLabel: s.f('add_items', {'n': AdUnlocks.perItem}),
           ),
         );
         continue;
@@ -826,7 +826,7 @@ class _StudyTabState extends State<StudyTab> {
           s.t('pro_phr_locked'),
           watch: () =>
               _offerAdUnlock(_phrasesUnit, _phraseTopicCount, 'konu'),
-          watchLabel: '+${AdUnlocks.perItem} konu',
+          watchLabel: s.f('add_items', {'n': AdUnlocks.perItem}),
         ));
         continue;
       }
