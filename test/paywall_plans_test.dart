@@ -111,6 +111,8 @@ void main() {
       await pump(t, S('en'));
       expect(find.text(S('en').t('yearly')), findsOneWidget);
       expect(find.text(r'$40'), findsOneWidget);
+      // Six benefit rows push Continue below the fold; the paywall scrolls.
+      await t.scrollUntilVisible(find.text(S('en').t('pw_continue')), 120);
       expect(find.text(S('en').t('pw_continue')), findsOneWidget);
     });
   });
