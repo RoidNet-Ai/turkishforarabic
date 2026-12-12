@@ -33,7 +33,7 @@ void main() {
     final bytes = await binding.takeScreenshot(name);
     // App cache dir: external app-specific storage is not writable before
     // the system creates it. The workflow pulls these with run-as (debug).
-    final dir = Directory('${Directory.systemTemp.path}/qa_shots');
+    final dir = Directory('/data/data/com.roidnet.turkishforarabic/cache/qa_shots');
     await dir.create(recursive: true);
     await File('${dir.path}/$name.png').writeAsBytes(bytes);
   }
