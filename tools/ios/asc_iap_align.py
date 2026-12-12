@@ -8,7 +8,8 @@ Modes: inspect (read-only) | apply (idempotent writes). Never submits for review
 Auth from env only: ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID, BUNDLE_ID.
 """
 import json, os, sys, time
-import jwt, requests
+# jwt/requests are imported lazily so the pure pricing logic below stays
+# importable (and unit-testable) on a bare runner without those packages.
 
 API = 'https://api.appstoreconnect.apple.com'
 MODE = sys.argv[1] if len(sys.argv) > 1 else 'inspect'
@@ -58,15 +59,53 @@ ORDER = [WEEKLY_ID, MONTHLY_ID, YEARLY_ID, YRDISC_ID, LIFETIME_ID, LIFEDISC_ID]
 SUB_IDS = (WEEKLY_ID, MONTHLY_ID, YEARLY_ID, YRDISC_ID)
 
 def token():
+    import jwt
     now = int(time.time())
     return jwt.encode({'iss': os.environ['ASC_ISSUER_ID'], 'iat': now, 'exp': now + 900,
                        'aud': 'appstoreconnect-v1'}, os.environ['ASC_KEY_P8'],
                       algorithm='ES256', headers={'kid': os.environ['ASC_KEY_ID'], 'typ': 'JWT'})
 
+class RateLimitedError(RuntimeError):
+    """ASC kept answering 429; abort the run instead of insisting.
+
+    The apply path is idempotent, so a later scheduled rerun resumes
+    exactly where this one stopped.
+    """
+
+
+# Total 429 responses tolerated in one run before aborting. Each call also
+# retries with backoff, so hitting this budget means Apple is firmly
+# throttling us and further requests only extend the penalty.
+MAX_429_TOTAL = 4
+_429_seen = 0
+
+
+def _retry_after_seconds(response, attempt):
+    raw = response.headers.get('Retry-After')
+    try:
+        return min(float(raw), 120.0)
+    except (TypeError, ValueError):
+        return min(10.0 * (3 ** attempt), 120.0)
+
+
 def call(method, path, body=None, **params):
-    r = requests.request(method, API + path, headers={'Authorization': 'Bearer ' + token()},
-                         params=params or None, json=body, timeout=60)
-    print(method, path, '->', r.status_code)
+    import requests
+    global _429_seen
+    for attempt in range(3):
+        r = requests.request(method, API + path, headers={'Authorization': 'Bearer ' + token()},
+                             params=params or None, json=body, timeout=60)
+        print(method, path, '->', r.status_code)
+        if r.status_code != 429:
+            break
+        _429_seen += 1
+        if _429_seen > MAX_429_TOTAL or attempt == 2:
+            raise RateLimitedError(
+                f'ASC rate limit (429) on {method} {path}; '
+                f'{_429_seen} rate-limited responses this run, aborting')
+        wait = _retry_after_seconds(r, attempt)
+        print(f'  429 rate limited, backing off {wait:.0f}s '
+              f'(attempt {attempt + 1}/3, {_429_seen}/{MAX_429_TOTAL} this run)')
+        time.sleep(wait)
     if r.status_code >= 300:
         print('  ERROR', r.text[:800])
         return r.status_code, {}
@@ -93,8 +132,45 @@ def nearest_price_point(points, target):
     return best
 
 
+def territory_of(price_point):
+    """Territory id of a price point / equalization resource."""
+    t = (price_point['attributes'].get('territory') or
+         price_point.get('relationships', {}).get('territory', {}).get('data', {}).get('id'))
+    if not t:
+        import base64
+        try:
+            pad = '=' * (-len(price_point['id']) % 4)
+            t = json.loads(base64.urlsafe_b64decode(price_point['id'] + pad)).get('t')
+        except Exception:
+            t = None
+    return t
+
+
+def differing_territories(current, targets):
+    """Territories whose current price is not the target price point.
+
+    current/targets map territory -> (price_point_id, customer_price).
+    A territory matches when the price point id is identical, or when both
+    customer prices are known and equal (ids can differ across resource
+    shapes for the same point). Missing territories differ. Comparing per
+    territory - not just the USA price and the territory count - is what
+    catches stale regional prices left behind by a partial reprice: the
+    count stays 175 and USA looks right while old prices linger elsewhere.
+    """
+    out = []
+    for ter, (target_id, target_price) in targets.items():
+        cur_id, cur_price = current.get(ter, (None, None))
+        if cur_id is not None and cur_id == target_id:
+            continue
+        if (cur_price is not None and target_price is not None
+                and abs(float(cur_price) - float(target_price)) <= 0.005):
+            continue
+        out.append(ter)
+    return sorted(out)
+
+
 def upload_review_screenshot(sub_id, pid):
-    import hashlib
+    import hashlib, requests
     path = 'store/frames/apple/en/01.png'
     if not os.path.exists(path):
         print(' ', pid, 'review screenshot file missing', path); return
@@ -120,7 +196,7 @@ def upload_review_screenshot(sub_id, pid):
 
 
 def upload_iap_review_screenshot(iap_id, pid):
-    import hashlib
+    import hashlib, requests
     path = 'store/frames/apple/en/01.png'
     if not os.path.exists(path):
         print(' ', pid, 'iap review screenshot file missing'); return
@@ -304,55 +380,56 @@ def main():
                     'availableTerritories': {'data': [{'type': 'territories', 'id': t} for t in territories]}}}})
             print(' ', pid, 'set availability', len(territories), '->', s)
 
-        # Price: if USA price missing, set USA nearest point then equalize all territories.
+        # Price: compare EVERY territory's current price point with the
+        # equalized target point and reprice only the differing ones.
+        # Checking only the USA price / territory count misses stale
+        # regional prices after a partial (e.g. rate-limited) reprice:
+        # USA is already right and the count is still 175, yet dozens of
+        # territories keep the old price. When everything already
+        # matches this posts nothing (idempotent).
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/prices",
                     include='subscriptionPricePoint,territory', limit=200)
-        have_ter = {p.get('relationships', {}).get('territory', {}).get('data', {}).get('id')
-                    for p in d.get('data', [])}
         inc0 = {i['id']: i for i in d.get('included', [])}
-        usa_now = None
+        current = {}
         for pr in d.get('data', []):
             rel = pr.get('relationships', {})
-            if rel.get('territory', {}).get('data', {}).get('id') == 'USA':
-                pp0 = inc0.get(rel.get('subscriptionPricePoint', {}).get('data', {}).get('id'), {})
-                usa_now = pp0.get('attributes', {}).get('customerPrice')
-        print(' ', pid, 'USA price now=', usa_now, 'target=', TARGET_USD[pid])
-        if len(have_ter) < len(territories) or usa_now is None or abs(float(usa_now) - TARGET_USD[pid]) > 0.005:
-            have_ter = set()  # reprice every territory from the new USA point
-            pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints", **{'filter[territory]': 'USA'})
-            best = nearest_price_point(pts, TARGET_USD[pid])
-            if best:
-                pp, price = best
-                eq = getall(f"/v1/subscriptionPricePoints/{pp['id']}/equalizations")
-                print(' ', pid, 'USA price', price, 'equalizations=', len(eq))
-                def ter_of(e):
-                    t = (e['attributes'].get('territory') or
-                         e.get('relationships', {}).get('territory', {}).get('data', {}).get('id'))
-                    if not t:
-                        import base64
-                        try:
-                            pad = '=' * (-len(e['id']) % 4)
-                            t = json.loads(base64.urlsafe_b64decode(e['id'] + pad)).get('t')
-                        except Exception:
-                            t = None
-                    return t
-                if eq:
-                    print(' ', pid, 'equalization sample attrs=', eq[0]['attributes'],
-                          'rels=', list(eq[0].get('relationships', {}).keys()))
-                targets = [(pp, 'USA')] + [(e, ter_of(e)) for e in eq if ter_of(e)]
-                ok = 0
-                for epp, ter in targets:
-                    if ter in have_ter:
-                        continue
-                    s2, _ = call('POST', '/v1/subscriptionPrices', {'data': {
-                        'type': 'subscriptionPrices',
-                        'attributes': {'preserveCurrentPrice': False},
-                        'relationships': {
-                            'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
-                            'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': epp['id']}},
-                            'territory': {'data': {'type': 'territories', 'id': ter}}}}})
-                    ok += 1 if s2 < 300 else 0
-                print(' ', pid, 'prices created', ok, '/', len(targets))
+            ter = rel.get('territory', {}).get('data', {}).get('id')
+            pp_id = rel.get('subscriptionPricePoint', {}).get('data', {}).get('id')
+            pp0 = inc0.get(pp_id, {})
+            if ter:
+                current[ter] = (pp_id, pp0.get('attributes', {}).get('customerPrice'))
+        usa_now = current.get('USA', (None, None))[1]
+        print(' ', pid, 'USA price now=', usa_now, 'target=', TARGET_USD[pid],
+              'priced territories=', len(current))
+        pts = getall(f"/v1/subscriptions/{sub['id']}/pricePoints", **{'filter[territory]': 'USA'})
+        best = nearest_price_point(pts, TARGET_USD[pid])
+        if best:
+            pp, price = best
+            eq = getall(f"/v1/subscriptionPricePoints/{pp['id']}/equalizations")
+            targets = {'USA': (pp['id'], pp['attributes'].get('customerPrice'))}
+            target_points = {'USA': pp}
+            for e in eq:
+                ter = territory_of(e)
+                if ter and ter not in targets:
+                    targets[ter] = (e['id'], e['attributes'].get('customerPrice'))
+                    target_points[ter] = e
+            diff = differing_territories(current, targets)
+            print(' ', pid, 'USA target point', price, 'target territories=', len(targets),
+                  'already matching=', len(targets) - len(diff), 'to reprice=', len(diff))
+            ok = 0
+            for ter in diff:
+                epp = target_points[ter]
+                s2, _ = call('POST', '/v1/subscriptionPrices', {'data': {
+                    'type': 'subscriptionPrices',
+                    'attributes': {'preserveCurrentPrice': False},
+                    'relationships': {
+                        'subscription': {'data': {'type': 'subscriptions', 'id': sub['id']}},
+                        'subscriptionPricePoint': {'data': {'type': 'subscriptionPricePoints', 'id': epp['id']}},
+                        'territory': {'data': {'type': 'territories', 'id': ter}}}}})
+                ok += 1 if s2 < 300 else 0
+                time.sleep(0.3)  # pace writes; 429 handling backs off / aborts
+            if diff:
+                print(' ', pid, 'prices created', ok, '/', len(diff))
         # App Review screenshot (required to leave MISSING_METADATA).
         s, d = call('GET', f"/v1/subscriptions/{sub['id']}/appStoreReviewScreenshot")
         if s >= 300 or not d.get('data'):
@@ -374,6 +451,7 @@ def main():
             print(' ', pid, 'addloc', locale, s)
         s, d = call('GET', f"/v2/inAppPurchases/{iap['id']}/iapPriceSchedule")
         usa_now = None
+        manual_ter = set()
         if s < 300 and d.get('data'):
             s2, d2 = call('GET', f"/v1/inAppPurchasePriceSchedules/{d['data']['id']}/manualPrices",
                           include='inAppPurchasePricePoint,territory', limit=200)
@@ -382,10 +460,18 @@ def main():
                 rel = mp.get('relationships', {})
                 ter = rel.get('territory', {}).get('data', {}).get('id')
                 pp = inc.get(rel.get('inAppPurchasePricePoint', {}).get('data', {}).get('id'), {})
+                if ter:
+                    manual_ter.add(ter)
                 if ter in (None, 'USA'):
                     usa_now = pp.get('attributes', {}).get('customerPrice')
-        print(' ', pid, 'USA price now=', usa_now, 'target=', TARGET_USD[pid])
-        if s >= 300 or not d.get('data') or usa_now is None or abs(float(usa_now) - TARGET_USD[pid]) > 0.005:
+        print(' ', pid, 'USA price now=', usa_now, 'target=', TARGET_USD[pid],
+              'manual territories=', sorted(manual_ter))
+        # A schedule whose base (USA) price matches can still carry stale
+        # manual prices for other territories; reposting the schedule with
+        # only the base manual price lets Apple equalize the rest again.
+        if (s >= 300 or not d.get('data') or usa_now is None
+                or abs(float(usa_now) - TARGET_USD[pid]) > 0.005
+                or manual_ter - {'USA'}):
             pts = getall(f"/v2/inAppPurchases/{iap['id']}/pricePoints", **{'filter[territory]': 'USA'})
             best = nearest_price_point(pts, TARGET_USD[pid])
             if best:
@@ -445,5 +531,10 @@ def main():
     return 0
 
 if __name__ == '__main__':
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except RateLimitedError as e:
+        print('ABORTED', e)
+        print('Apply is idempotent; rerun later to resume where this stopped.')
+        sys.exit(2)
 
