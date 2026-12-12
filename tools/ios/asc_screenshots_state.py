@@ -68,6 +68,15 @@ def main():
                   json.dumps(shots))
         if not body['data']:
             print('SHOTS', locale, 'NO_SETS')
+        prev = get(f"/v1/appStoreVersionLocalizations/{loc['id']}/appPreviewSets",
+                   include='appPreviews', limit=50)
+        for ps in prev['data']:
+            refs = (ps.get('relationships', {}).get('appPreviews', {})
+                    .get('data', []))
+            print('PREVIEWS', locale,
+                  ps['attributes'].get('previewType'), len(refs))
+        if not prev['data']:
+            print('PREVIEWS', locale, 'NO_PREVIEW_SETS')
     print('SUMMARY_JSON', json.dumps(
         {loc: {dt: len(v) for dt, v in types.items()}
          for loc, types in summary.items()}))
