@@ -235,18 +235,24 @@ class _SettingsTabState extends State<SettingsTab> {
         _h('set_reminder'),
         _ReminderTile(store: store, s: s),
         _h('set_appearance'),
-        SegmentedButton<String>(
-          showSelectedIcon: false,
-          segments: [
-            ButtonSegment(value: 'system', label: Text(s.t('theme_system'))),
-            ButtonSegment(value: 'light', label: Text(s.t('theme_light'))),
-            ButtonSegment(value: 'dark', label: Text(s.t('theme_dark'))),
+        // Wrap chips, not a SegmentedButton: the Arabic 'system' label is
+        // two words and broke across lines inside a fixed third-width
+        // segment (worse at large text sizes). Chips size to their label
+        // and wrap, like the language picker above.
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final m in const ['system', 'light', 'dark'])
+              ChoiceChip(
+                label: Text(s.t('theme_$m')),
+                selected: store.themeMode == m,
+                onSelected: (_) async {
+                  await store.setThemeMode(m);
+                  widget.onChanged();
+                },
+              ),
           ],
-          selected: {store.themeMode},
-          onSelectionChanged: (v) async {
-            await store.setThemeMode(v.first);
-            widget.onChanged();
-          },
         ),
         const SizedBox(height: 12),
         Text(s.t('text_size')),
