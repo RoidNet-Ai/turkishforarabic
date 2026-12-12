@@ -21,20 +21,16 @@ void main() {
 
   // Screenshots land in the app-specific external dir; the workflow pulls
   // them with adb and uploads them as artifacts.
-  binding.onScreenshot = (name, bytes) async {
+  Future<void> shot(WidgetTester tester, String name) async {
+    await binding.convertFlutterSurfaceToImage();
+    await tester.pump();
+    final bytes = await binding.takeScreenshot(name);
     final dir = Directory(
       '/storage/emulated/0/Android/data/'
       'com.roidnet.turkishforarabic/files/qa_shots',
     );
     await dir.create(recursive: true);
     await File('${dir.path}/$name.png').writeAsBytes(bytes);
-    return true;
-  };
-
-  Future<void> shot(WidgetTester tester, String name) async {
-    await binding.convertFlutterSurfaceToImage();
-    await tester.pump();
-    await binding.takeScreenshot(name);
   }
 
   testWidgets('onboarding, free lesson, locked lesson, settings', (
