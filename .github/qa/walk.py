@@ -217,6 +217,10 @@ adb('shell', 'monkey', '-p', pkg, '-c', 'android.intent.category.LAUNCHER', '1')
 time.sleep(6)
 
 skip_onboarding()
+# A stray intent can leave another app (Gmail) in front; bring ours back
+# before walking or every tap lands in the wrong app.
+adb('shell', 'monkey', '-p', pkg, '-c', 'android.intent.category.LAUNCHER', '1')
+time.sleep(3)
 walk('en')
 switch_language()
 walk('ar')
