@@ -58,4 +58,14 @@ void main() {
     expect(Money.freeFor(400), 100);
     expect(Money.freeFor(0), 0);
   });
+
+  test('unavailable RevenueCat keeps paid content locked', () {
+    // No configure ran in this test, so the store is unavailable: that must
+    // not unlock the paid tier (the free tier stays open by index).
+    expect(Money.available, isFalse);
+    expect(Money.unlocked, isFalse);
+    Money.pro.value = true;
+    expect(Money.unlocked, isTrue);
+    Money.pro.value = false;
+  });
 }
