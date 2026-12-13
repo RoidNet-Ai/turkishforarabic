@@ -1,0 +1,39 @@
+name: Send review video to Telegram
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Run id holding the app-review-video artifact'
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - name: Download inspected video artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh run download "${{ inputs.run_id }}" --repo "${{ github.repository }}" --name app-review-video --dir video
+          ls -la video/
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Send final video to Telegram
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install --quiet telethon
+          python .github/scripts/send_to_telegram.py "video/turkishforarabic-review-flow.mp4" "🎬✅ turkishforarabic App Review video — FINAL REPLACEMENT (40.5s, clean, starts in the app, frame-inspected). Ignore earlier: 150s boot logo, 117.9s springboard/dialog, 420.2s springboard. Attach this one in Resolution Center"
