@@ -11,9 +11,9 @@ metadata/android/*/images/phoneScreenshots), so a rebuild reproduces the
 existing design rather than inventing a new one.
 
 Usage:
-  python3 tool/store_frame.py --lang tr-TR --screens build/store_shots/tr \
+  python3 tool/store_frame.py --lang tr-TR --screens test/screenshots/tr \
       --out fastlane/metadata/android/tr-TR/images/phoneScreenshots
-  python3 tool/store_frame.py --lang tr-TR --screens build/store_shots/tr \
+  python3 tool/store_frame.py --lang tr-TR --screens test/screenshots/tr \
       --out /tmp/out --only 5            # one frame
   python3 tool/store_frame.py --selftest # compare against committed frames
 """

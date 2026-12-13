@@ -1,6 +1,7 @@
 // Store screenshots. Run locally with:
 //   STORE_SHOTS=1 flutter test test/store_screenshots_test.dart
-// Output: build/store_shots/<lang>/<n>.png at 1290x2796. Not part of CI.
+// Output: test/screenshots/<lang>/<n>.png at 1290x2796, committed, so the
+// store frames can be regenerated from the commit that produced them.
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -88,7 +89,10 @@ void main() {
               key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
           final image = await boundary.toImage(pixelRatio: 3);
           final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          final file = File('build/store_shots/$lang/$n.png')
+          // Tracked, not build/: the store frames are composed from these
+          // captures, and art whose inputs are untracked cannot be
+          // regenerated from the commit that produced it.
+          final file = File('test/screenshots/$lang/$n.png')
             ..createSync(recursive: true);
           file.writeAsBytesSync(bytes!.buffer.asUint8List());
         });
