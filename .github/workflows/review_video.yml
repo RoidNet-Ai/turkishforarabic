@@ -50,14 +50,15 @@ jobs:
           START=$(date +%s)
           set +e
           python3 - "$PHONE" "$START" <<'PY'
-          import subprocess, sys, threading, time
+          import os, signal, subprocess, sys, threading, time
           phone, start = sys.argv[1], float(sys.argv[2])
           proc = subprocess.Popen(
               ["flutter", "test", "integration_test/review_video_test.dart",
                "-d", phone],
-              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+              start_new_session=True)
           offset = None
-          timer = threading.Timer(540, proc.kill)
+          timer = threading.Timer(420, lambda: os.killpg(proc.pid, signal.SIGKILL))
           timer.start()
           for line in proc.stdout:
               print(line, end="", flush=True)
@@ -81,7 +82,7 @@ jobs:
           # marker cannot time the trim; the flow is a fixed ~110s, so keep
           # the last 150s (springboard, launch, then the whole flow).
           ffmpeg -y -sseof -150 -i /tmp/review_video/raw.mov \
-            -vf scale=720:-2 -c:v libx264 -pix_fmt yuv420p -r 30 -movflags +faststart \
+            -vf scale=720:-2 -c:v h264_videotoolbox -b:v 4M -pix_fmt yuv420p -r 30 -movflags +faststart \
             /tmp/review_video/turkishforarabic-review-flow.mp4
           ffprobe -v error -show_entries format=duration,size \
             -of default=noprint_wrappers=1 \
