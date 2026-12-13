@@ -40,7 +40,9 @@ jobs:
           PHONE=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
           echo "phone=$PHONE"
           xcrun simctl boot "$PHONE" || true
-          sleep 30
+          # Wait until fully booted: recording a boot logo is useless.
+          xcrun simctl bootstatus "$PHONE" -b
+          sleep 5
           mkdir -p /tmp/review_video
           # Record the whole run; the python driver notes when the app's
           # first frame is on screen so the head can be trimmed off.
