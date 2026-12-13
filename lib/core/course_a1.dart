@@ -206,7 +206,7 @@ const a1Letters = <Letter>[
 final a1Lessons = parseLessons('''
 === lesson
 title|Read Turkish in ten minutes|اقرأ التركية في عشر دقائق
-unit|1|الأصوات والقراءة|Sounds and reading
+unit|١|الأصوات والقراءة|Sounds and reading
 en|Turkish has 29 letters: the 26 you know, without q, w and x, plus ç, ğ, ı, ö, ş and ü. Each letter keeps one sound, and every vowel is written, so a word is read exactly as it is spelled.
 en|Three letters are the ones learners miss. c is the "j" in jam (cam = glass). ç is "ch" (çay = tea). ğ is never a consonant: it lengthens the vowel before it (dağ = mountain, said "daa").
 en|ı is not i. It is a short vowel with the tongue pulled back, between the "i" in bit and the "u" in put (ışık = light). j is the French j (garaj). y is "y" as in yes (yol = road).
@@ -224,7 +224,7 @@ ex|yol|طريق|road
 tip|Do not read c as k: cam is "jam" (glass). ş is "sh" and ç is "ch", so şimdi is "shimdi" and çok is "chok".|لا تقرأ c كافاً: cam هي «جام». وş هي ش، وç هي تش، فـşimdi «شِمْدي» وçok «تْشوك».
 === lesson
 title|Vowel harmony|تناغم الحركات
-unit|1|الأصوات والقراءة|Sounds and reading
+unit|١|الأصوات والقراءة|Sounds and reading
 en|Turkish adds endings to the end of a word, and the vowel of the ending copies the last vowel of the word. This is vowel harmony, and it is the engine of the whole language.
 en|Two-way harmony chooses a or e: after a, ı, o, u the ending takes a; after e, i, ö, ü it takes e. kitap-lar (books), ev-ler (houses).
 en|Four-way harmony chooses ı, i, u or ü: a and ı give ı; e and i give i; o and u give u; ö and ü give ü. kitap-ım (my book), ev-im (my house), okul-um (my school), göz-üm (my eye).
@@ -243,7 +243,7 @@ ex|gözüm|عيني|my eye
 tip|A word keeps its harmony all the way through: İstanbul'da, not İstanbul'de.|الكلمة تحافظ على تناغمها حتى النهاية: İstanbul'da لا İstanbul'de.
 === lesson
 title|Consonants that change|حروف تتغير
-unit|1|الأصوات والقراءة|Sounds and reading
+unit|١|الأصوات والقراءة|Sounds and reading
 en|When a word ending in p, ç, t or k takes an ending that starts with a vowel, that last consonant softens: p becomes b, ç becomes c, t becomes d, k becomes ğ. kitap → kitabı, ağaç → ağacı, çocuk → çocuğu.
 en|The hard consonants p, ç, t, k, f, h, s, ş also change the locative: after them the ending is -ta/-te, after a vowel or a soft consonant it is -da/-de. kitapta (in the book), evde (at home), okulda (at school).
 en|This is why Turkish sounds smooth: the word and its ending always agree in voice.
@@ -261,7 +261,7 @@ ex|okulda|في المدرسة|at school
 tip|Compare kitap and kitabı out loud. The b is not a mistake; it is the same word with an ending.|قارن kitap وkitabı بصوت عالٍ. الباء ليست خطأً بل الكلمة نفسها مع لاحقة.
 === lesson
 title|Syllables and stress|المقاطع والنبر
-unit|1|الأصوات والقراءة|Sounds and reading
+unit|١|الأصوات والقراءة|Sounds and reading
 en|Turkish words are read syllable by syllable and the stress normally falls on the last syllable: kitap (ki-TAP), geliyorum (ge-li-yo-RUM).
 en|Place names and some old loan words keep an earlier stress: İSTANBUL, ANKARA, masa, pencere. A wrong stress never breaks understanding, so do not stop to think about it.
 en|Long vowels in loan words are written with â, î and û and are still read long: kâğıt (paper), dinî (religious).
@@ -277,7 +277,7 @@ ex|pencere|نافذة|window
 tip|Stress the last syllable of a normal word: okuYORum, gidiyoRUZ. Names keep their own stress.|انبر المقطع الأخير في الكلمات العادية: okuYORum، gidiyoRUZ. والأسماء تحتفظ بنبرها.
 === lesson
 title|Pronouns and "I am"|الضمائر وفعل الكينونة
-unit|2|أساسيات الجملة|The sentence
+unit|٢|أساسيات الجملة|The sentence
 en|The pronouns are ben (I), sen (you), o (he, she, it), biz (we), siz (you plural and polite), onlar (they).
 en|Turkish has no separate word for am, is, are in the present: a personal ending goes on the end of the word. iyi-yim (I am fine), iyi-sin, iyi, iyi-yiz, iyi-siniz, iyi-ler.
 en|After a vowel the ending takes a y: iyi-yim, öğrenci-yim, hasta-yım. After a consonant it attaches directly: doktor-um, öğrenci-sin, hasta-sın.
@@ -299,7 +299,7 @@ ex|Siz nasılsınız?|كيف حالكم؟|How are you?
 tip|o takes no ending: o öğrenci (he is a student). Adding -dir (öğrencidir) only makes it formal and news-like.|الضمير o بلا لاحقة: o öğrenci (هو طالب). وإضافة -dir (öğrencidir) تجعله رسمياً كأسلوب الأخبار فقط.
 === lesson
 title|No article, no gender|لا أداة تعريف ولا تأنيث
-unit|2|أساسيات الجملة|The sentence
+unit|٢|أساسيات الجملة|The sentence
 en|Turkish has no word for "a" or "the" and no masculine or feminine: kitap is a book or the book, o is he, she or it.
 en|bir means one and also "a": bir kitap (a book). It is left out when you speak about something in general.
 en|Because there is no gender, adjectives never change: iyi bir doktor is a good doctor, man or woman.
@@ -315,7 +315,7 @@ ex|o|هو، هي|he, she
 tip|Do not translate "the" as bir. bir means a or one; "the book" is usually just kitap, or kitabı as an object.|لا تترجم «ال» بـbir. bir تعني «واحد/أداة تنكير»، و«الكتاب» تكون kitap أو kitabı إذا كانت مفعولاً.
 === lesson
 title|Plural -lar / -ler|الجمع
-unit|2|أساسيات الجملة|The sentence
+unit|٢|أساسيات الجملة|The sentence
 en|The plural ending is -lar or -ler, chosen by two-way harmony: kitap-lar, ev-ler, okul-lar, göz-ler.
 en|After a number you do not add the plural: üç kitap (three books), iki ev (two houses). The number already says it.
 en|The plural is used with "they": onlar öğrenci-ler (they are students).
@@ -331,7 +331,7 @@ ex|çocuklar|أطفال|children
 tip|Never say üç kitaplar. Number plus plural is the first mistake Arabic speakers make.|لا تقل üç kitaplar. العدد مع الجمع أول خطأ يقع فيه الناطق بالعربية.
 === lesson
 title|Numbers and prices|الأرقام والأسعار
-unit|2|أساسيات الجملة|The sentence
+unit|٢|أساسيات الجملة|The sentence
 en|0 sıfır, 1 bir, 2 iki, 3 üç, 4 dört, 5 beş, 6 altı, 7 yedi, 8 sekiz, 9 dokuz, 10 on.
 en|11 to 19 are on plus the unit: on bir, on iki, on üç. Then 20 yirmi, 30 otuz, 40 kırk, 50 elli, 60 altmış, 70 yetmiş, 80 seksen, 90 doksan.
 en|Hundreds and thousands: yüz, iki yüz, bin, iki bin. Prices are read as the number plus lira: on beş lira.
@@ -344,10 +344,10 @@ ex|beş lira|خمس ليرات|five lira
 ex|on iki|اثنا عشر|twelve
 ex|yirmi üç|ثلاثة وعشرون|twenty-three
 ex|kaç para?|كم الثمن؟|how much?
-tip|Turkish writes 1.500,50 for one thousand five hundred and a half: a dot for thousands, a comma for decimals.|التركية تكتب 1.500,50 لألف وخمسمئة ونصف: نقطة للآلاف وفاصلة للكسور.
+tip|Turkish writes ١٫٥٠٠,٥٠ for one thousand five hundred and a half: a dot for thousands, a comma for decimals.|التركية تكتب ١٫٥٠٠,٥٠ لألف وخمسمئة ونصف: نقطة للآلاف وفاصلة للكسور.
 === lesson
 title|Questions: mı and question words|الأسئلة
-unit|2|أساسيات الجملة|The sentence
+unit|٢|أساسيات الجملة|The sentence
 en|A yes-or-no question adds the particle mı, mi, mu or mü after the word you ask about, as a separate word: Geliyor musun? (Are you coming?)
 en|The particle copies the last vowel of the word before it: mı (a, ı), mi (e, i), mu (o, u), mü (ö, ü).
 en|Question words: ne (what), kim (who), nerede (where), nereye (where to), nereden (where from), ne zaman (when), nasıl (how), neden (why), kaç (how many).
@@ -363,7 +363,7 @@ ex|Kaç yaşındasın?|كم عمرك؟|How old are you?
 tip|mı is a separate word: geliyor musun, never geliyormusun.|أداة mı كلمة منفصلة: geliyor musun ولا تُكتب geliyormusun.
 === lesson
 title|var and yok|يوجد ولا يوجد
-unit|2|أساسيات الجملة|The sentence
+unit|٢|أساسيات الجملة|The sentence
 en|var means there is or "have"; yok means there is not or "do not have". Together with a noun they make a whole sentence: Su var mı? (Is there water?)
 en|"I have" is the owned thing with a possessive ending plus var: kitabım var (I have a book).
 en|The negative of var is yok, never "var değil".
@@ -379,7 +379,7 @@ ex|Ekmek yok.|لا يوجد خبز.|There is no bread.
 tip|Arabic "with me" is not used: say kitabım var, not "benimle kitap var".|لا تُستعمل «معي» العربية: قل kitabım var لا «benimle kitap var».
 === lesson
 title|The object ending -ı|لاحقة المفعول
-unit|3|الحالات|Cases
+unit|٣|الحالات|Cases
 en|When the object is definite (the book, my book, that book), it takes -ı, -i, -u or -ü: Kitabı okudum (I read the book).
 en|The vowel follows four-way harmony, and after a vowel the ending takes a y: masayı (the table), köpeği (the dog).
 en|An indefinite object takes no ending: Kitap okudum (I read a book).
@@ -397,7 +397,7 @@ ex|Kitap okudum.|قرأت كتاباً.|I read a book.
 tip|"I read a book" is Kitap okudum; "I read the book" is Kitabı okudum. The ending carries the "the".|«قرأت كتاباً» هي Kitap okudum، و«قرأت الكتاب» هي Kitabı okudum. اللاحقة تحمل معنى «ال».
 === lesson
 title|-a / -e: to, towards|إلى
-unit|3|الحالات|Cases
+unit|٣|الحالات|Cases
 en|The dative -a or -e marks the goal: to, into, towards. Eve gidiyorum (I am going home), okula gidiyorum (I am going to school).
 en|Two-way harmony decides: a, ı, o, u take a; e, i, ö, ü take e. After a vowel add y: İstanbul'a, masaya.
 en|Some verbs always take it: gitmek, gelmek, bakmak, başlamak.
@@ -415,7 +415,7 @@ ex|Ali'ye verdim.|أعطيت علياً.|I gave it to Ali.
 tip|Eve is "to the house", evde is "in the house", evden is "from the house". One letter changes the direction.|Eve «إلى البيت»، وevde «في البيت»، وevden «من البيت». حرف واحد يغيّر الاتجاه.
 === lesson
 title|-da / -de: in, at, on|في
-unit|3|الحالات|Cases
+unit|٣|الحالات|Cases
 en|The locative -da or -de means in, at or on: evde (at home), okulda (at school), masada (on the table).
 en|It becomes -ta or -te after p, ç, t, k, f, h, s, ş: kitapta, ağaçta, sokakta.
 en|With names the harmony follows the last vowel of the name: Ankara'da, İstanbul'da, İzmir'de.
@@ -433,7 +433,7 @@ ex|İstanbul'da yaşıyorum.|أعيش في إسطنبول.|I live in Istanbul.
 tip|İstanbul'da, not İstanbul'de: the vowel follows the last vowel of the name.|İstanbul'da لا İstanbul'de: الحركة تتبع آخر حركة في الاسم.
 === lesson
 title|-dan / -den: from|من
-unit|3|الحالات|Cases
+unit|٣|الحالات|Cases
 en|The ablative -dan or -den means from, out of or through: evden (from home), okuldan (from school).
 en|After a hard consonant it is -tan or -ten: kitaptan, ağaçtan.
 en|It also marks the material and the cause: tahtadan (made of wood), yorgunluktan (from tiredness).
@@ -451,7 +451,7 @@ ex|Senden haber bekliyorum.|أنتظر خبراً منك.|I am waiting to hear f
 tip|-dan önce and -dan sonra are the everyday way to say before and after.|‎-dan önce و-dan sonra هما الطريقة اليومية لقوl «قبل» و«بعد».
 === lesson
 title|Possession: my, your, his|الملكية
-unit|3|الحالات|Cases
+unit|٣|الحالات|Cases
 en|Possession is an ending on the thing owned: kitab-ım (my book), kitab-ın (your book), kitab-ı (his or her book).
 en|The full set: -ım, -ın, -ı, -ımız, -ınız, -ları, each in four vowel forms.
 en|Words ending in a vowel take -m, -n and -sı: araba-m (my car), araba-n, araba-sı.
@@ -473,7 +473,7 @@ ex|Adınız ne?|ما اسمكم؟|What is your name?
 tip|Turkish marks the owner on both words: Ali-nin kitab-ı, with an ending on the name and on the thing owned.|العربية تقول «كتابي» بلاحقة واحدة. التركية تضيف المالك أيضاً: Ali-nin kitab-ı، لاحقة على الكلمتين.
 === lesson
 title|Whose? The genitive -ın|الإضافة
-unit|3|الحالات|Cases
+unit|٣|الحالات|Cases
 en|The genitive -ın, -in, -un or -ün marks the owner: Ali'nin (Ali's), annenin (mother's), okulun (of the school).
 en|Words ending in a vowel take -nın: arabanın (of the car), kapının (of the door).
 en|The owner and the owned thing both take an ending, which is the compound: evin kapısı (the door of the house).
@@ -489,7 +489,7 @@ ex|Türkiye'nin başkenti Ankara.|عاصمة تركيا أنقرة.|The capital 
 tip|Read a compound from the last word back: evin kapısı is "the door (kapısı) of the house (evin)".|اقرأ التركيب من آخر كلمة إلى أولها: evin kapısı هي «الباب (kapısı) تبع البيت (evin)».
 === lesson
 title|Present continuous -yor|المضارع المستمر
-unit|4|الأفعال|Verbs
+unit|٤|الأفعال|Verbs
 en|The present continuous is stem + (ı/i/u/ü) + yor + personal ending: gel-iyor-um (I am coming), bak-ıyor-um (I am looking).
 en|If the stem ends in a vowel, that vowel is dropped before -yor: oku → okuyorum, bekle → bekliyorum, başla → başlıyorum.
 en|Endings: -um, -sun, —, -uz, -sunuz, -lar. geliyorum, geliyorsun, geliyor, geliyoruz, geliyorsunuz, geliyorlar.
@@ -511,7 +511,7 @@ ex|Çalışıyoruz.|نحن نعمل.|We are working.
 tip|yor never changes. The harmony lives in the vowel before it: geliyor, bakıyor, okuyor.|‎yor لا تتغير أبداً. التناغم في الحركة قبلها: geliyor، bakıyor، okuyor.
 === lesson
 title|Negative -mıyor and questions|النفي والسؤال
-unit|4|الأفعال|Verbs
+unit|٤|الأفعال|Verbs
 en|The negative puts -mı, -mi, -mu or -mü before -yor: gel-m-iyor-um (I am not coming), oku-m-uyor-um (I am not reading).
 en|The vowel of the negative follows four-way harmony and the yor stays.
 en|Question: -yor mu plus the ending: Geliyor musun? (Are you coming?) Okuyor mu? (Is he reading?)
@@ -527,7 +527,7 @@ ex|Bilmiyorum.|لا أعرف.|I do not know.
 tip|Learn anlamıyorum and bilmiyorum first: they are the two sentences a beginner needs most.|تعلّم anlamıyorum وbilmiyorum أولاً: هما الجملتان الأكثر حاجة للمبتدئ.
 === lesson
 title|Imperative and polite requests|الأمر والطلب
-unit|4|الأفعال|Verbs
+unit|٤|الأفعال|Verbs
 en|The plain imperative is the bare stem: gel! (come), bak! (look), oku! (read).
 en|Polite or plural adds -in, -ın, -un or -ün: gelin, bakın, okuyun. To one stranger use the plural: Lütfen oturun (please sit down).
 en|Negative: -me or -ma: gelme (do not come), bakmayın (do not look).
@@ -543,7 +543,7 @@ ex|Bir çay alabilir miyim?|هل يمكنني الحصول على شاي؟|May I
 tip|To a shopkeeper or a stranger always use the plural: verin, buyurun, oturun. The singular sounds like an order.|مع البائع أو الغريب استخدم الجمع دائماً: verin، buyurun، oturun. المفرد يبدو أمراً.
 === lesson
 title|I want: -mek istiyorum|أريد
-unit|4|الأفعال|Verbs
+unit|٤|الأفعال|Verbs
 en|To say what you want, put the infinitive before istiyorum: gitmek istiyorum (I want to go), çay içmek istiyorum (I want to drink tea).
 en|The infinitive is the dictionary form: -mek or -mak, chosen by two-way harmony.
 en|The person is on istiyorum: istiyorsun, istiyor, istiyoruz, istiyorsunuz, istiyorlar.
@@ -559,7 +559,7 @@ ex|Türkçe öğrenmek istiyorum.|أريد أن أتعلم التركية.|I wan
 tip|The infinitive comes first: gitmek istiyorum, never istiyorum gitmek.|المصدر يأتي أولاً: gitmek istiyorum لا istiyorum gitmek.
 === lesson
 title|I can: -abil / -ebil|أستطيع
-unit|4|الأفعال|Verbs
+unit|٤|الأفعال|Verbs
 en|Ability adds -abil or -ebil between the stem and the aorist ending -ir: gel-ebil-ir-im (I can come), oku-y-abil-ir-im (I can read).
 en|The full forms: gelebilirim, gelebilirsin, gelebilir, gelebiliriz, gelebilirsiniz, gelebilirler.
 en|Negative: -ama or -eme: gelemem (I cannot come), yapamam (I cannot do it), gidemem (I cannot go).
@@ -575,7 +575,7 @@ ex|Girebilir miyim?|هل يمكنني الدخول؟|May I come in?
 tip|gelemem is one word for "I cannot come", and its vowels follow the stem: yapamam, gidemem, okuyamam.|‎gelemem كلمة واحدة لـ«لا أستطيع المجيء»، وحركاتها تتبع الجذر: yapamam، gidemem، okuyamam.
 === lesson
 title|Past tense -dı|الماضي
-unit|4|الأفعال|Verbs
+unit|٤|الأفعال|Verbs
 en|The definite past adds -dı, -di, -du or -dü plus the personal ending: gel-dim (I came), oku-dum (I read), bak-tım (I looked).
 en|After p, ç, t, k, f, h, s, ş the d becomes t: geldim but gittim, baktım.
 en|Endings: -m, -n, —, -k, -nız, -lar: geldim, geldin, geldi, geldik, geldiniz, geldiler.
@@ -591,7 +591,7 @@ ex|Gittiler.|ذهبوا.|They went.
 tip|Learn anlamadım early: it is the most useful sentence in a first conversation.|تعلّم anlamadım مبكراً: هي أنفع جملة في أول محادثة.
 === lesson
 title|Future -acak|المستقبل
-unit|4|الأفعال|Verbs
+unit|٤|الأفعال|Verbs
 en|The future adds -acak or -ecek: gel-eceğ-im (I will come), oku-y-acağ-ım (I will read).
 en|Before a vowel the k becomes ğ: geleceğim, okuyacağım, yapacaksın.
 en|Endings: -ım, -sın, —, -ız, -sınız, -lar: geleceğim, geleceksin, gelecek, geleceğiz, geleceksiniz, gelecekler.
@@ -607,7 +607,7 @@ ex|Yarın çalışacağım.|سأعمل غداً.|I will work tomorrow.
 tip|The k only becomes ğ before a vowel: gelecek (he will come) keeps the k.|تصير k إلى ğ قبل الحركة فقط: gelecek (سيأتي) تحتفظ بالـk.
 === lesson
 title|Connecting ideas|ربط الأفكار
-unit|4|الأفعال|Verbs
+unit|٤|الأفعال|Verbs
 en|The connectors you need first: ve (and), ama (but), çünkü (because), sonra (then), ondan sonra (after that), bu yüzden (therefore).
 en|Two verbs can share a subject with -ip on the first: gidip alıyorum (I go and buy it).
 en|Turkish puts the reason before the result: Hastayım, bu yüzden gelmiyorum (I am sick, therefore I am not coming).
@@ -1034,81 +1034,81 @@ hediye|هدية|gift|thing|Bu hediye senin için.|هذه الهدية لك.
 ''');
 
 final a1Quiz = parseQuiz('''
-q|Which plural of kitap is correct?|ما جمع kitap الصحيح؟|kitaplar~kitaplear~kitablar~kitapeler|0|Two-way harmony after a: kitap-lar.|التناغم الثنائي بعد a: kitap-lar.
-q|Choose the right form: ev ___ (houses).|اختر الصيغة الصحيحة: ev ___ (بيوت).|ler~lar~ları~lerin|0|After e, i, ö, ü the plural is -ler.|بعد e وi وö وü الجمع -ler.
-q|My book|كتابي|kitabım~kitabın~kitabı~kitabımız|0|First person singular is -ım: kitab-ım.|ضمير المتكلم المفرد -ım: kitab-ım.
-q|Your book (one person)|كتابك|kitabın~kitabım~kitabı~kitabınız|0|Second person singular is -ın: kitab-ın.|ضمير المخاطب المفرد -ın: kitab-ın.
-q|His book|كتابه|kitabı~kitabım~kitabın~kitabılar|0|Third person is -ı: kitab-ı.|ضمير الغائب -ı: kitab-ı.
-q|Our house|بيتنا|evimiz~evim~eviniz~evleri|0|First person plural is -imiz: ev-imiz.|ضمير المتكلم الجمع -imiz: ev-imiz.
-q|Complete: Ben doktor ___.|أكمل: Ben doktor ___.|um~im~sin~ler|0|After a consonant: doktor-um.|بعد حرف ساكن: doktor-um.
-q|Complete: Sen öğrenci ___.|أكمل: Sen öğrenci ___.|sin~im~yim~ler|0|Second person singular is -sin.|ضمير المخاطب المفرد -sin.
-q|Complete: Biz iyi ___.|أكمل: Biz iyi ___.|yiz~siniz~im~ler|0|After a vowel the first person plural takes -yiz: iyi-yiz.|بعد حركة تُضاف -yiz: iyi-yiz.
-q|"I am not a doctor"|«لست طبيباً»|Doktor değilim.~Doktor değilsin.~Doktor yokum.~Doktor değil.|0|The negative of a noun sentence uses değil with the personal ending: değilim.|نفي الجملة الاسمية بـdeğil مع لاحقة الضمير: değilim.
-q|"There is no bread"|«لا يوجد خبز»|Ekmek yok.~Ekmek var değil.~Ekmek değil yok.~Yok ekmek var.|0|The negative of var is yok.|نفي var هو yok.
-q|"I have a book"|«عندي كتاب»|Kitabım var.~Kitap var ben.~Benimle kitap var.~Kitabım yok.|0|Possessive ending plus var: kitab-ım var.|لاحقة الملكية مع var: kitab-ım var.
-q|Choose the correct locative: kitap ___ (in the book).|اختر لاحقة المكان الصحيحة: kitap ___ (في الكتاب).|ta~da~te~de|0|After the hard consonant p the ending is -ta: kitap-ta.|بعد الحرف الشديد p تأتي -ta: kitap-ta.
-q|Choose the correct locative: ev ___ (at home).|اختر لاحقة المكان الصحيحة: ev ___ (في البيت).|de~te~da~ta|0|After the soft consonant v the ending is -de: ev-de.|بعد الحرف الرخو v تأتي -de: ev-de.
-q|Choose the correct locative: İstanbul ___.|اختر لاحقة المكان الصحيحة: İstanbul ___.|da~de~ta~te|0|The harmony follows the last vowel of the name, a: İstanbul-da.|التناغم يتبع آخر حركة في الاسم a: İstanbul-da.
-q|"I am going home"|«أذهب إلى البيت»|Eve gidiyorum.~Evde gidiyorum.~Evden gidiyorum.~Ev gidiyorum.|0|The goal takes the dative -e: ev-e gidiyorum.|الغاية تأخذ -e: ev-e gidiyorum.
-q|"I am coming from school"|«آتي من المدرسة»|Okuldan geliyorum.~Okula geliyorum.~Okulda geliyorum.~Okul geliyorum.|0|The source takes the ablative -dan: okul-dan.|المصدر يأخذ -dan: okul-dan.
-q|"After the meal"|«بعد الطعام»|Yemekten sonra~Yemekte sonra~Yemeğe sonra~Yemek sonra|0|-dan sonra means after: yemek-ten sonra.|‎-dan sonra تعني «بعد»: yemek-ten sonra.
-q|Softened form of ağaç with an ending|صيغة ağaç اللينة مع لاحقة|ağacı~ağaçı~ağaçcı~ağaşı|0|ç softens to c before a vowel: ağaç → ağacı.|تتلين ç إلى c قبل الحركة: ağaç ← ağacı.
-q|Softened form of kitap with an ending|صيغة kitap اللينة مع لاحقة|kitabı~kitapı~kitabbi~kitab|0|p softens to b before a vowel: kitap → kitabı.|تتلين p إلى b قبل الحركة: kitap ← kitabı.
-q|"I am reading a book"|«أقرأ كتاباً»|Kitap okuyorum.~Kitabı okuyorum.~Kitaba okuyorum.~Kitaptan okuyorum.|0|An indefinite object takes no ending.|المفعول غير المعرّف لا يأخذ لاحقة.
-q|"I read the book"|«قرأت الكتاب»|Kitabı okudum.~Kitap okudum.~Kitaba okudum.~Kitaplar okudum.|0|A definite object takes -ı: kitab-ı.|المفعول المعرّف يأخذ -ı: kitab-ı.
-q|Present continuous of gelmek, I|المضارع المستمر من gelmek مع «أنا»|geliyorum~geliyorsun~geliyor~geliyoruz|0|Stem + i + yor + um: gel-iyor-um.|الجذر + i + yor + um: gel-iyor-um.
-q|Present continuous of okumak, I|المضارع المستمر من okumak مع «أنا»|okuyorum~okuiyorum~okuyorim~okumak|0|A stem ending in a vowel drops it before yor: oku-yor-um.|الجذر المنتهي بحركة يحذفها قبل yor: oku-yor-um.
-q|"I am not coming"|«لا آتي»|Gelmiyorum.~Gelmiyor.~Gelmiyorsun.~Gelmemiyorum.|0|The negative is -m + i + yor + um: gel-m-iyor-um.|النفي -m + i + yor + um: gel-m-iyor-um.
-q|"Are you coming?"|«هل أنت قادم؟»|Geliyor musun?~Geliyormusun?~Geliyor mu sen?~Geliyorsun mu?|0|The particle follows the verb as a separate word: geliyor musun.|الأداة تتبع الفعل كلمة منفصلة: geliyor musun.
-q|Which question particle fits: Okuyor ___? (Is he reading?)|أي أداة سؤال تناسب: Okuyor ___؟|mu~mı~mi~mü|0|The last vowel is o, so the particle is mu.|آخر حركة هي o فتكون الأداة mu.
-q|Which question particle fits: Geliyor ___? (Are you coming?)|أي أداة سؤال تناسب: Geliyor ___؟|musun~mısın~misin~müsün|0|The last vowel is i (geliyor), so mi, with the ending -sun: musun.|آخر حركة i (geliyor) فتكون mi مع اللاحقة -sun: musun.
-q|"What are you doing?"|«ماذا تفعل؟»|Ne yapıyorsun?~Ne yapıyor musun?~Ne yapıyorsun mu?~Ne yapıyorsunuz sen?|0|With a question word the particle is not used.|مع أداة السؤال لا تُستخدم الأداة mı.
-q|Past tense of gelmek, I|الماضي من gelmek مع «أنا»|geldim~gelttim~geldi~geliyordum|0|Stem + d + i + m: gel-dim.|الجذر + d + i + m: gel-dim.
-q|Past tense of gitmek, I|الماضي من gitmek مع «أنا»|gittim~giddim~gitti~gittik|0|After the hard consonant t the d becomes t: git-ti-m.|بعد الحرف الشديد t تصير d إلى t: git-ti-m.
-q|"I did not understand"|«لم أفهم»|Anlamadım.~Anlamıyorum.~Anlamadı.~Anlamayacağım.|0|Negative past: anla-ma-dı-m.|الماضي المنفي: anla-ma-dı-m.
-q|Future of gelmek, I|المستقبل من gelmek مع «أنا»|geleceğim~geliceğim~gelicek~geliyorum|0|Stem + ecek + im, and k softens to ğ: gel-eceğ-im.|الجذر + ecek + im، وتلين k إلى ğ: gel-eceğ-im.
-q|"I want to go"|«أريد أن أذهب»|Gitmek istiyorum.~İstiyorum gitmek.~Gidiyorum istiyorum.~Gitmek istiyorsun.|0|The infinitive comes before istiyorum.|المصدر يأتي قبل istiyorum.
-q|"I can come"|«أستطيع المجيء»|Gelebilirim.~Gelebiliyorum.~Gelebilir.~Geleceğim.|0|Ability plus the aorist: gel-ebil-ir-im.|القدرة مع المضارع الاعتيادي: gel-ebil-ir-im.
-q|"I cannot come"|«لا أستطيع المجيء»|Gelemem.~Gelemiyorum.~Gelememek.~Gelmem.|0|The negative ability: gel-eme-m.|القدرة المنفية: gel-eme-m.
-q|"May I come in?"|«هل يمكنني الدخول؟»|Girebilir miyim?~Girebilir miyim sen?~Giriyor muyum?~Gireceğim mi?|0|Permission: -abilir miyim.|الاستئذان: -abilir miyim.
-q|Polite "please sit down" to a stranger|«اجلس من فضلك» لغريب|Lütfen oturun.~Lütfen otur.~Oturun lütfen sen.~Oturma lütfen.|0|Use the plural form with strangers: oturun.|استخدم صيغة الجمع مع الغرباء: oturun.
-q|Negative imperative "do not come"|الأمر المنفي «لا تأتِ»|Gelme.~Gelmem.~Gelmiyor.~Gelmez.|0|The negative imperative is the bare stem plus -me: gel-me.|الأمر المنفي هو الجذر مع -me: gel-me.
-q|Which is "in the house"?|أيها يعني «في البيت»؟|evde~eve~evden~evi|0|-de marks the place: ev-de.|‎-de تدل على المكان: ev-de.
-q|Which is "to the house"?|أيها يعني «إلى البيت»؟|eve~evde~evden~evi|0|-e marks the goal: ev-e.|‎-e تدل على الغاية: ev-e.
-q|Which is "from the house"?|أيها يعني «من البيت»؟|evden~evde~eve~evi|0|-den marks the source: ev-den.|‎-den تدل على المصدر: ev-den.
-q|"Whose book is this?"|«لمن هذا الكتاب؟»|Bu kimin kitabı?~Bu kim kitabı?~Bu kitap kimin?~Kim bu kitabı?|0|The owner takes the genitive and the owned thing takes the possessive: kim-in kitab-ı.|المالك يأخذ -in والمملوك يأخذ لاحقة الملكية: kim-in kitab-ı.
-q|Compound "the door of the house"|التركيب «باب البيت»|Evin kapısı~Ev kapısı~Eve kapısı~Evin kapı|0|Both words take an ending: ev-in kapı-sı.|الكلمتان تأخذان لاحقة: ev-in kapı-sı.
-q|"My mother's name"|«اسم أمي»|Annemin adı~Annem adı~Anneme adı~Annemin ad|0|The owner takes -in: annem-in ad-ı.|المالك يأخذ -in: annem-in ad-ı.
-q|Which word means "and"?|أي كلمة تعني «و»؟|ve~ama~çünkü~sonra|0|ve means and.|‎ve تعني «و».
-q|Which word means "but"?|أي كلمة تعني «لكن»؟|ama~ve~çünkü~çok|0|ama means but.|‎ama تعني «لكن».
-q|Which word means "because"?|أي كلمة تعني «لأن»؟|çünkü~çok~sonra~ve|0|çünkü means because.|‎çünkü تعني «لأن».
-q|Which is the correct question: "How are you?" to one person|أي سؤال صحيح: «كيف حالك؟» لشخص واحد|Nasılsın?~Nasılsınız?~Nasıl sen?~Nasılsın mı?|0|The singular second person is -sın: nasıl-sın.|المخاطب المفرد -sın: nasıl-sın.
-q|Which is the correct question: "How are you?" to a group|أي سؤال صحيح: «كيف حالكم؟» لمجموعة|Nasılsınız?~Nasılsın?~Nasılsınız mı?~Nasıl siz?|0|The plural second person is -sınız: nasıl-sınız.|المخاطب الجمع -sınız: nasıl-sınız.
-q|Which number is "on beş"?|أي عدد هو on beş؟|15~50~5~25|0|on beş is ten plus five: 15.|‎on beş هي عشرة وخمسة: 15.
-q|Which number is "yirmi"?|أي عدد هو yirmi؟|20~12~2~200|0|yirmi is twenty.|‎yirmi هي عشرون.
-q|"Three books"|«ثلاثة كتب»|üç kitap~üç kitaplar~üç kitabı~üç kitap lar|0|After a number the noun stays singular.|بعد العدد يبقى الاسم مفرداً.
-q|Which letter sounds like the "j" in "jam"?|أي حرف يُقرأ كالجيم العربية؟|c~ç~ş~j|0|c is the "j" in "jam", as in cam.|‎c هي الجيم العربية كما في cam.
-q|Which letter sounds like the "sh" in "ship"?|أي حرف يُقرأ كالشين العربية؟|ş~s~ç~z|0|ş is the "sh" in "ship", as in şeker.|‎ş هي الشين العربية كما في şeker.
-q|Which letter is never pronounced as a consonant?|أي حرف لا يُنطق كحرف صحيح أبداً؟|ğ~g~y~h|0|ğ lengthens the vowel before it: dağ is said "daa".|‎ğ تُطيل الحركة قبلها: dağ تُنطق «داا».
-q|"There is water"|«يوجد ماء»|Su var.~Su yok.~Su değil.~Var su?|0|var means there is.|‎var تعني «يوجد».
-q|"There is no water"|«لا يوجد ماء»|Su yok.~Su var değil.~Su değil var.~Yok su var.|0|The negative of var is yok.|نفي var هو yok.
-q|Which is the correct negative of "iyiyim"?|أي نفي صحيح لـiyiyim؟|İyi değilim.~İyi yokum.~İyi değil.~İyi olmuyorum.|0|değil carries the personal ending: değil-im.|‎değil تحمل لاحقة الضمير: değil-im.
-q|Which sentence uses the plural correctly?|أي جملة تستخدم الجمع بشكل صحيح؟|Onlar öğrenciler.~Onlar öğrenci.~Onlar öğrencilar.~Onlar öğrenci ler.|0|With they the plural ending is used: öğrenci-ler.|مع «هم» تُستخدم لاحقة الجمع: öğrenci-ler.
-q|"I am learning Turkish"|«أتعلم التركية»|Türkçe öğreniyorum.~Türkçe öğreniyorsun.~Türkçe öğreniyor.~Türkçe öğreniyoruz.|0|First person singular: öğren-iyor-um.|المتكلم المفرد: öğren-iyor-um.
-q|"He is coming tomorrow"|«سيأتي غداً»|Yarın gelecek.~Yarın geleceğim.~Yarın geliyor gelecek.~Yarın gelecekler.|0|Third person singular takes no ending: gelecek.|الغائب المفرد بلا لاحقة: gelecek.
-q|Which sentence puts the verb in the right place?|أي جملة تضع الفعل في موضعه الصحيح؟|Ben kitap okuyorum.~Ben okuyorum kitap.~Okuyorum ben kitap.~Kitap ben okuyorum.|0|Turkish puts the verb last: subject, object, verb.|التركية تضع الفعل آخراً: فاعل ثم مفعول ثم فعل.
-q|"I am at home"|«أنا في البيت»|Evdeyim.~Evdeyim mi?~Ev var.~Eve gidiyorum.|0|The locative plus the personal ending: evde-yim.|لاحقة المكان مع لاحقة الضمير: evde-yim.
-q|Which suffix makes "my car"?|أي لاحقة تصنع «سيارتي»؟|araba-m~araba-n~araba-sı~araba-lar|0|A word ending in a vowel takes -m for my: araba-m.|الكلمة المنتهية بحركة تأخذ -m للمتكلم: araba-m.
-q|Which suffix makes "his car"?|أي لاحقة تصنع «سيارته»؟|araba-sı~araba-m~araba-n~araba-yı|0|The third person takes -sı after a vowel: araba-sı.|الغائب يأخذ -sı بعد الحركة: araba-sı.
-q|"I drink tea every morning"|«أشرب الشاي كل صباح»|Her sabah çay içiyorum.~Her sabah çay içiyorsun.~Çay her sabah içmek.~Her sabah çay içiyor.|0|First person singular: iç-iyor-um.|المتكلم المفرد: iç-iyor-um.
-q|"Please speak slowly"|«تكلم ببطء من فضلك»|Lütfen yavaş konuşun.~Lütfen yavaş konuş.~Yavaş konuşun lütfen sen.~Lütfen yavaş konuşuyor.|0|Polite request with the plural imperative: konuş-un.|الطلب المؤدب بصيغة الجمع: konuş-un.
-q|"How much is this?"|«كم سعر هذا؟»|Bu ne kadar?~Bu kaç?~Bu ne?~Bu kim?|0|ne kadar asks the price or the amount.|‎ne kadar تسأل عن السعر أو المقدار.
-q|"Where is the pharmacy?"|«أين الصيدلية؟»|Eczane nerede?~Eczane nereye?~Eczane nereden?~Eczane ne?|0|nerede asks where something is.|‎nerede تسأل عن المكان.
-q|"Where are you going?"|«إلى أين تذهب؟»|Nereye gidiyorsun?~Nerede gidiyorsun?~Nereden gidiyorsun?~Ne gidiyorsun?|0|nereye asks the goal, and the verb takes -e: nereye gidiyorsun.|‎nereye تسأل عن الغاية، والفعل يأخذ -e: nereye gidiyorsun.
-q|Which is the aorist (habitual) of gelmek, I?|أي صيغة هي المضارع الاعتيادي من gelmek مع «أنا»؟|gelirim~geliyorum~geleceğim~geldim|0|The aorist adds -ir: gel-ir-im.|المضارع الاعتيادي يضيف -ir: gel-ir-im.
-q|Which sentence is a habit?|أي جملة تعبّر عن عادة؟|Her gün çay içerim.~Şimdi çay içiyorum.~Dün çay içtim.~Yarın çay içeceğim.|0|The aorist -ir marks habits.|المضارع الاعتيادي -ir يدل على العادة.
-q|"I cannot understand"|«لا أستطيع الفهم»|Anlayamam.~Anlamıyorum.~Anlamadım.~Anlamayacağım.|0|The negative ability: anla-y-ama-m.|القدرة المنفية: anla-y-ama-m.
-q|Which is correct: "two teas, please"|أي صيغة صحيحة: «شايان من فضلك»|İki çay lütfen.~İki çaylar lütfen.~İki çayı lütfen.~İki çay var lütfen.|0|The number already marks the plural.|العدد يدل على الجمع.
+q|Which plural of kitap is correct?|ما جمع kitap الصحيح؟|kitaplar~kitaplear~kitablar~kitapeler|٠|Two-way harmony after a: kitap-lar.|التناغم الثنائي بعد a: kitap-lar.
+q|Choose the right form: ev ___ (houses).|اختر الصيغة الصحيحة: ev ___ (بيوت).|ler~lar~ları~lerin|٠|After e, i, ö, ü the plural is -ler.|بعد e وi وö وü الجمع -ler.
+q|My book|كتابي|kitabım~kitabın~kitabı~kitabımız|٠|First person singular is -ım: kitab-ım.|ضمير المتكلم المفرد -ım: kitab-ım.
+q|Your book (one person)|كتابك|kitabın~kitabım~kitabı~kitabınız|٠|Second person singular is -ın: kitab-ın.|ضمير المخاطب المفرد -ın: kitab-ın.
+q|His book|كتابه|kitabı~kitabım~kitabın~kitabılar|٠|Third person is -ı: kitab-ı.|ضمير الغائب -ı: kitab-ı.
+q|Our house|بيتنا|evimiz~evim~eviniz~evleri|٠|First person plural is -imiz: ev-imiz.|ضمير المتكلم الجمع -imiz: ev-imiz.
+q|Complete: Ben doktor ___.|أكمل: Ben doktor ___.|um~im~sin~ler|٠|After a consonant: doktor-um.|بعد حرف ساكن: doktor-um.
+q|Complete: Sen öğrenci ___.|أكمل: Sen öğrenci ___.|sin~im~yim~ler|٠|Second person singular is -sin.|ضمير المخاطب المفرد -sin.
+q|Complete: Biz iyi ___.|أكمل: Biz iyi ___.|yiz~siniz~im~ler|٠|After a vowel the first person plural takes -yiz: iyi-yiz.|بعد حركة تُضاف -yiz: iyi-yiz.
+q|"I am not a doctor"|«لست طبيباً»|Doktor değilim.~Doktor değilsin.~Doktor yokum.~Doktor değil.|٠|The negative of a noun sentence uses değil with the personal ending: değilim.|نفي الجملة الاسمية بـdeğil مع لاحقة الضمير: değilim.
+q|"There is no bread"|«لا يوجد خبز»|Ekmek yok.~Ekmek var değil.~Ekmek değil yok.~Yok ekmek var.|٠|The negative of var is yok.|نفي var هو yok.
+q|"I have a book"|«عندي كتاب»|Kitabım var.~Kitap var ben.~Benimle kitap var.~Kitabım yok.|٠|Possessive ending plus var: kitab-ım var.|لاحقة الملكية مع var: kitab-ım var.
+q|Choose the correct locative: kitap ___ (in the book).|اختر لاحقة المكان الصحيحة: kitap ___ (في الكتاب).|ta~da~te~de|٠|After the hard consonant p the ending is -ta: kitap-ta.|بعد الحرف الشديد p تأتي -ta: kitap-ta.
+q|Choose the correct locative: ev ___ (at home).|اختر لاحقة المكان الصحيحة: ev ___ (في البيت).|de~te~da~ta|٠|After the soft consonant v the ending is -de: ev-de.|بعد الحرف الرخو v تأتي -de: ev-de.
+q|Choose the correct locative: İstanbul ___.|اختر لاحقة المكان الصحيحة: İstanbul ___.|da~de~ta~te|٠|The harmony follows the last vowel of the name, a: İstanbul-da.|التناغم يتبع آخر حركة في الاسم a: İstanbul-da.
+q|"I am going home"|«أذهب إلى البيت»|Eve gidiyorum.~Evde gidiyorum.~Evden gidiyorum.~Ev gidiyorum.|٠|The goal takes the dative -e: ev-e gidiyorum.|الغاية تأخذ -e: ev-e gidiyorum.
+q|"I am coming from school"|«آتي من المدرسة»|Okuldan geliyorum.~Okula geliyorum.~Okulda geliyorum.~Okul geliyorum.|٠|The source takes the ablative -dan: okul-dan.|المصدر يأخذ -dan: okul-dan.
+q|"After the meal"|«بعد الطعام»|Yemekten sonra~Yemekte sonra~Yemeğe sonra~Yemek sonra|٠|-dan sonra means after: yemek-ten sonra.|‎-dan sonra تعني «بعد»: yemek-ten sonra.
+q|Softened form of ağaç with an ending|صيغة ağaç اللينة مع لاحقة|ağacı~ağaçı~ağaçcı~ağaşı|٠|ç softens to c before a vowel: ağaç → ağacı.|تتلين ç إلى c قبل الحركة: ağaç ← ağacı.
+q|Softened form of kitap with an ending|صيغة kitap اللينة مع لاحقة|kitabı~kitapı~kitabbi~kitab|٠|p softens to b before a vowel: kitap → kitabı.|تتلين p إلى b قبل الحركة: kitap ← kitabı.
+q|"I am reading a book"|«أقرأ كتاباً»|Kitap okuyorum.~Kitabı okuyorum.~Kitaba okuyorum.~Kitaptan okuyorum.|٠|An indefinite object takes no ending.|المفعول غير المعرّف لا يأخذ لاحقة.
+q|"I read the book"|«قرأت الكتاب»|Kitabı okudum.~Kitap okudum.~Kitaba okudum.~Kitaplar okudum.|٠|A definite object takes -ı: kitab-ı.|المفعول المعرّف يأخذ -ı: kitab-ı.
+q|Present continuous of gelmek, I|المضارع المستمر من gelmek مع «أنا»|geliyorum~geliyorsun~geliyor~geliyoruz|٠|Stem + i + yor + um: gel-iyor-um.|الجذر + i + yor + um: gel-iyor-um.
+q|Present continuous of okumak, I|المضارع المستمر من okumak مع «أنا»|okuyorum~okuiyorum~okuyorim~okumak|٠|A stem ending in a vowel drops it before yor: oku-yor-um.|الجذر المنتهي بحركة يحذفها قبل yor: oku-yor-um.
+q|"I am not coming"|«لا آتي»|Gelmiyorum.~Gelmiyor.~Gelmiyorsun.~Gelmemiyorum.|٠|The negative is -m + i + yor + um: gel-m-iyor-um.|النفي -m + i + yor + um: gel-m-iyor-um.
+q|"Are you coming?"|«هل أنت قادم؟»|Geliyor musun?~Geliyormusun?~Geliyor mu sen?~Geliyorsun mu?|٠|The particle follows the verb as a separate word: geliyor musun.|الأداة تتبع الفعل كلمة منفصلة: geliyor musun.
+q|Which question particle fits: Okuyor ___? (Is he reading?)|أي أداة سؤال تناسب: Okuyor ___؟|mu~mı~mi~mü|٠|The last vowel is o, so the particle is mu.|آخر حركة هي o فتكون الأداة mu.
+q|Which question particle fits: Geliyor ___? (Are you coming?)|أي أداة سؤال تناسب: Geliyor ___؟|musun~mısın~misin~müsün|٠|The last vowel is i (geliyor), so mi, with the ending -sun: musun.|آخر حركة i (geliyor) فتكون mi مع اللاحقة -sun: musun.
+q|"What are you doing?"|«ماذا تفعل؟»|Ne yapıyorsun?~Ne yapıyor musun?~Ne yapıyorsun mu?~Ne yapıyorsunuz sen?|٠|With a question word the particle is not used.|مع أداة السؤال لا تُستخدم الأداة mı.
+q|Past tense of gelmek, I|الماضي من gelmek مع «أنا»|geldim~gelttim~geldi~geliyordum|٠|Stem + d + i + m: gel-dim.|الجذر + d + i + m: gel-dim.
+q|Past tense of gitmek, I|الماضي من gitmek مع «أنا»|gittim~giddim~gitti~gittik|٠|After the hard consonant t the d becomes t: git-ti-m.|بعد الحرف الشديد t تصير d إلى t: git-ti-m.
+q|"I did not understand"|«لم أفهم»|Anlamadım.~Anlamıyorum.~Anlamadı.~Anlamayacağım.|٠|Negative past: anla-ma-dı-m.|الماضي المنفي: anla-ma-dı-m.
+q|Future of gelmek, I|المستقبل من gelmek مع «أنا»|geleceğim~geliceğim~gelicek~geliyorum|٠|Stem + ecek + im, and k softens to ğ: gel-eceğ-im.|الجذر + ecek + im، وتلين k إلى ğ: gel-eceğ-im.
+q|"I want to go"|«أريد أن أذهب»|Gitmek istiyorum.~İstiyorum gitmek.~Gidiyorum istiyorum.~Gitmek istiyorsun.|٠|The infinitive comes before istiyorum.|المصدر يأتي قبل istiyorum.
+q|"I can come"|«أستطيع المجيء»|Gelebilirim.~Gelebiliyorum.~Gelebilir.~Geleceğim.|٠|Ability plus the aorist: gel-ebil-ir-im.|القدرة مع المضارع الاعتيادي: gel-ebil-ir-im.
+q|"I cannot come"|«لا أستطيع المجيء»|Gelemem.~Gelemiyorum.~Gelememek.~Gelmem.|٠|The negative ability: gel-eme-m.|القدرة المنفية: gel-eme-m.
+q|"May I come in?"|«هل يمكنني الدخول؟»|Girebilir miyim?~Girebilir miyim sen?~Giriyor muyum?~Gireceğim mi?|٠|Permission: -abilir miyim.|الاستئذان: -abilir miyim.
+q|Polite "please sit down" to a stranger|«اجلس من فضلك» لغريب|Lütfen oturun.~Lütfen otur.~Oturun lütfen sen.~Oturma lütfen.|٠|Use the plural form with strangers: oturun.|استخدم صيغة الجمع مع الغرباء: oturun.
+q|Negative imperative "do not come"|الأمر المنفي «لا تأتِ»|Gelme.~Gelmem.~Gelmiyor.~Gelmez.|٠|The negative imperative is the bare stem plus -me: gel-me.|الأمر المنفي هو الجذر مع -me: gel-me.
+q|Which is "in the house"?|أيها يعني «في البيت»؟|evde~eve~evden~evi|٠|-de marks the place: ev-de.|‎-de تدل على المكان: ev-de.
+q|Which is "to the house"?|أيها يعني «إلى البيت»؟|eve~evde~evden~evi|٠|-e marks the goal: ev-e.|‎-e تدل على الغاية: ev-e.
+q|Which is "from the house"?|أيها يعني «من البيت»؟|evden~evde~eve~evi|٠|-den marks the source: ev-den.|‎-den تدل على المصدر: ev-den.
+q|"Whose book is this?"|«لمن هذا الكتاب؟»|Bu kimin kitabı?~Bu kim kitabı?~Bu kitap kimin?~Kim bu kitabı?|٠|The owner takes the genitive and the owned thing takes the possessive: kim-in kitab-ı.|المالك يأخذ -in والمملوك يأخذ لاحقة الملكية: kim-in kitab-ı.
+q|Compound "the door of the house"|التركيب «باب البيت»|Evin kapısı~Ev kapısı~Eve kapısı~Evin kapı|٠|Both words take an ending: ev-in kapı-sı.|الكلمتان تأخذان لاحقة: ev-in kapı-sı.
+q|"My mother's name"|«اسم أمي»|Annemin adı~Annem adı~Anneme adı~Annemin ad|٠|The owner takes -in: annem-in ad-ı.|المالك يأخذ -in: annem-in ad-ı.
+q|Which word means "and"?|أي كلمة تعني «و»؟|ve~ama~çünkü~sonra|٠|ve means and.|‎ve تعني «و».
+q|Which word means "but"?|أي كلمة تعني «لكن»؟|ama~ve~çünkü~çok|٠|ama means but.|‎ama تعني «لكن».
+q|Which word means "because"?|أي كلمة تعني «لأن»؟|çünkü~çok~sonra~ve|٠|çünkü means because.|‎çünkü تعني «لأن».
+q|Which is the correct question: "How are you?" to one person|أي سؤال صحيح: «كيف حالك؟» لشخص واحد|Nasılsın?~Nasılsınız?~Nasıl sen?~Nasılsın mı?|٠|The singular second person is -sın: nasıl-sın.|المخاطب المفرد -sın: nasıl-sın.
+q|Which is the correct question: "How are you?" to a group|أي سؤال صحيح: «كيف حالكم؟» لمجموعة|Nasılsınız?~Nasılsın?~Nasılsınız mı?~Nasıl siz?|٠|The plural second person is -sınız: nasıl-sınız.|المخاطب الجمع -sınız: nasıl-sınız.
+q|Which number is "on beş"?|أي عدد هو on beş؟|١٥~٥٠~٥~٢٥|٠|on beş is ten plus five: ١٥.|‎on beş هي عشرة وخمسة: ١٥.
+q|Which number is "yirmi"?|أي عدد هو yirmi؟|٢٠~١٢~٢~٢٠٠|٠|yirmi is twenty.|‎yirmi هي عشرون.
+q|"Three books"|«ثلاثة كتب»|üç kitap~üç kitaplar~üç kitabı~üç kitap lar|٠|After a number the noun stays singular.|بعد العدد يبقى الاسم مفرداً.
+q|Which letter sounds like the "j" in "jam"?|أي حرف يُقرأ كالجيم العربية؟|c~ç~ş~j|٠|c is the "j" in "jam", as in cam.|‎c هي الجيم العربية كما في cam.
+q|Which letter sounds like the "sh" in "ship"?|أي حرف يُقرأ كالشين العربية؟|ş~s~ç~z|٠|ş is the "sh" in "ship", as in şeker.|‎ş هي الشين العربية كما في şeker.
+q|Which letter is never pronounced as a consonant?|أي حرف لا يُنطق كحرف صحيح أبداً؟|ğ~g~y~h|٠|ğ lengthens the vowel before it: dağ is said "daa".|‎ğ تُطيل الحركة قبلها: dağ تُنطق «داا».
+q|"There is water"|«يوجد ماء»|Su var.~Su yok.~Su değil.~Var su?|٠|var means there is.|‎var تعني «يوجد».
+q|"There is no water"|«لا يوجد ماء»|Su yok.~Su var değil.~Su değil var.~Yok su var.|٠|The negative of var is yok.|نفي var هو yok.
+q|Which is the correct negative of "iyiyim"?|أي نفي صحيح لـiyiyim؟|İyi değilim.~İyi yokum.~İyi değil.~İyi olmuyorum.|٠|değil carries the personal ending: değil-im.|‎değil تحمل لاحقة الضمير: değil-im.
+q|Which sentence uses the plural correctly?|أي جملة تستخدم الجمع بشكل صحيح؟|Onlar öğrenciler.~Onlar öğrenci.~Onlar öğrencilar.~Onlar öğrenci ler.|٠|With they the plural ending is used: öğrenci-ler.|مع «هم» تُستخدم لاحقة الجمع: öğrenci-ler.
+q|"I am learning Turkish"|«أتعلم التركية»|Türkçe öğreniyorum.~Türkçe öğreniyorsun.~Türkçe öğreniyor.~Türkçe öğreniyoruz.|٠|First person singular: öğren-iyor-um.|المتكلم المفرد: öğren-iyor-um.
+q|"He is coming tomorrow"|«سيأتي غداً»|Yarın gelecek.~Yarın geleceğim.~Yarın geliyor gelecek.~Yarın gelecekler.|٠|Third person singular takes no ending: gelecek.|الغائب المفرد بلا لاحقة: gelecek.
+q|Which sentence puts the verb in the right place?|أي جملة تضع الفعل في موضعه الصحيح؟|Ben kitap okuyorum.~Ben okuyorum kitap.~Okuyorum ben kitap.~Kitap ben okuyorum.|٠|Turkish puts the verb last: subject, object, verb.|التركية تضع الفعل آخراً: فاعل ثم مفعول ثم فعل.
+q|"I am at home"|«أنا في البيت»|Evdeyim.~Evdeyim mi?~Ev var.~Eve gidiyorum.|٠|The locative plus the personal ending: evde-yim.|لاحقة المكان مع لاحقة الضمير: evde-yim.
+q|Which suffix makes "my car"?|أي لاحقة تصنع «سيارتي»؟|araba-m~araba-n~araba-sı~araba-lar|٠|A word ending in a vowel takes -m for my: araba-m.|الكلمة المنتهية بحركة تأخذ -m للمتكلم: araba-m.
+q|Which suffix makes "his car"?|أي لاحقة تصنع «سيارته»؟|araba-sı~araba-m~araba-n~araba-yı|٠|The third person takes -sı after a vowel: araba-sı.|الغائب يأخذ -sı بعد الحركة: araba-sı.
+q|"I drink tea every morning"|«أشرب الشاي كل صباح»|Her sabah çay içiyorum.~Her sabah çay içiyorsun.~Çay her sabah içmek.~Her sabah çay içiyor.|٠|First person singular: iç-iyor-um.|المتكلم المفرد: iç-iyor-um.
+q|"Please speak slowly"|«تكلم ببطء من فضلك»|Lütfen yavaş konuşun.~Lütfen yavaş konuş.~Yavaş konuşun lütfen sen.~Lütfen yavaş konuşuyor.|٠|Polite request with the plural imperative: konuş-un.|الطلب المؤدب بصيغة الجمع: konuş-un.
+q|"How much is this?"|«كم سعر هذا؟»|Bu ne kadar?~Bu kaç?~Bu ne?~Bu kim?|٠|ne kadar asks the price or the amount.|‎ne kadar تسأل عن السعر أو المقدار.
+q|"Where is the pharmacy?"|«أين الصيدلية؟»|Eczane nerede?~Eczane nereye?~Eczane nereden?~Eczane ne?|٠|nerede asks where something is.|‎nerede تسأل عن المكان.
+q|"Where are you going?"|«إلى أين تذهب؟»|Nereye gidiyorsun?~Nerede gidiyorsun?~Nereden gidiyorsun?~Ne gidiyorsun?|٠|nereye asks the goal, and the verb takes -e: nereye gidiyorsun.|‎nereye تسأل عن الغاية، والفعل يأخذ -e: nereye gidiyorsun.
+q|Which is the aorist (habitual) of gelmek, I?|أي صيغة هي المضارع الاعتيادي من gelmek مع «أنا»؟|gelirim~geliyorum~geleceğim~geldim|٠|The aorist adds -ir: gel-ir-im.|المضارع الاعتيادي يضيف -ir: gel-ir-im.
+q|Which sentence is a habit?|أي جملة تعبّر عن عادة؟|Her gün çay içerim.~Şimdi çay içiyorum.~Dün çay içtim.~Yarın çay içeceğim.|٠|The aorist -ir marks habits.|المضارع الاعتيادي -ir يدل على العادة.
+q|"I cannot understand"|«لا أستطيع الفهم»|Anlayamam.~Anlamıyorum.~Anlamadım.~Anlamayacağım.|٠|The negative ability: anla-y-ama-m.|القدرة المنفية: anla-y-ama-m.
+q|Which is correct: "two teas, please"|أي صيغة صحيحة: «شايان من فضلك»|İki çay lütfen.~İki çaylar lütfen.~İki çayı lütfen.~İki çay var lütfen.|٠|The number already marks the plural.|العدد يدل على الجمع.
 ''');
 
 /// Course 1, Turkish A1.

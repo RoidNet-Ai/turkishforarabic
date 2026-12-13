@@ -6,7 +6,7 @@ import 'model.dart';
 final a2Lessons = parseLessons('''
 === lesson
 title|Past tense -dı in full|الماضي كاملاً
-unit|5|الماضي والمنقول|Past and reported
+unit|٥|الماضي والمنقول|Past and reported
 en|The definite past is for something you saw or know happened: stem + d + vowel + personal ending. gel-dim, gel-din, gel-di, gel-dik, gel-diniz, gel-diler.
 en|After p, ç, t, k, f, h, s, ş the d becomes t: git-ti-m, bak-tı-m, düş-tü.
 en|Negative: -me/-ma before the dı: gel-me-dim, git-me-dim. Question: geldin mi?
@@ -28,7 +28,7 @@ ex|Onları görmedim.|لم أرهم.|I did not see them.
 tip|Arabic uses one past form for everything. Turkish separates what you saw (-dı) from what you heard (-mış).|العربية تستخدم صيغة ماضٍ واحدة لكل شيء. التركية تفصل ما رأيته (-dı) عما سمعته (-mış).
 === lesson
 title|Reported past -mış|الماضي المنقول
-unit|5|الماضي والمنقول|Past and reported
+unit|٥|الماضي والمنقول|Past and reported
 en|-mış marks something you did not witness: you heard it, read it or inferred it. Ali gelmiş (Ali has come, they say).
 en|It is also the tense of stories and news: Bir varmış, bir yokmuş (once upon a time).
 en|With -mış plus var, yok or the personal endings, it also expresses a guess about the present: Uyumuş (he must be asleep).
@@ -48,7 +48,7 @@ ex|Uyumuş.|لابد أنه نائم.|He must be asleep.
 tip|If you saw it, use -dı. If someone told you, use -mış. Mixing them is a real misunderstanding, not a small error.|إن رأيته استخدم -dı، وإن أخبرك به أحد استخدم -mış. الخلط بينهما سوء فهم حقيقي لا خطأ صغير.
 === lesson
 title|Past continuous -yordu|الماضي المستمر
-unit|5|الماضي والمنقول|Past and reported
+unit|٥|الماضي والمنقول|Past and reported
 en|The past continuous is -yor plus du: geliyordum (I was coming), okuyordum (I was reading).
 en|Endings: -dum, -dun, -du, -duk, -dunuz, -dular.
 en|Negative: gelmiyordum (I was not coming).
@@ -64,7 +64,7 @@ ex|Yağmur yağıyordu.|كان المطر ينزل.|It was raining.
 tip|Eskiden (in the past, formerly) pairs with -yordu to mean "used to".|‎Eskiden (سابقاً) تُستعمل مع -yordu لتعني «كان يعتاد».
 === lesson
 title|Future -acak in full|المستقبل كاملاً
-unit|6|المستقبل والاعتياد|Future and habit
+unit|٦|المستقبل والاعتياد|Future and habit
 en|The future is -acak/-ecek, with k becoming ğ before a vowel: gel-eceğ-im, gel-ecek-sin, gel-ecek, gel-eceğ-iz, gel-ecek-siniz, gel-ecek-ler.
 en|Negative: -ma/-me plus yacak: gelmeyeceğim (I will not come).
 en|The past of the future, -acaktı, means "was going to": gelecektim (I was going to come).
@@ -84,7 +84,7 @@ ex|Size yardım edeceğim.|سأساعدكم.|I will help you.
 tip|The k stays only in the third person: gelecek, gelecekler. Everywhere else it is ğ.|تبقى k في الغائب فقط: gelecek، gelecekler. وفي غيره تصير ğ.
 === lesson
 title|Aorist -ır: habits and offers|المضارع الاعتيادي
-unit|6|المستقبل والاعتياد|Future and habit
+unit|٦|المستقبل والاعتياد|Future and habit
 en|The aorist marks what happens generally: her gün içerim (I drink every day), kuşlar uçar (birds fly).
 en|Form: -ır/-ir/-ur/-ür after most stems, -ar/-er after a few, and -r after a vowel stem: gel-ir-im, yap-ar-ım, oku-r-um.
 en|It also makes offers and polite requests: Çay içer misin? (Would you like tea?), Yardım eder misiniz? (Would you help?)
@@ -100,7 +100,7 @@ ex|Burada sigara içilmez.|التدخين ممنوع هنا.|Smoking is not allo
 tip|The aorist negative is one syllable: içmem, gelmem, yapmam. Not "içmezim".|نفي المضارع الاعتيادي مقطع واحد: içmem، gelmem، yapmam، وليس «içmezim».
 === lesson
 title|Necessity: -malı, zorunda, lazım|الوجوب
-unit|6|المستقبل والاعتياد|Future and habit
+unit|٦|المستقبل والاعتياد|Future and habit
 en|-malı/-meli says "should" or "must": gitmeliyim (I must go), dinlenmelisin (you should rest).
 en|-mak zorunda means "have to" with no choice: çalışmak zorundayım.
 en|lazım (needed) with the verb is the everyday spoken form: gitmem lazım (I need to go).
@@ -116,7 +116,7 @@ ex|Toplantıya gitmek zorundayım.|مضطر للذهاب إلى الاجتماع
 tip|In writing, -malı is neutral and zorunda is the strongest. lazım belongs to speech.|في الكتابة -malı حيادية وzorunda هي الأقوى. وlazım للكلام.
 === lesson
 title|Ability in every tense|القدرة في كل الأزمنة
-unit|6|المستقبل والاعتياد|Future and habit
+unit|٦|المستقبل والاعتياد|Future and habit
 en|The ability block -abil/-ebil keeps its shape in every tense; only the tense ending changes.
 en|Present: gelebilirim. Past: gelebildim. Future: gelebileceğim. Habit: gelebilirim.
 en|Negative: gelemem (present), gelemedim (past), gelemeyeceğim (future).
@@ -132,7 +132,7 @@ ex|Yardım edebilir misiniz?|هل يمكنكم المساعدة؟|Could you help
 tip|The negative ability has its own shape: gelemem, gelemez, gelemedim. Learn it as a small separate table.|القدرة المنفية لها شكلها الخاص: gelemem، gelemez، gelemedim. احفظها كجدول صغير مستقل.
 === lesson
 title|Conditional -sa and wishes|الشرط والتمني
-unit|6|المستقبل والاعتياد|Future and habit
+unit|٦|المستقبل والاعتياد|Future and habit
 en|The conditional adds -sa/-se plus the personal ending: gelsem (if I come), gelirsen (if you come).
 en|With the aorist it is the everyday "if": Gelirsen beni ara (if you come, call me).
 en|keşke (if only) plus the past conditional makes a wish: Keşke gelebilseydim (if only I could have come).
@@ -148,7 +148,7 @@ ex|Hava güzelse yürürüz.|إذا كان الجو جميلاً نمشي.|If th
 tip|The if-clause comes first and the verb stays last in both halves: Gelirsen beni ara.|جملة الشرط أولاً والفعل آخراً في الشطرين: Gelirsen beni ara.
 === lesson
 title|Relative -an / -en|الموصول -an
-unit|7|الجمل المركبة|Complex sentences
+unit|٧|الجمل المركبة|Complex sentences
 en|-an/-en turns a verb into "the one who does": gelen adam (the man who came), çalışan öğrenci (the student who works).
 en|The relative clause comes before the noun, like an adjective: dün gördüğüm adam (the man I saw yesterday).
 en|For a thing that is the object, use -dığ-: aldığım kitap (the book I bought).
@@ -164,7 +164,7 @@ ex|Burada çalışanlar çok iyi.|العاملون هنا جيدون جداً.|T
 tip|English puts the relative clause after the noun; Turkish puts it before, so build the sentence backwards from the noun.|الإنجليزية تضع جملة الصلة بعد الاسم، والتركية تضعها قبله، فابنِ الجملة من الاسم إلى الوراء.
 === lesson
 title|-dığ-: the fact that|‎-dığ-: المصدر المؤول
-unit|7|الجمل المركبة|Complex sentences
+unit|٧|الجمل المركبة|Complex sentences
 en|-dığ- plus a possessive ending makes a noun clause: geldiğini biliyorum (I know that he came).
 en|The pattern is verb + dığ + possessive + case + verb: gel-diğ-im-i biliyorsun (you know that I came).
 en|With için it gives a reason: geldiği için (because he came).
@@ -180,7 +180,7 @@ ex|Yemek yedikten sonra çıktık.|خرجنا بعد أن أكلنا.|We went ou
 tip|Every part of this pattern is a suffix, so the whole clause stays one word: gelemediğini (that you could not come).|كل جزء في هذا النمط لاحقة، فتبقى الجملة كلمة واحدة: gelemediğini.
 === lesson
 title|Converbs: -ip, -ince, -ken, -madan|أدوات الربط الفعلية
-unit|7|الجمل المركبة|Complex sentences
+unit|٧|الجمل المركبة|Complex sentences
 en|-ip joins two verbs with one subject: gidip aldım (I went and bought it).
 en|-ince means "when": gelince (when he comes), görünce (when I saw).
 en|-ken means "while": çalışırken (while working), gelirken (on the way here).
@@ -196,7 +196,7 @@ ex|Bakmadan alma.|لا تشترِ دون أن تنظر.|Do not buy without looki
 tip|These endings replace "and", "when" and "while" and keep the sentence short. Learn -ip and -ince first.|هذه اللواحق تحل مكان «و» و«عندما» و«بينما» وتُبقي الجملة قصيرة. ابدأ بـ-ip و-ince.
 === lesson
 title|Purpose and cause|الغاية والسبب
-unit|7|الجمل المركبة|Complex sentences
+unit|٧|الجمل المركبة|Complex sentences
 en|Purpose: -mek için (in order to): öğrenmek için (in order to learn), almak için (in order to buy).
 en|With a person: bana vermen için (for you to give me).
 en|Cause: -dığı için (because): gelmediği için (because he did not come), or the plain çünkü clause.
@@ -212,7 +212,7 @@ ex|Kahve içmeye gidelim.|لنذهب لشرب القهوة.|Let us go for a coff
 tip|For "because" in speech, çünkü is easier; in writing -dığı için is tighter.|للسبب في الكلام çünkü أسهل، وفي الكتابة -dığı için أجمع.
 === lesson
 title|Passive voice|المبني للمجهول
-unit|8|صيغ الفعل|Verb forms
+unit|٨|صيغ الفعل|Verb forms
 en|The passive adds -ıl/-il/-ul/-ül, or -n- after a vowel stem: yapılmak (to be done), okunmak (to be read), söylenmek (to be said).
 en|The doer, if named, takes tarafından: Ali tarafından yazıldı (it was written by Ali).
 en|The passive is common on signs and in news: Burada sigara içilmez (no smoking here).
@@ -228,7 +228,7 @@ ex|Dün doğum günü kutlandı.|احتُفل بعيد ميلاده أمس.|His 
 tip|Turkish prefers the passive when the doer is unknown or obvious: Araba yıkandı (the car was washed).|تفضّل التركية المجهول حين يكون الفاعل مجهولاً أو واضحاً: Araba yıkandı.
 === lesson
 title|Causative: making someone do|التعدية
-unit|8|صيغ الفعل|Verb forms
+unit|٨|صيغ الفعل|Verb forms
 en|The causative adds -dır/-dir/-dur/-dür, -t, -ır or -r: yapmak to yaptırmak (to have it done), içmek to içirmek (to make drink).
 en|Short stems take -t: anlamak to anlatmak (to explain), gezmek to gezdirmek.
 en|The person made to do takes the dative: Ali'ye kitabı okuttum (I made Ali read the book).
@@ -244,7 +244,7 @@ ex|Evi temizlettim.|جعلت البيت يُنظّف.|I had the house cleaned.
 tip|kestirmek is the word you need at the barber: saçımı kestirmek istiyorum.|‎kestirmek هي الكلمة التي تحتاجها عند الحلاق: saçımı kestirmek istiyorum.
 === lesson
 title|Reported speech|الكلام المنقول
-unit|8|صيغ الفعل|Verb forms
+unit|٨|صيغ الفعل|Verb forms
 en|To report a statement, use -dığını söyledi: geliyorum becomes geldiğini söyledi.
 en|To report a question, use -eceğini sordu: gelecek misin becomes geleceğini sordu (he asked whether you would come).
 en|diye quotes the words directly: Yarın gel diye söyledi (he said "come tomorrow").
@@ -260,7 +260,7 @@ ex|Yarın gelmemi istedi.|طلب مني أن آتي غداً.|He asked me to com
 tip|Turkish keeps the original tense inside the report: geliyorum becomes geliyorum dedi.|التركية تحافظ على زمن الكلام الأصلي: geliyorum تصير geliyorum dedi.
 === lesson
 title|Comparatives, en, kadar|المقارنة
-unit|8|صيغ الفعل|Verb forms
+unit|٨|صيغ الفعل|Verb forms
 en|daha plus an adjective is the comparative: daha büyük (bigger), daha güzel (more beautiful).
 en|The standard of comparison takes -dan/-den: senden daha uzun (taller than you).
 en|en plus an adjective is the superlative: en büyük (the biggest), en güzel (the most beautiful).
@@ -276,7 +276,7 @@ ex|Eve kadar yürüdük.|مشينا حتى البيت.|We walked up to the house
 tip|Turkish has no "-er" ending: always daha for comparison and en for the top.|لا توجد لاحقة مقارنة في التركية: استخدم daha للمقارنة وen للتفضيل دائماً.
 === lesson
 title|Emphasis and small particles|التوكيد والأدوات
-unit|8|صيغ الفعل|Verb forms
+unit|٨|صيغ الفعل|Verb forms
 en|de/da means "too" or "also" and is written separately: Ben de geliyorum (I am coming too).
 en|bile means "even": Çocuk bile biliyor (even a child knows).
 en|sadece and yalnız mean "only": Sadece bir tane var (there is only one).
@@ -292,7 +292,7 @@ ex|Bunu bile bilmiyor.|حتى هذا لا يعرفه.|He does not even know this
 tip|de/da as "too" is a separate word; -de is the locative suffix. Ben de (me too) versus evde (at home).|‎de/da بمعنى «أيضاً» كلمة منفصلة، و-de لاحقة المكان. Ben de مقابل evde.
 === lesson
 title|Formal Turkish and review|التركية الرسمية ومراجعة
-unit|8|صيغ الفعل|Verb forms
+unit|٨|صيغ الفعل|Verb forms
 en|Formal writing uses -dir, -mektedir and the plural siz: Bu konuda bilgi verilmektedir (information is given on this subject).
 en|Letters open with Sayın (Dear) and close with Saygılarımla (yours sincerely).
 en|The whole course in one line: harmony decides the vowel, the ending carries the meaning, and the verb goes last.
@@ -578,47 +578,47 @@ kış|شتاء|winter|nature|Kış uzun sürüyor.|الشتاء طويل.
 ''');
 
 final a2Quiz = parseQuiz('''
-q|Which sentence reports something you did not see yourself?|أي جملة تنقل شيئاً لم تره بنفسك؟|Ali gelmiş.~Ali geldi.~Ali geliyor.~Ali gelecek.|0|-mış marks reported or inferred information.|‎-mış تدل على خبر منقول أو مستنتج.
-q|Which sentence reports something you saw?|أي جملة تنقل شيئاً رأيته؟|Ali geldi.~Ali gelmiş.~Ali geliyormuş.~Ali gelmişti.|0|-dı is the past you witnessed.|‎-dı هو الماضي الذي شهدته.
-q|Past continuous of gelmek, I|الماضي المستمر من gelmek مع «أنا»|geliyordum~geldim~geliyorum~geleceğim|0|yor plus du: gel-iyor-du-m.|‎yor مع du: gel-iyor-du-m.
-q|"I used to work here"|«كنت أعمل هنا سابقاً»|Eskiden burada çalışıyordum.~Eskiden burada çalıştım.~Eskiden burada çalışıyorum.~Eskiden burada çalışacağım.|0|Eskiden with -yordu marks a past habit.|‎Eskiden مع -yordu تدل على عادة ماضية.
-q|Future of gelmek, we|المستقبل من gelmek مع «نحن»|geleceğiz~geliyoruz~geldik~geleceksiniz|0|ecek plus iz, and k softens to ğ: gel-eceğ-iz.|‎ecek مع iz، وتلين k إلى ğ: gel-eceğ-iz.
-q|"I will not come"|«لن آتي»|Gelmeyeceğim.~Gelmiyorum.~Gelmedim.~Gelmem.|0|Negative future: gel-me-yeceğ-im.|المستقبل المنفي: gel-me-yeceğ-im.
-q|"I was going to come"|«كنت سآتي»|Gelecektim.~Geleceğim.~Geliyordum.~Geldim.|0|The past of the future is -acaktı: gel-ecek-ti-m.|ماضي المستقبل -acaktı: gel-ecek-ti-m.
-q|Aorist of yapmak, I|المضارع الاعتيادي من yapmak مع «أنا»|yaparım~yapırım~yapyorum~yapacakım|0|Stems ending in a take -ar: yap-ar-ım.|الجذور المنتهية بـa تأخذ -ar: yap-ar-ım.
-q|"I do not smoke"|«لا أدخن»|Sigara içmem.~Sigara içmiyorum.~Sigara içmedim.~Sigara içmemek.|0|The aorist negative is one word: iç-me-m.|نفي المضارع الاعتيادي كلمة واحدة: iç-me-m.
-q|Which is a polite offer?|أي عبارة عرض مؤدب؟|Çay içer misin?~Çay içtin mi?~Çay içiyor musun?~Çay iç!|0|The aorist question makes an offer.|سؤال المضارع الاعتيادي يصنع عرضاً.
-q|"You must not smoke here"|«يجب ألا تدخن هنا»|Burada sigara içmemelisin.~Burada sigara içmelisin.~Burada sigara içemezsin.~Burada sigara içmezsin.|0|-mamalı is the negative of necessity.|‎-mamalı هي نفي الوجوب.
-q|"I have to work today"|«مضطر للعمل اليوم»|Bugün çalışmak zorundayım.~Bugün çalışmalıyım mı?~Bugün çalışıyorum zorunda.~Bugün çalışmak lazım mı?|0|-mak zorunda states an obligation with no choice.|‎-mak zorunda تفيد الإلزام بلا خيار.
-q|"I need to go" in everyday speech|«عليّ الذهاب» في الكلام اليومي|Gitmem lazım.~Gitmek lazım ben.~Gidiyorum lazım.~Gitmeliyim lazım.|0|lazım with the verb form: git-me-m lazım.|‎lazım مع صيغة الفعل: git-me-m lazım.
-q|Past ability: "I could not come"|القدرة في الماضي: «لم أتمكن من المجيء»|Gelemedim.~Gelemem.~Gelmedim.~Gelemiyorum.|0|The negative ability in the past is gele-me-dim.|القدرة المنفية في الماضي gele-me-dim.
-q|Future ability: "I will be able to come"|القدرة في المستقبل: «سأتمكن من المجيء»|Gelebileceğim.~Gelebilirim.~Geleceğim.~Gelebildim.|0|Ability plus the future: gel-ebil-eceğ-im.|القدرة مع المستقبل: gel-ebil-eceğ-im.
-q|"If you come, call me"|«لو أتيت اتصل بي»|Gelirsen beni ara.~Gelince beni ara.~Geldin mi beni ara.~Gelirken beni ara.|0|The conditional -sa/-se with the aorist: gel-ir-se-n.|الشرط -sa/-se مع المضارع الاعتيادي: gel-ir-se-n.
-q|"If only I had come earlier"|«ليتني جئت أبكر»|Keşke daha erken gelseydim.~Keşke daha erken gelirim.~Keşke daha erken geliyorum.~Keşke daha erken gel.|0|keşke with the past conditional expresses a wish.|‎keşke مع ماضي الشرط تفيد التمني.
-q|"The man who came"|«الرجل الذي جاء»|gelen adam~adam gelen~gelen adamı~adamı gelen|0|The relative clause comes before the noun: gelen adam.|جملة الصلة تأتي قبل الاسم: gelen adam.
-q|"The book I bought"|«الكتاب الذي اشتريته»|aldığım kitap~aldım kitap~kitap aldığım~aldığımı kitap|0|Object relatives use -dığ- plus a possessive: al-dığ-ım kitap.|الموصول المفعولي يستخدم -dığ- مع الملكية: al-dığ-ım kitap.
-q|"I know that he came"|«أعرف أنه جاء»|Geldiğini biliyorum.~Geldi biliyorum.~Geliyor biliyorum.~Geldiğini bilirim.|0|The noun clause takes -dığ- plus the accusative: gel-diğ-in-i.|الجملة الاسمية تأخذ -dığ- مع النصب: gel-diğ-in-i.
-q|"Because he is sick"|«لأنه مريض»|Hasta olduğu için~Hasta olduğu sonra~Hasta olduğu kadar~Hasta olduğu gibi|0|-dığı için gives the reason.|‎-dığı için تفيد السبب.
-q|"I went and bought it"|«ذهبت واشتريت»|Gidip aldım.~Gidince aldım.~Giderken aldım.~Gitmeden aldım.|0|-ip joins two verbs with one subject.|‎-ip تصل فعلين بفاعل واحد.
-q|"When he comes"|«عندما يأتي»|gelince~gelirken~gelmeden~gelip|0|-ince means when.|‎-ince تعني «عندما».
-q|"While working"|«أثناء العمل»|çalışırken~çalışınca~çalışmadan~çalışıp|0|-ken means while.|‎-ken تعني «بينما».
-q|"Without looking"|«دون أن ينظر»|bakmadan~bakınca~bakarken~bakıp|0|-madan means without.|‎-madan تعني «دون».
-q|"In order to learn Turkish"|«لكي يتعلم التركية»|Türkçe öğrenmek için~Türkçe öğrenince~Türkçe öğrenmeden~Türkçe öğrenirken|0|-mek için gives the purpose.|‎-mek için تفيد الغاية.
-q|Which is passive?|أي جملة مبنية للمجهول؟|Kapı açıldı.~Kapıyı açtım.~Kapı açıyor.~Kapı açılacak mı?|0|The passive -ıl with no doer: kapı aç-ıl-dı.|المجهول -ıl بلا فاعل: kapı aç-ıl-dı.
-q|Which is causative?|أي جملة تعدية؟|Saçımı kestirdim.~Saçımı kestim.~Saçım kesildi.~Saçımı keseceğim.|0|kestirmek means to have something cut.|‎kestirmek تعني أن تحلق عند غيره.
-q|"He said that he came"|«قال إنه جاء»|Geldiğini söyledi.~Geldi söyledi.~Geliyorum söyledi.~Geldiğini dedi ki.|0|Reported statement: -dığını söyledi.|الخبر المنقول: -dığını söyledi.
-q|"He asked when you would come"|«سأل متى ستأتي»|Ne zaman geleceğini sordu.~Ne zaman geleceksin sordu.~Ne zaman geldiğini sordu.~Ne zaman geliyorsun sordu.|0|Reported question: -eceğini sordu.|السؤال المنقول: -eceğini sordu.
-q|Which is the comparative?|أي صيغة للمقارنة؟|daha büyük~en büyük~büyükçe~çok büyük|0|daha marks the comparative.|‎daha تدل على المقارنة.
-q|Which is the superlative?|أي صيغة للتفضيل؟|en güzel~daha güzel~çok güzel~güzelce|0|en marks the superlative.|‎en تدل على التفضيل.
-q|"Taller than you"|«أطول منك»|senden uzun~senin uzun~sen uzun~senden daha uzun|0|The standard takes -dan, often with daha: senden daha uzun.|المقارَن به يأخذ -dan، وغالباً مع daha: senden daha uzun.
-q|"I am coming too"|«أنا أيضاً آتٍ»|Ben de geliyorum.~Ben geliyorum de.~Bende geliyorum.~Ben dahi geliyorum.|0|de as "too" is a separate word.|‎de بمعنى «أيضاً» كلمة منفصلة.
-q|"Even a child knows"|«حتى الطفل يعرف»|Çocuk bile biliyor.~Çocuk de biliyor.~Çocuk sadece biliyor.~Çocuk ancak biliyor.|0|bile means even.|‎bile تعني «حتى».
-q|"Only one"|«واحد فقط»|sadece bir~bir bile~bir de~bir ancak|0|sadece means only.|‎sadece تعني «فقط».
-q|Which is formal?|أي صيغة رسمية؟|Bu form doldurulmalıdır.~Bu form doldur.~Bu formu doldur.~Form doldurmalı.|0|-dir and the passive make the sentence formal.|‎-dir والمجهول يجعلان الجملة رسمية.
-q|"He must be asleep" (guess)|«لابد أنه نائم»|Uyumuş.~Uyudu.~Uyuyor.~Uyuyacak.|0|-mış also expresses a guess about the present.|‎-mış تفيد أيضاً التخمين في الحاضر.
-q|Which word order emphasises "tea"?|أي ترتيب يوكد «الشاي»؟|Ben çay içiyorum.~Ben içiyorum çay.~Çay ben içiyorum.~İçiyorum ben çay.|0|The word before the verb carries the emphasis.|الكلمة قبل الفعل تحمل التوكيد.
-q|"After eating"|«بعد الأكل»|Yemek yedikten sonra~Yemek yerken~Yemek yemeden~Yemek yiyince|0|-dıkten sonra means after doing.|‎-dıkten sonra تعني «بعد أن يفعل».
-q|"While I was reading"|«بينما كنت أقرأ»|Okurken~Okuyunca~Okumadan~Okuyup|0|-rken attaches to the aorist stem: oku-r-ken.|‎-rken تُلحق بجذر المضارع الاعتيادي: oku-r-ken.
+q|Which sentence reports something you did not see yourself?|أي جملة تنقل شيئاً لم تره بنفسك؟|Ali gelmiş.~Ali geldi.~Ali geliyor.~Ali gelecek.|٠|-mış marks reported or inferred information.|‎-mış تدل على خبر منقول أو مستنتج.
+q|Which sentence reports something you saw?|أي جملة تنقل شيئاً رأيته؟|Ali geldi.~Ali gelmiş.~Ali geliyormuş.~Ali gelmişti.|٠|-dı is the past you witnessed.|‎-dı هو الماضي الذي شهدته.
+q|Past continuous of gelmek, I|الماضي المستمر من gelmek مع «أنا»|geliyordum~geldim~geliyorum~geleceğim|٠|yor plus du: gel-iyor-du-m.|‎yor مع du: gel-iyor-du-m.
+q|"I used to work here"|«كنت أعمل هنا سابقاً»|Eskiden burada çalışıyordum.~Eskiden burada çalıştım.~Eskiden burada çalışıyorum.~Eskiden burada çalışacağım.|٠|Eskiden with -yordu marks a past habit.|‎Eskiden مع -yordu تدل على عادة ماضية.
+q|Future of gelmek, we|المستقبل من gelmek مع «نحن»|geleceğiz~geliyoruz~geldik~geleceksiniz|٠|ecek plus iz, and k softens to ğ: gel-eceğ-iz.|‎ecek مع iz، وتلين k إلى ğ: gel-eceğ-iz.
+q|"I will not come"|«لن آتي»|Gelmeyeceğim.~Gelmiyorum.~Gelmedim.~Gelmem.|٠|Negative future: gel-me-yeceğ-im.|المستقبل المنفي: gel-me-yeceğ-im.
+q|"I was going to come"|«كنت سآتي»|Gelecektim.~Geleceğim.~Geliyordum.~Geldim.|٠|The past of the future is -acaktı: gel-ecek-ti-m.|ماضي المستقبل -acaktı: gel-ecek-ti-m.
+q|Aorist of yapmak, I|المضارع الاعتيادي من yapmak مع «أنا»|yaparım~yapırım~yapyorum~yapacakım|٠|Stems ending in a take -ar: yap-ar-ım.|الجذور المنتهية بـa تأخذ -ar: yap-ar-ım.
+q|"I do not smoke"|«لا أدخن»|Sigara içmem.~Sigara içmiyorum.~Sigara içmedim.~Sigara içmemek.|٠|The aorist negative is one word: iç-me-m.|نفي المضارع الاعتيادي كلمة واحدة: iç-me-m.
+q|Which is a polite offer?|أي عبارة عرض مؤدب؟|Çay içer misin?~Çay içtin mi?~Çay içiyor musun?~Çay iç!|٠|The aorist question makes an offer.|سؤال المضارع الاعتيادي يصنع عرضاً.
+q|"You must not smoke here"|«يجب ألا تدخن هنا»|Burada sigara içmemelisin.~Burada sigara içmelisin.~Burada sigara içemezsin.~Burada sigara içmezsin.|٠|-mamalı is the negative of necessity.|‎-mamalı هي نفي الوجوب.
+q|"I have to work today"|«مضطر للعمل اليوم»|Bugün çalışmak zorundayım.~Bugün çalışmalıyım mı?~Bugün çalışıyorum zorunda.~Bugün çalışmak lazım mı?|٠|-mak zorunda states an obligation with no choice.|‎-mak zorunda تفيد الإلزام بلا خيار.
+q|"I need to go" in everyday speech|«عليّ الذهاب» في الكلام اليومي|Gitmem lazım.~Gitmek lazım ben.~Gidiyorum lazım.~Gitmeliyim lazım.|٠|lazım with the verb form: git-me-m lazım.|‎lazım مع صيغة الفعل: git-me-m lazım.
+q|Past ability: "I could not come"|القدرة في الماضي: «لم أتمكن من المجيء»|Gelemedim.~Gelemem.~Gelmedim.~Gelemiyorum.|٠|The negative ability in the past is gele-me-dim.|القدرة المنفية في الماضي gele-me-dim.
+q|Future ability: "I will be able to come"|القدرة في المستقبل: «سأتمكن من المجيء»|Gelebileceğim.~Gelebilirim.~Geleceğim.~Gelebildim.|٠|Ability plus the future: gel-ebil-eceğ-im.|القدرة مع المستقبل: gel-ebil-eceğ-im.
+q|"If you come, call me"|«لو أتيت اتصل بي»|Gelirsen beni ara.~Gelince beni ara.~Geldin mi beni ara.~Gelirken beni ara.|٠|The conditional -sa/-se with the aorist: gel-ir-se-n.|الشرط -sa/-se مع المضارع الاعتيادي: gel-ir-se-n.
+q|"If only I had come earlier"|«ليتني جئت أبكر»|Keşke daha erken gelseydim.~Keşke daha erken gelirim.~Keşke daha erken geliyorum.~Keşke daha erken gel.|٠|keşke with the past conditional expresses a wish.|‎keşke مع ماضي الشرط تفيد التمني.
+q|"The man who came"|«الرجل الذي جاء»|gelen adam~adam gelen~gelen adamı~adamı gelen|٠|The relative clause comes before the noun: gelen adam.|جملة الصلة تأتي قبل الاسم: gelen adam.
+q|"The book I bought"|«الكتاب الذي اشتريته»|aldığım kitap~aldım kitap~kitap aldığım~aldığımı kitap|٠|Object relatives use -dığ- plus a possessive: al-dığ-ım kitap.|الموصول المفعولي يستخدم -dığ- مع الملكية: al-dığ-ım kitap.
+q|"I know that he came"|«أعرف أنه جاء»|Geldiğini biliyorum.~Geldi biliyorum.~Geliyor biliyorum.~Geldiğini bilirim.|٠|The noun clause takes -dığ- plus the accusative: gel-diğ-in-i.|الجملة الاسمية تأخذ -dığ- مع النصب: gel-diğ-in-i.
+q|"Because he is sick"|«لأنه مريض»|Hasta olduğu için~Hasta olduğu sonra~Hasta olduğu kadar~Hasta olduğu gibi|٠|-dığı için gives the reason.|‎-dığı için تفيد السبب.
+q|"I went and bought it"|«ذهبت واشتريت»|Gidip aldım.~Gidince aldım.~Giderken aldım.~Gitmeden aldım.|٠|-ip joins two verbs with one subject.|‎-ip تصل فعلين بفاعل واحد.
+q|"When he comes"|«عندما يأتي»|gelince~gelirken~gelmeden~gelip|٠|-ince means when.|‎-ince تعني «عندما».
+q|"While working"|«أثناء العمل»|çalışırken~çalışınca~çalışmadan~çalışıp|٠|-ken means while.|‎-ken تعني «بينما».
+q|"Without looking"|«دون أن ينظر»|bakmadan~bakınca~bakarken~bakıp|٠|-madan means without.|‎-madan تعني «دون».
+q|"In order to learn Turkish"|«لكي يتعلم التركية»|Türkçe öğrenmek için~Türkçe öğrenince~Türkçe öğrenmeden~Türkçe öğrenirken|٠|-mek için gives the purpose.|‎-mek için تفيد الغاية.
+q|Which is passive?|أي جملة مبنية للمجهول؟|Kapı açıldı.~Kapıyı açtım.~Kapı açıyor.~Kapı açılacak mı?|٠|The passive -ıl with no doer: kapı aç-ıl-dı.|المجهول -ıl بلا فاعل: kapı aç-ıl-dı.
+q|Which is causative?|أي جملة تعدية؟|Saçımı kestirdim.~Saçımı kestim.~Saçım kesildi.~Saçımı keseceğim.|٠|kestirmek means to have something cut.|‎kestirmek تعني أن تحلق عند غيره.
+q|"He said that he came"|«قال إنه جاء»|Geldiğini söyledi.~Geldi söyledi.~Geliyorum söyledi.~Geldiğini dedi ki.|٠|Reported statement: -dığını söyledi.|الخبر المنقول: -dığını söyledi.
+q|"He asked when you would come"|«سأل متى ستأتي»|Ne zaman geleceğini sordu.~Ne zaman geleceksin sordu.~Ne zaman geldiğini sordu.~Ne zaman geliyorsun sordu.|٠|Reported question: -eceğini sordu.|السؤال المنقول: -eceğini sordu.
+q|Which is the comparative?|أي صيغة للمقارنة؟|daha büyük~en büyük~büyükçe~çok büyük|٠|daha marks the comparative.|‎daha تدل على المقارنة.
+q|Which is the superlative?|أي صيغة للتفضيل؟|en güzel~daha güzel~çok güzel~güzelce|٠|en marks the superlative.|‎en تدل على التفضيل.
+q|"Taller than you"|«أطول منك»|senden uzun~senin uzun~sen uzun~senden daha uzun|٠|The standard takes -dan, often with daha: senden daha uzun.|المقارَن به يأخذ -dan، وغالباً مع daha: senden daha uzun.
+q|"I am coming too"|«أنا أيضاً آتٍ»|Ben de geliyorum.~Ben geliyorum de.~Bende geliyorum.~Ben dahi geliyorum.|٠|de as "too" is a separate word.|‎de بمعنى «أيضاً» كلمة منفصلة.
+q|"Even a child knows"|«حتى الطفل يعرف»|Çocuk bile biliyor.~Çocuk de biliyor.~Çocuk sadece biliyor.~Çocuk ancak biliyor.|٠|bile means even.|‎bile تعني «حتى».
+q|"Only one"|«واحد فقط»|sadece bir~bir bile~bir de~bir ancak|٠|sadece means only.|‎sadece تعني «فقط».
+q|Which is formal?|أي صيغة رسمية؟|Bu form doldurulmalıdır.~Bu form doldur.~Bu formu doldur.~Form doldurmalı.|٠|-dir and the passive make the sentence formal.|‎-dir والمجهول يجعلان الجملة رسمية.
+q|"He must be asleep" (guess)|«لابد أنه نائم»|Uyumuş.~Uyudu.~Uyuyor.~Uyuyacak.|٠|-mış also expresses a guess about the present.|‎-mış تفيد أيضاً التخمين في الحاضر.
+q|Which word order emphasises "tea"?|أي ترتيب يوكد «الشاي»؟|Ben çay içiyorum.~Ben içiyorum çay.~Çay ben içiyorum.~İçiyorum ben çay.|٠|The word before the verb carries the emphasis.|الكلمة قبل الفعل تحمل التوكيد.
+q|"After eating"|«بعد الأكل»|Yemek yedikten sonra~Yemek yerken~Yemek yemeden~Yemek yiyince|٠|-dıkten sonra means after doing.|‎-dıkten sonra تعني «بعد أن يفعل».
+q|"While I was reading"|«بينما كنت أقرأ»|Okurken~Okuyunca~Okumadan~Okuyup|٠|-rken attaches to the aorist stem: oku-r-ken.|‎-rken تُلحق بجذر المضارع الاعتيادي: oku-r-ken.
 ''');
 
 /// Course 2, Turkish A2-B1.
