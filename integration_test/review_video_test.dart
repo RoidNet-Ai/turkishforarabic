@@ -4,6 +4,8 @@
 // is locked exactly as for a non-subscriber; the paywall plans come from the
 // offerings test hook with the real US prices, because a simulator build has
 // no StoreKit account to price them from.
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,7 +26,25 @@ Package _pkg(PackageType t, String id, double price, String ps) => Package(
 );
 
 void main() {
-  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  var shotN = 0;
+  var converted = false;
+  Future<void> shot(WidgetTester tester) async {
+    const dirPath = String.fromEnvironment(
+      'SHOT_DIR',
+      defaultValue: '/tmp/review_shots',
+    );
+    if (!converted) {
+      await binding.convertFlutterSurfaceToImage();
+      converted = true;
+    }
+    await tester.pump();
+    final bytes = await binding.takeScreenshot('s$shotN');
+    Directory(dirPath).createSync(recursive: true);
+    File(
+      '$dirPath/${(shotN++).toString().padLeft(2, '0')}.png',
+    ).writeAsBytesSync(bytes);
+  }
 
   testWidgets('app review flow recording', (tester) async {
     SharedPreferences.setMockInitialValues({'locale': 'en'});
@@ -67,18 +87,20 @@ void main() {
     // The workflow trims the recording to start here.
     // ignore: avoid_print
     print('REVIEW_VIDEO_START');
-    await pause(4);
+    await pause(2);
+    await shot(tester);
     await tapText(s.t('ob_skip'));
     
-    await pause(2);
+    await shot(tester);
 
     // Lessons: course packs and the free 35% split, first lesson opens.
     await tapText(s.t('sec1'));
     final firstTitle = a1.lessons.first.titleEn;
     await tester.dragUntilVisible(find.text(firstTitle), find.byType(ListView).first, const Offset(0, -300), maxIteration: 20);
     await pause(2);
+    await shot(tester);
     await tapText(firstTitle);
-    await pause(3);
+    await shot(tester);
 
     // First paid lesson: locked, dialog offers Pro or a rewarded ad.
     final free = Money.freeFor(a1.lessons.length);
@@ -87,7 +109,7 @@ void main() {
     await pause(2);
     await tapText(lockedTitle);
     
-    await pause(3);
+    await shot(tester);
 
     // Paywall: enable the offerings hook with the real US prices, tap Pro.
     final def = Offering('default', 'default', const <String, Object>{}, [
@@ -113,21 +135,22 @@ void main() {
     }
     await pause();
     
-    await pause(2);
+    await shot(tester);
     // Scroll the paywall so every plan and price is seen.
     await tester.drag(find.byType(ListView).last, const Offset(0, -500));
-    await pause(3);
+    await shot(tester);
     await tester.drag(find.byType(ListView).last, const Offset(0, 500));
-    await pause(2);
+    await pause(1);
 
     // Close: the one-time welcome offer (discounted yearly/lifetime) shows.
     if (find.byIcon(Icons.close_rounded).evaluate().isNotEmpty) {
       await tester.tap(find.byIcon(Icons.close_rounded), warnIfMissed: false);
     }
-    await pause(4);
-    
+    await pause(2);
+    await shot(tester);
     await tester.drag(find.byType(ListView).last, const Offset(0, -500));
-    await pause(3);
+    await pause(1);
+    await shot(tester);
     if (find.byIcon(Icons.close_rounded).evaluate().isNotEmpty) {
       await tester.tap(find.byIcon(Icons.close_rounded), warnIfMissed: false);
     }
@@ -146,21 +169,21 @@ void main() {
       maxIteration: 20,
     );
     await tapText(s.t('sec4'));
-    await pause(2);
+    await shot(tester);
     await tapText(s.t('sec5'));
-    await pause(2);
+    await shot(tester);
     await tapText(s.t('sec6'));
-    await pause(2);
+    await shot(tester);
     await tapText(s.t('sec2'));
-    await pause(2);
+    await shot(tester);
     await tapText(s.t('sec3'));
-    await pause(3);
+    await shot(tester);
 
     // Practice tab, then home again to end.
     await tapText(s.t('tab_practice'), last: true);
-    await pause(2);
+    await shot(tester);
     await tapText(s.t('tab_learn'), last: true);
-    await pause(4);
+    await shot(tester);
     // ignore: avoid_print
     print('REVIEW_VIDEO_END');
   });

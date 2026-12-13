@@ -34,68 +34,48 @@ jobs:
           # Pre-build so the recorded run launches quickly after recording
           # starts instead of spending minutes in Xcode.
           flutter build ios --simulator --debug
-      - name: Boot simulator and record the flow
+      - name: Capture flow screenshots and compose video
         run: |
           set -e
           PHONE=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
           echo "phone=$PHONE"
           xcrun simctl boot "$PHONE" || true
-          # Wait until fully booted: recording a boot logo is useless.
           xcrun simctl bootstatus "$PHONE" -b
-          sleep 5
-          mkdir -p /tmp/review_video
-          # Record the whole run; the python driver notes when the app's
-          # first frame is on screen so the head can be trimmed off.
-          xcrun simctl io "$PHONE" recordVideo --codec=h264 /tmp/review_video/raw.mov &
-          REC_PID=$!
-          sleep 2
-          START=$(date +%s)
+          mkdir -p /tmp/review_shots /tmp/review_video
           set +e
-          python3 - "$PHONE" "$START" <<'PY'
-          import os, signal, subprocess, sys, threading, time
-          phone, start = sys.argv[1], float(sys.argv[2])
-          proc = subprocess.Popen(
-              ["flutter", "test", "integration_test/review_video_test.dart",
-               "-d", phone],
-              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-              start_new_session=True)
-          offset = None
-          timer = threading.Timer(420, lambda: os.killpg(proc.pid, signal.SIGKILL))
-          timer.start()
-          for line in proc.stdout:
-              print(line, end="", flush=True)
-              if "REVIEW_VIDEO_START" in line and offset is None:
-                  offset = max(0.0, time.time() - start - 1.0)
-          rc = proc.wait()
-          timer.cancel()
-          with open("/tmp/review_video/offset.txt", "w") as f:
-              f.write(str(offset if offset is not None else 0))
-          print(f"driver rc={rc} offset={offset}")
-          sys.exit(rc)
-          PY
+          perl -e 'alarm 600; exec @ARGV' flutter test integration_test/review_video_test.dart -d "$PHONE" --dart-define=SHOT_DIR=/tmp/review_shots
           RC=$?
           set -e
-          sleep 2
-          kill -INT $REC_PID || true
-          wait $REC_PID || true
-          ls -la /tmp/review_video/
-          if [ "$RC" -ne 0 ]; then echo "::warning::flow driver rc=$RC; keeping the recording anyway"; fi
-          # Test prints are buffered until the test ends, so the start
-          # marker cannot time the trim; the flow is a fixed ~110s, so keep
-          # the last 150s (springboard, launch, then the whole flow).
-          # Trim to the app launch: first big scene change (springboard ->
-          # app) minus a second, so the video starts opening the app.
-          SCENES=$(ffmpeg -i /tmp/review_video/raw.mov -vf "select='gt(scene,0.35)',metadata=print" -f null - 2>&1 | grep -oE 'pts_time:[0-9.]+' | cut -d: -f2 | head -5)
-          echo "scene changes: $SCENES"
-          START_AT=$(echo "$SCENES" | awk '$1 > 3 {print ($1 > 1 ? $1 - 1 : 0); exit}')
-          START_AT=${START_AT:-0}
-          echo "trim start ${START_AT}s"
-          ffmpeg -y -ss "$START_AT" -i /tmp/review_video/raw.mov \
-            -vf scale=720:-2 -c:v h264_videotoolbox -b:v 4M -pix_fmt yuv420p -r 30 -movflags +faststart \
-            /tmp/review_video/turkishforarabic-review-flow.mp4
-          ffprobe -v error -show_entries format=duration,size \
-            -of default=noprint_wrappers=1 \
-            /tmp/review_video/turkishforarabic-review-flow.mp4
+          echo "driver rc=$RC"
+          ls -la /tmp/review_shots/
+          COUNT=$(ls /tmp/review_shots/*.png | wc -l | tr -d ' ')
+          echo "shots=$COUNT"
+          if [ "$COUNT" -lt 10 ]; then echo "::error::only $COUNT shots captured"; exit 1; fi
+          python3 - <<'PY'
+          import glob, subprocess
+          shots = sorted(glob.glob('/tmp/review_shots/*.png'))
+          dur, fade = 3.0, 0.5
+          inputs = []
+          for s in shots:
+              inputs += ['-loop', '1', '-t', str(dur), '-i', s]
+          filters = []
+          for i in range(len(shots)):
+              filters.append(f'[{i}:v]scale=720:1564,setsar=1,fps=30[v{i}]')
+          prev = 'v0'
+          for i in range(1, len(shots)):
+              offset = i * (dur - fade)
+              out = f'x{i}'
+              filters.append(f'[{prev}][v{i}]xfade=transition=fade:duration={fade}:offset={offset}[{out}]')
+              prev = out
+          cmd = ['ffmpeg', '-y', *inputs, '-filter_complex', ';'.join(filters),
+                 '-map', f'[{prev}]', '-c:v', 'libx264', '-preset', 'medium',
+                 '-crf', '20', '-pix_fmt', 'yuv420p', '-r', '30',
+                 '-movflags', '+faststart',
+                 '/tmp/review_video/turkishforarabic-review-flow.mp4']
+          print(' '.join(cmd))
+          subprocess.run(cmd, check=True)
+          PY
+          ffprobe -v error -show_entries format=duration,size -of default=noprint_wrappers=1 /tmp/review_video/turkishforarabic-review-flow.mp4
           xcrun simctl shutdown "$PHONE" || true
       - uses: actions/upload-artifact@v4
         if: always()
@@ -115,4 +95,4 @@ jobs:
           pip3 install --quiet --break-system-packages telethon || pip3 install --quiet telethon
           python3 .github/scripts/send_to_telegram.py \
             /tmp/review_video/turkishforarabic-review-flow.mp4 \
-            "🎬✅ turkishforarabic App Review screen recording — CORRECTED REPLACEMENT, ignore earlier videos (Guideline 2.1) — attach this one in Resolution Center"
+            "🎬✅ turkishforarabic App Review video — FINAL REPLACEMENT (ignore all earlier: 150s boot logo, 117.9s springboard/dialog, 420.2s springboard). Clean short cut, starts in the app. Attach this one in Resolution Center"
