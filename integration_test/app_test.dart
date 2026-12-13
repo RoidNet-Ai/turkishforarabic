@@ -5,6 +5,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import 'device_wait.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -59,7 +61,9 @@ void main() {
     expect(find.text(s.t('ob_skip')), findsOneWidget);
     await shot(tester, '01_onboarding');
     await tester.tap(find.text(s.t('ob_skip')));
-    await tester.pumpAndSettle();
+    // Skip writes the onboarding flag through the store before home mounts, so
+    // a settle can land before the screen it was waiting for.
+    await until(tester, find.byType(HomePage));
     expect(find.byType(HomePage), findsOneWidget);
     expect(find.text(s.t('tab_learn')), findsWidgets);
     await shot(tester, '02_home');
