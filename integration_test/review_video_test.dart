@@ -117,7 +117,7 @@ void main() {
 
     // Dialogues, phrases, words (flashcards), reading, listening.
     await tester.dragUntilVisible(
-      find.text(s.t('sec4')).first,
+      find.text(s.t('sec4')),
       find.byType(ListView).first,
       const Offset(0, 400),
     );
