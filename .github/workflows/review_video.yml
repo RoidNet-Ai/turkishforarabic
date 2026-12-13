@@ -83,7 +83,14 @@ jobs:
           # Test prints are buffered until the test ends, so the start
           # marker cannot time the trim; the flow is a fixed ~110s, so keep
           # the last 150s (springboard, launch, then the whole flow).
-          ffmpeg -y -sseof -150 -i /tmp/review_video/raw.mov \
+          # Trim to the app launch: first big scene change (springboard ->
+          # app) minus a second, so the video starts opening the app.
+          SCENES=$(ffmpeg -i /tmp/review_video/raw.mov -vf "select='gt(scene,0.35)',metadata=print" -f null - 2>&1 | grep -oE 'pts_time:[0-9.]+' | cut -d: -f2 | head -5)
+          echo "scene changes: $SCENES"
+          START_AT=$(echo "$SCENES" | awk '$1 > 3 {print ($1 > 1 ? $1 - 1 : 0); exit}')
+          START_AT=${START_AT:-0}
+          echo "trim start ${START_AT}s"
+          ffmpeg -y -ss "$START_AT" -i /tmp/review_video/raw.mov \
             -vf scale=720:-2 -c:v h264_videotoolbox -b:v 4M -pix_fmt yuv420p -r 30 -movflags +faststart \
             /tmp/review_video/turkishforarabic-review-flow.mp4
           ffprobe -v error -show_entries format=duration,size \
@@ -108,4 +115,4 @@ jobs:
           pip3 install --quiet --break-system-packages telethon || pip3 install --quiet telethon
           python3 .github/scripts/send_to_telegram.py \
             /tmp/review_video/turkishforarabic-review-flow.mp4 \
-            "🎬 turkishforarabic App Review screen recording (Guideline 2.1) — attach in Resolution Center"
+            "🎬✅ turkishforarabic App Review screen recording — CORRECTED REPLACEMENT, ignore earlier videos (Guideline 2.1) — attach this one in Resolution Center"
