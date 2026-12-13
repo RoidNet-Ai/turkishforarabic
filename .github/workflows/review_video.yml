@@ -10,7 +10,7 @@ on:
     inputs:
       send_telegram:
         description: '1 also sends the video to Telegram'
-        default: '1'
+        default: '0'
 
 permissions:
   contents: read
