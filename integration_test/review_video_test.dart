@@ -1,0 +1,139 @@
+// App Review screen recording driver (Guideline 2.1 information request).
+// Walks the typical user flow at a natural pace while the workflow records
+// the iOS simulator screen with simctl. Billing/ads stay off so paid content
+// is locked exactly as for a non-subscriber; the paywall plans come from the
+// offerings test hook with the real US prices, because a simulator build has
+// no StoreKit account to price them from.
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:purchases_flutter/purchases_flutter.dart' hide Store;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:turkishforarabic/core/data.dart';
+import 'package:turkishforarabic/core/money.dart';
+import 'package:turkishforarabic/core/store.dart';
+import 'package:turkishforarabic/core/strings.dart';
+import 'package:turkishforarabic/core/tts.dart';
+import 'package:turkishforarabic/main.dart';
+
+Package _pkg(PackageType t, String id, double price, String ps) => Package(
+  id,
+  t,
+  StoreProduct(id, 'Pro', 'Pro', price, ps, 'USD'),
+  PresentedOfferingContext('default', null, null),
+);
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  testWidgets('app review flow recording', (tester) async {
+    SharedPreferences.setMockInitialValues({'locale': 'en'});
+    Tts.disabled = true;
+    Money.disabled = true; // no welcome paywall, paid stays locked
+    Money.debugUnlocked = false;
+    final store = await Store.open();
+    final s = S('en');
+
+    Future<void> pause([int seconds = 3]) async {
+      await tester.pumpAndSettle();
+      await Future<void>.delayed(Duration(seconds: seconds));
+      await tester.pump();
+    }
+
+    Future<void> tapText(String text, {bool last = false}) async {
+      final f = find.text(text);
+      await tester.ensureVisible(last ? f.last : f.first);
+      await tester.pumpAndSettle();
+      await tester.tap(last ? f.last : f.first);
+      await pause();
+    }
+
+    // Launch: onboarding, then Skip to the home screen.
+    await tester.pumpWidget(TurkishForArabic(store: store));
+    await tester.pumpAndSettle();
+    expect(find.text(s.t('ob_skip')), findsOneWidget);
+    // The workflow trims the recording to start here.
+    // ignore: avoid_print
+    print('REVIEW_VIDEO_START');
+    await pause(4);
+    await tapText(s.t('ob_skip'));
+    expect(find.text(s.t('hero_continue')), findsWidgets);
+    await pause(2);
+
+    // Lessons: course packs and the free 35% split, first lesson opens.
+    await tapText(s.t('sec1'));
+    final firstTitle = a1.lessons.first.titleEn;
+    await tester.scrollUntilVisible(find.text(firstTitle), 200);
+    await pause(2);
+    await tapText(firstTitle);
+    await pause(3);
+
+    // First paid lesson: locked, dialog offers Pro or a rewarded ad.
+    final free = Money.freeFor(a1.lessons.length);
+    final lockedTitle = '${free + 1}. ${a1.lessons[free].titleEn}';
+    await tester.scrollUntilVisible(find.text(lockedTitle), 300);
+    await pause(2);
+    await tapText(lockedTitle);
+    expect(find.byType(AlertDialog), findsOneWidget);
+    await pause(3);
+
+    // Paywall: enable the offerings hook with the real US prices, tap Pro.
+    final def = Offering('default', 'default', const <String, Object>{}, [
+      _pkg(PackageType.weekly, 'pro_weekly', 1.99, r'$1.99'),
+      _pkg(PackageType.monthly, 'pro_monthly', 4.99, r'$4.99'),
+      _pkg(PackageType.annual, 'pro_yearly', 34.99, r'$34.99'),
+      _pkg(PackageType.lifetime, 'pro_lifetime', 69.99, r'$69.99'),
+    ]);
+    final disc = Offering('discount', 'discount', const <String, Object>{}, [
+      _pkg(PackageType.annual, 'pro_yrdisc', 22.99, r'$22.99'),
+      _pkg(PackageType.lifetime, 'pro_lifetime_discount', 44.99, r'$44.99'),
+    ]);
+    Money.disabled = false;
+    Money.debugAvailable = true;
+    Money.offeringsOverride = () async =>
+        Offerings({'default': def, 'discount': disc}, current: def);
+    await tapText(s.t('pro'));
+    expect(find.text(r'$34.99'), findsWidgets);
+    await pause(2);
+    // Scroll the paywall so every plan and price is seen.
+    await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+    await pause(3);
+    await tester.drag(find.byType(ListView).last, const Offset(0, 500));
+    await pause(2);
+
+    // Close: the one-time welcome offer (discounted yearly/lifetime) shows.
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await pause(4);
+    expect(find.text(r'$22.99'), findsWidgets);
+    await tester.drag(find.byType(ListView).last, const Offset(0, -500));
+    await pause(3);
+    await tester.tap(find.byIcon(Icons.close_rounded));
+    await pause(3);
+
+    // Back to locked state for the feature tour.
+    Money.disabled = true;
+    Money.debugAvailable = null;
+    Money.offeringsOverride = null;
+
+    // Dialogues, phrases, words (flashcards), reading, listening.
+    await tester.scrollUntilVisible(find.text(s.t('sec4')).first, -300);
+    await tapText(s.t('sec4'));
+    await pause(2);
+    await tapText(s.t('sec5'));
+    await pause(2);
+    await tapText(s.t('sec6'));
+    await pause(2);
+    await tapText(s.t('sec2'));
+    await pause(2);
+    await tapText(s.t('sec3'));
+    await pause(3);
+
+    // Practice tab, then home again to end.
+    await tapText(s.t('tab_practice'), last: true);
+    await pause(2);
+    await tapText(s.t('tab_learn'), last: true);
+    await pause(4);
+    // ignore: avoid_print
+    print('REVIEW_VIDEO_END');
+  });
+}
