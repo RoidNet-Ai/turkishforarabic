@@ -116,7 +116,11 @@ void main() {
     Money.offeringsOverride = null;
 
     // Dialogues, phrases, words (flashcards), reading, listening.
-    await tester.scrollUntilVisible(find.text(s.t('sec4')).first, -300);
+    await tester.dragUntilVisible(
+      find.text(s.t('sec4')).first,
+      find.byType(ListView).first,
+      const Offset(0, 400),
+    );
     await tapText(s.t('sec4'));
     await pause(2);
     await tapText(s.t('sec5'));

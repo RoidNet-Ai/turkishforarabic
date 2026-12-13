@@ -31,6 +31,9 @@ jobs:
           flutter pub add 'dev:integration_test:{"sdk":"flutter"}' || true
           flutter pub get
           which ffmpeg || brew install ffmpeg
+          # Pre-build so the recorded run launches quickly after recording
+          # starts instead of spending minutes in Xcode.
+          flutter build ios --simulator --debug
       - name: Boot simulator and record the flow
         run: |
           set -e
@@ -71,9 +74,10 @@ jobs:
           wait $REC_PID || true
           ls -la /tmp/review_video/
           if [ "$RC" -ne 0 ]; then echo "::error::flow driver failed rc=$RC"; exit $RC; fi
-          OFFSET=$(cat /tmp/review_video/offset.txt)
-          echo "trim offset ${OFFSET}s"
-          ffmpeg -y -ss "$OFFSET" -i /tmp/review_video/raw.mov \
+          # Test prints are buffered until the test ends, so the start
+          # marker cannot time the trim; the flow is a fixed ~110s, so keep
+          # the last 150s (springboard, launch, then the whole flow).
+          ffmpeg -y -sseof -150 -i /tmp/review_video/raw.mov \
             -c:v libx264 -pix_fmt yuv420p -r 30 -movflags +faststart \
             /tmp/review_video/turkishforarabic-review-flow.mp4
           ffprobe -v error -show_entries format=duration,size \
