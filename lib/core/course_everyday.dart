@@ -6,7 +6,7 @@ import 'model.dart';
 final everydayLessons = parseLessons('''
 === lesson
 title|Small talk with a neighbour|حديث مع الجار
-unit|٩|في الحي|Around the neighbourhood
+unit|9|في الحي|Around the neighbourhood
 en|Turkish small talk starts with a state, not a question: "Hoş geldiniz", "Kolay gelsin" (easy work to you), "Afiyet olsun" (enjoy your meal).
 en|The usual exchange is short: Nasılsınız? İyiyim, siz nasılsınız? Then a wish: İyi günler, görüşürüz.
 en|Say the neighbour's name with Bey (Mr) or Hanım (Mrs): Ahmet Bey, Ayşe Hanım. This is polite without being formal.
@@ -24,7 +24,7 @@ ex|İyi günler, görüşürüz.|طاب يومك، نتلاقى.|Good day, see y
 tip|Kolay gelsin is said to anyone working, from a shopkeeper to a colleague. It costs nothing and opens every door.|‎Kolay gelsin تُقال لكل من يعمل، من البائع إلى الزميل. لا تكلف شيئاً وتفتح كل الأبواب.
 === lesson
 title|At the market: prices and bargaining|في السوق: الأسعار والمساومة
-unit|٩|في الحي|Around the neighbourhood
+unit|9|في الحي|Around the neighbourhood
 en|Ask the price with Ne kadar? or Kaç lira? The answer is a number plus lira, and the noun stays singular: iki kilo domates.
 en|Bargaining is normal in a bazaar, not in a supermarket: Biraz indirim yapar mısınız? (Can you give a small discount?)
 en|Useful answers: çok pahalı (too expensive), tamam (fine), olur (that works), son fiyat ne? (what is your last price?).
@@ -42,7 +42,7 @@ ex|İki kilo lütfen, taze olsun.|كيلوان من فضلك، وليكن طاز
 tip|Say the number, then the unit: iki kilo, yarım kilo, bir demet (a bunch).|قل العدد ثم الوحدة: iki kilo، yarım kilo، bir demet (حزمة).
 === lesson
 title|Taxi and directions|التاكسي والاتجاهات
-unit|٩|في الحي|Around the neighbourhood
+unit|9|في الحي|Around the neighbourhood
 en|Tell the driver the place with the dative: Havalimanına lütfen (to the airport, please). Add the street: Atatürk Caddesi'ne.
 en|Directions: düz git (go straight), sağa dön (turn right), sola dön (turn left), burada dur (stop here), geri dön (turn back).
 en|Ask about the fare and the meter: Ne kadar tutar? (how much will it be?), taksimetre açık mı? (is the meter on?)
@@ -60,7 +60,7 @@ ex|Sola dönün, sonra düz gidin.|انعطفوا يساراً ثم امشوا �
 tip|The dative -e/-a on the place name is what makes it a destination: havalimanı-na, otogar-a.|حالة الاتجاه -e/-a على اسم المكان هي ما يجعله وجهة: havalimanı-na، otogar-a.
 === lesson
 title|Restaurant and café|المطعم والمقهى
-unit|٩|في الحي|Around the neighbourhood
+unit|9|في الحي|Around the neighbourhood
 en|Order with the object plus lütfen: Bir çorba lütfen. Or ask: Menüyü görebilir miyim? (May I see the menu?)
 en|Say how you want it: az pişmiş (rare), iyi pişmiş (well done), acısız (not spicy), şekersiz (without sugar), sade (plain).
 en|To finish: Hesabı alabilir miyim? (May I have the bill?) A tip is called bahşiş and is optional.
@@ -78,7 +78,7 @@ ex|Çok lezzetliydi, teşekkürler.|كان لذيذاً جداً، شكراً.|I
 tip|In a café you pay at the counter (kasada) more often than at the table.|في المقهى تدفع عند الصندوق (kasada) أكثر من الطاولة.
 === lesson
 title|Pharmacy and symptoms|الصيدلية والأعراض
-unit|١٠|الأوراق والمواعيد|Paperwork and appointments
+unit|10|الأوراق والمواعيد|Paperwork and appointments
 en|Say the symptom with a possessive ending: başım ağrıyor (my head hurts), karnım ağrıyor, ateşim var (I have a fever), öksürüyorum (I am coughing).
 en|Ask for medicine: Ağrı kesici var mı? (Do you have a painkiller?) Reçetesiz alabilir miyim? (Can I get it without a prescription?)
 en|Dosage: günde iki kere (twice a day), yemekten sonra (after food), tok karnına (on a full stomach).
@@ -96,7 +96,7 @@ ex|Günde iki kere, yemekten sonra.|مرتين يومياً، بعد الطعا�
 tip|Başım ağrıyor is "my head hurts", not "I have a headache". The body part carries the possessive.|‎Başım ağrıyor تعني «رأسي يؤلمني» لا «عندي صداع». عضو الجسم يحمل لاحقة الملكية.
 === lesson
 title|Renting a flat|استئجار شقة
-unit|١٠|الأوراق والمواعيد|Paperwork and appointments
+unit|10|الأوراق والمواعيد|Paperwork and appointments
 en|Words you will hear: kira (rent), depozito (deposit), aidat (building fee), eşyalı (furnished), boş (empty), kontrat (contract).
 en|Ask: Aylık kira ne kadar? Faturalar dahil mi? Kaç aylık depozito? Ne zaman taşınabilirim?
 en|The contract is imzalamak (to sign): Kontratı imzalayabiliriz (we can sign the contract).
@@ -114,7 +114,7 @@ ex|Kontratı yarın imzalayabiliriz.|يمكننا توقيع العقد غداً
 tip|Aidat is the monthly building fee and is separate from rent. Ask about it before you agree.|‎Aidat هي رسوم العمارة الشهرية وهي منفصلة عن الإيجار. اسأل عنها قبل الموافقة.
 === lesson
 title|Bank and paperwork|البنك والأوراق
-unit|١٠|الأوراق والمواعيد|Paperwork and appointments
+unit|10|الأوراق والمواعيد|Paperwork and appointments
 en|At the bank: hesap açmak (to open an account), para yatırmak (to deposit), para çekmek (to withdraw), havale (transfer).
 en|Ask: Hesap açmak istiyorum. Hangi belgeler gerekiyor? (Which documents are needed?)
 en|At the post office (PTT): kargo göndermek (to send a parcel), pul (stamp), adres (address).
@@ -132,7 +132,7 @@ ex|Bu adrese kargo göndereceğim.|سأرسل طرداً إلى هذا العن�
 tip|Belge is the general word for a document; kimlik is your ID card.|‎Belge كلمة عامة للمستند، وkimlik بطاقة هويتك.
 === lesson
 title|Phone calls and appointments|المكالمات والمواعيد
-unit|١١|السفر والطوارئ|Travel and emergencies
+unit|11|السفر والطوارئ|Travel and emergencies
 en|A call starts with Alo. Say who you are with Ben ... and ask for someone: Ayşe Hanım orada mı?
 en|If the line is busy: meşgul. If nobody answers: cevap vermiyor. Leave a message: mesaj bırakabilir miyim?
 en|Make an appointment: Randevu almak istiyorum. Yarın saat üç uygun mu? (Is three tomorrow suitable?)
@@ -150,7 +150,7 @@ ex|Mesaj bırakabilir miyim?|هل يمكنني ترك رسالة؟|May I leave a
 tip|Randevu is used for a doctor, a hairdresser and a meeting, but not for a restaurant table, which is rezervasyon.|‎Randevu تُستخدم للطبيب والحلاق والاجتماع، لا لطاولة مطعم، فذلك rezervasyon.
 === lesson
 title|Airport and passport control|المطار والجوازات
-unit|١١|السفر والطوارئ|Travel and emergencies
+unit|11|السفر والطوارئ|Travel and emergencies
 en|At the airport: uçuş (flight), kalkış (departure), iniş (landing), biniş kartı (boarding pass), bagaj (luggage).
 en|Questions you will hear: Pasaportunuz var mı? Ne kadar kalacaksınız? (How long will you stay?) Seyahat amacınız ne? (Purpose of travel?)
 en|Answers: Turist olarak geliyorum. Bir hafta kalacağım. Otelde kalıyorum.
@@ -168,15 +168,15 @@ ex|Bagajım nerede?|أين أمتعتي؟|Where is my luggage?
 tip|Answer the officer briefly and exactly. Short answers are polite here.|أجب الموظف باختصار ودقة. الإجابات القصيرة مؤدبة هنا.
 === lesson
 title|Emergencies and asking for help|الطوارئ وطلب المساعدة
-unit|١١|السفر والطوارئ|Travel and emergencies
+unit|11|السفر والطوارئ|Travel and emergencies
 en|The emergency numbers are 112 for an ambulance and 155 for the police.
 en|Shout for help with İmdat! or Yardım edin! (Help me!) Say what happened: Arabam bozuldu (my car broke down), Yangın var (there is a fire).
 en|Ask for a doctor or an ambulance: Doktor çağırın! Ambulans çağırın! Then say where you are: ... Caddesi'ndeyim.
 ar|أرقام الطوارئ ١١٢ للإسعاف و١٥٥ للشرطة.
 ar|اطلب المساعدة بـİmdat! أو Yardım edin! وقل ما حدث: Arabam bozuldu (تعطلت سيارتي)، Yangın var (هناك حريق).
 ar|اطلب طبيباً أو إسعافاً: Doktor çağırın! Ambulans çağırın! ثم قل مكانك: ... Caddesi'ndeyim.
-tb|١١٢|ambulance|الإسعاف
-tb|١٥٥|police|الشرطة
+tb|112|ambulance|الإسعاف
+tb|155|police|الشرطة
 tb|yardım|help|مساعدة
 tb|kaza|accident|حادث
 ex|Yardım edin lütfen!|ساعدوني من فضلكم!|Help me please!
@@ -750,19 +750,19 @@ final everydayQuiz = <Gq>[
   ),
   Gq(
     'How do you say 30?',
-    'كيف تقول ٣٠؟',
+    'كيف تقول 30؟',
     ['yirmi', 'otuz', 'kırk', 'on'],
     1,
     'otuz is 30.',
-    'otuz تعني ٣٠.',
+    'otuz تعني 30.',
   ),
   Gq(
     'How do you say 70?',
-    'كيف تقول ٧٠؟',
+    'كيف تقول 70؟',
     ['doksan', 'yetmiş', 'altmış', 'seksen'],
     1,
     'yetmiş is 70.',
-    'yetmiş تعني ٧٠.',
+    'yetmiş تعني 70.',
   ),
   Gq(
     'Saat üç__ (at three)',
@@ -1132,31 +1132,31 @@ final everydayQuiz = <Gq>[
     'her zaman تعني دائماً.',
   ),
   ...parseQuiz('''
-q|What do you say to someone who is working?|ماذا تقول لمن يعمل؟|Kolay gelsin~Afiyet olsun~Geçmiş olsun~İyi geceler|٠|Kolay gelsin wishes them an easy job.|‎Kolay gelsin تتمنى له عملاً سهلاً.
-q|What do you say to someone who is eating?|ماذا تقول لمن يأكل؟|Afiyet olsun~Kolay gelsin~Geçmiş olsun~Hoş geldiniz|٠|Afiyet olsun is said before or during a meal.|‎Afiyet olsun تُقال قبل الطعام أو أثنائه.
-q|What do you say to someone who is sick?|ماذا تقول لمن هو مريض؟|Geçmiş olsun~Kolay gelsin~Afiyet olsun~İyi yolculuklar|٠|Geçmiş olsun means get well soon.|‎Geçmiş olsun تعني شفاك الله.
-q|How do you address a man politely?|كيف تنادي رجلاً بأدب؟|Ahmet Bey~Ahmet Hanım~Ahmet amca~Ahmet sen|٠|Bey follows a man's name.|‎Bey تتبع اسم الرجل.
-q|How do you address a woman politely?|كيف تنادي امرأة بأدب؟|Ayşe Hanım~Ayşe Bey~Ayşe teyze~Ayşe sen|٠|Hanım follows a woman's name.|‎Hanım تتبع اسم المرأة.
-q|"How much is this?" at the market|«بكم هذا؟» في السوق|Bu ne kadar?~Bu kim?~Bu nerede?~Bu kaç kişi?|٠|ne kadar asks the price.|‎ne kadar تسأل عن السعر.
-q|Ask for a small discount|اطلب خصماً صغيراً|Biraz indirim yapar mısınız?~Biraz daha alır mısınız?~Biraz bekler misiniz?~Biraz indirim var mı siz?|٠|indirim yapmak is to give a discount.|‎indirim yapmak أن يعطي خصماً.
-q|"Two kilos of tomatoes"|«كيلوان من الطماطم»|İki kilo domates~İki kilo domatesler~İki kilolar domates~İki domates kilo|٠|The noun stays singular after a number.|الاسم يبقى مفرداً بعد العدد.
-q|Tell the driver "to the airport"|قل للسائق «إلى المطار»|Havalimanına~Havalimanında~Havalimanından~Havalimanı|٠|The goal takes the dative: havalimanı-na.|الغاية تأخذ حالة الاتجاه: havalimanı-na.
-q|"Turn right"|«انعطف يميناً»|Sağa dönün~Sağda dönün~Sağdan dönün~Sağ dönün|٠|Direction of movement takes the dative: sağ-a.|اتجاه الحركة يأخذ حالة الاتجاه: sağ-a.
-q|"Stop here, please"|«توقف هنا من فضلك»|Burada durun lütfen~Buraya durun lütfen~Buradan durun lütfen~Dur burada lütfen|٠|The place takes the locative: burada.|المكان يأخذ لاحقة المكان: burada.
-q|"How much will it cost?" in a taxi|«كم ستكلف؟» في التاكسي|Ne kadar tutar?~Ne kadar var?~Kaç tane?~Ne zaman?|٠|tutmak is used for a price or a total.|‎tutmak تُستعمل للسعر أو المجموع.
-q|"May I see the menu?"|«هل يمكنني رؤية القائمة؟»|Menüyü görebilir miyim?~Menüyü görüyor muyum?~Menü görebilir miyim?~Menüyü gördüm mü?|٠|Definite object with -yü plus -abilir miyim.|مفعول معرف بـ-yü مع -abilir miyim.
-q|"Not spicy, please"|«غير حار من فضلك»|Acısız lütfen~Acı lütfen~Acılı olsun~Çok acı lütfen|٠|-sız means without: acı-sız.|‎-sız تعني «بدون»: acı-sız.
-q|"May I have the bill?"|«هل يمكنني الحصول على الحساب؟»|Hesabı alabilir miyim?~Hesap alabilir miyim?~Hesabı alıyorum mu?~Hesabı veriyor muyum?|٠|The definite object takes -ı: hesab-ı.|المفعول المعرّف يأخذ -ı: hesab-ı.
-q|"My head hurts"|«رأسي يؤلمني»|Başım ağrıyor~Baş ağrıyorum~Başım ağrı~Başım ağrıyorsun|٠|The body part takes the possessive: baş-ım.|عضو الجسم يأخذ لاحقة الملكية: baş-ım.
-q|"Do you have a painkiller?"|«هل يوجد مسكّن؟»|Ağrı kesici var mı?~Ağrı kesici yok mu?~Ağrı kesici nerede?~Ağrı kesici kim?|٠|var mı asks whether something exists.|‎var mı تسأل عن وجود شيء.
-q|"Twice a day"|«مرتين يومياً»|Günde iki kere~Gün iki kere~Günde iki kere var~İki günde kere|٠|günde means "in a day".|‎günde تعني «في اليوم».
-q|"Is the flat furnished?"|«هل الشقة مفروشة؟»|Daire eşyalı mı?~Daire eşya mı?~Daire eşyalar mı?~Dairede eşya var mı?|٠|eşyalı is the adjective furnished.|‎eşyalı صفة تعني مفروشة.
-q|"Are the bills included?"|«هل الفواتير مشمولة؟»|Faturalar dahil mi?~Faturalar var mı?~Fatura dahil mi var?~Faturalar ne kadar?|٠|dahil means included.|‎dahil تعني مشمول.
-q|"I want to open an account"|«أريد فتح حساب»|Hesap açmak istiyorum~Hesap açıyorum istiyorum~Hesabı açmak istiyorum~Hesap açmak istiyor|٠|The infinitive comes before istiyorum.|المصدر يأتي قبل istiyorum.
-q|"I would like an appointment"|«أريد أخذ موعد»|Randevu almak istiyorum~Randevu alıyorum istiyorum~Randevuyu almak istiyor~Randevu istiyorum almak|٠|randevu almak is the fixed phrase.|‎randevu almak عبارة ثابتة.
-q|At passport control: "I will stay one week"|في الجوازات: «سأبقى أسبوعاً»|Bir hafta kalacağım~Bir hafta kalıyorum~Bir hafta kaldım~Bir hafta kalırım|٠|The future -acak for a plan.|المستقبل -acak للخطة.
-q|Emergency: "Call an ambulance!"|طوارئ: «اتصلوا بالإسعاف!»|Ambulans çağırın!~Ambulans çağır!~Ambulans geliyor!~Ambulans nerede?|٠|The plural imperative is polite and urgent: çağır-ın.|الأمر بالجمع مؤدب وملح: çağır-ın.
-q|"Help me, please!"|«ساعدوني من فضلكم!»|Yardım edin lütfen!~Yardım ederim lütfen!~Yardım ediyorum lütfen!~Yardım et lütfen siz!|٠|yardım etmek, imperative plural: yardım edin.|‎yardım etmek، والأمر بالجمع: yardım edin.
+q|What do you say to someone who is working?|ماذا تقول لمن يعمل؟|Kolay gelsin~Afiyet olsun~Geçmiş olsun~İyi geceler|0|Kolay gelsin wishes them an easy job.|‎Kolay gelsin تتمنى له عملاً سهلاً.
+q|What do you say to someone who is eating?|ماذا تقول لمن يأكل؟|Afiyet olsun~Kolay gelsin~Geçmiş olsun~Hoş geldiniz|0|Afiyet olsun is said before or during a meal.|‎Afiyet olsun تُقال قبل الطعام أو أثنائه.
+q|What do you say to someone who is sick?|ماذا تقول لمن هو مريض؟|Geçmiş olsun~Kolay gelsin~Afiyet olsun~İyi yolculuklar|0|Geçmiş olsun means get well soon.|‎Geçmiş olsun تعني شفاك الله.
+q|How do you address a man politely?|كيف تنادي رجلاً بأدب؟|Ahmet Bey~Ahmet Hanım~Ahmet amca~Ahmet sen|0|Bey follows a man's name.|‎Bey تتبع اسم الرجل.
+q|How do you address a woman politely?|كيف تنادي امرأة بأدب؟|Ayşe Hanım~Ayşe Bey~Ayşe teyze~Ayşe sen|0|Hanım follows a woman's name.|‎Hanım تتبع اسم المرأة.
+q|"How much is this?" at the market|«بكم هذا؟» في السوق|Bu ne kadar?~Bu kim?~Bu nerede?~Bu kaç kişi?|0|ne kadar asks the price.|‎ne kadar تسأل عن السعر.
+q|Ask for a small discount|اطلب خصماً صغيراً|Biraz indirim yapar mısınız?~Biraz daha alır mısınız?~Biraz bekler misiniz?~Biraz indirim var mı siz?|0|indirim yapmak is to give a discount.|‎indirim yapmak أن يعطي خصماً.
+q|"Two kilos of tomatoes"|«كيلوان من الطماطم»|İki kilo domates~İki kilo domatesler~İki kilolar domates~İki domates kilo|0|The noun stays singular after a number.|الاسم يبقى مفرداً بعد العدد.
+q|Tell the driver "to the airport"|قل للسائق «إلى المطار»|Havalimanına~Havalimanında~Havalimanından~Havalimanı|0|The goal takes the dative: havalimanı-na.|الغاية تأخذ حالة الاتجاه: havalimanı-na.
+q|"Turn right"|«انعطف يميناً»|Sağa dönün~Sağda dönün~Sağdan dönün~Sağ dönün|0|Direction of movement takes the dative: sağ-a.|اتجاه الحركة يأخذ حالة الاتجاه: sağ-a.
+q|"Stop here, please"|«توقف هنا من فضلك»|Burada durun lütfen~Buraya durun lütfen~Buradan durun lütfen~Dur burada lütfen|0|The place takes the locative: burada.|المكان يأخذ لاحقة المكان: burada.
+q|"How much will it cost?" in a taxi|«كم ستكلف؟» في التاكسي|Ne kadar tutar?~Ne kadar var?~Kaç tane?~Ne zaman?|0|tutmak is used for a price or a total.|‎tutmak تُستعمل للسعر أو المجموع.
+q|"May I see the menu?"|«هل يمكنني رؤية القائمة؟»|Menüyü görebilir miyim?~Menüyü görüyor muyum?~Menü görebilir miyim?~Menüyü gördüm mü?|0|Definite object with -yü plus -abilir miyim.|مفعول معرف بـ-yü مع -abilir miyim.
+q|"Not spicy, please"|«غير حار من فضلك»|Acısız lütfen~Acı lütfen~Acılı olsun~Çok acı lütfen|0|-sız means without: acı-sız.|‎-sız تعني «بدون»: acı-sız.
+q|"May I have the bill?"|«هل يمكنني الحصول على الحساب؟»|Hesabı alabilir miyim?~Hesap alabilir miyim?~Hesabı alıyorum mu?~Hesabı veriyor muyum?|0|The definite object takes -ı: hesab-ı.|المفعول المعرّف يأخذ -ı: hesab-ı.
+q|"My head hurts"|«رأسي يؤلمني»|Başım ağrıyor~Baş ağrıyorum~Başım ağrı~Başım ağrıyorsun|0|The body part takes the possessive: baş-ım.|عضو الجسم يأخذ لاحقة الملكية: baş-ım.
+q|"Do you have a painkiller?"|«هل يوجد مسكّن؟»|Ağrı kesici var mı?~Ağrı kesici yok mu?~Ağrı kesici nerede?~Ağrı kesici kim?|0|var mı asks whether something exists.|‎var mı تسأل عن وجود شيء.
+q|"Twice a day"|«مرتين يومياً»|Günde iki kere~Gün iki kere~Günde iki kere var~İki günde kere|0|günde means "in a day".|‎günde تعني «في اليوم».
+q|"Is the flat furnished?"|«هل الشقة مفروشة؟»|Daire eşyalı mı?~Daire eşya mı?~Daire eşyalar mı?~Dairede eşya var mı?|0|eşyalı is the adjective furnished.|‎eşyalı صفة تعني مفروشة.
+q|"Are the bills included?"|«هل الفواتير مشمولة؟»|Faturalar dahil mi?~Faturalar var mı?~Fatura dahil mi var?~Faturalar ne kadar?|0|dahil means included.|‎dahil تعني مشمول.
+q|"I want to open an account"|«أريد فتح حساب»|Hesap açmak istiyorum~Hesap açıyorum istiyorum~Hesabı açmak istiyorum~Hesap açmak istiyor|0|The infinitive comes before istiyorum.|المصدر يأتي قبل istiyorum.
+q|"I would like an appointment"|«أريد أخذ موعد»|Randevu almak istiyorum~Randevu alıyorum istiyorum~Randevuyu almak istiyor~Randevu istiyorum almak|0|randevu almak is the fixed phrase.|‎randevu almak عبارة ثابتة.
+q|At passport control: "I will stay one week"|في الجوازات: «سأبقى أسبوعاً»|Bir hafta kalacağım~Bir hafta kalıyorum~Bir hafta kaldım~Bir hafta kalırım|0|The future -acak for a plan.|المستقبل -acak للخطة.
+q|Emergency: "Call an ambulance!"|طوارئ: «اتصلوا بالإسعاف!»|Ambulans çağırın!~Ambulans çağır!~Ambulans geliyor!~Ambulans nerede?|0|The plural imperative is polite and urgent: çağır-ın.|الأمر بالجمع مؤدب وملح: çağır-ın.
+q|"Help me, please!"|«ساعدوني من فضلكم!»|Yardım edin lütfen!~Yardım ederim lütfen!~Yardım ediyorum lütfen!~Yardım et lütfen siz!|0|yardım etmek, imperative plural: yardım edin.|‎yardım etmek، والأمر بالجمع: yardım edin.
 '''),
 ];
 
