@@ -1,0 +1,101 @@
+name: App Review screen recording
+
+# Guideline 2.1 information request: record the typical user flow on the
+# iOS simulator (launch -> onboarding -> home -> free lesson -> locked
+# lesson -> paywall -> features) and upload the video as an artifact.
+# Also sends it to Telegram when send_telegram=1.
+
+on:
+  workflow_dispatch:
+    inputs:
+      send_telegram:
+        description: '1 also sends the video to Telegram'
+        default: '1'
+
+permissions:
+  contents: read
+
+jobs:
+  record:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Prepare
+        run: |
+          flutter pub get
+          flutter pub add 'dev:integration_test:{"sdk":"flutter"}' || true
+          flutter pub get
+          which ffmpeg || brew install ffmpeg
+      - name: Boot simulator and record the flow
+        run: |
+          set -e
+          PHONE=$(xcrun simctl list devices available | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/^ *(.*) \(([0-9A-F-]{36})\).*/\2/')
+          echo "phone=$PHONE"
+          xcrun simctl boot "$PHONE" || true
+          sleep 30
+          mkdir -p /tmp/review_video
+          # Record the whole run; the python driver notes when the app's
+          # first frame is on screen so the head can be trimmed off.
+          xcrun simctl io "$PHONE" recordVideo --codec=h264 /tmp/review_video/raw.mov &
+          REC_PID=$!
+          sleep 2
+          START=$(date +%s)
+          set +e
+          python3 - "$PHONE" "$START" <<'PY'
+          import subprocess, sys, time
+          phone, start = sys.argv[1], float(sys.argv[2])
+          proc = subprocess.Popen(
+              ["flutter", "test", "integration_test/review_video_test.dart",
+               "-d", phone],
+              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+          offset = None
+          for line in proc.stdout:
+              print(line, end="", flush=True)
+              if "REVIEW_VIDEO_START" in line and offset is None:
+                  offset = max(0.0, time.time() - start - 1.0)
+          rc = proc.wait()
+          with open("/tmp/review_video/offset.txt", "w") as f:
+              f.write(str(offset if offset is not None else 0))
+          print(f"driver rc={rc} offset={offset}")
+          sys.exit(rc)
+          PY
+          RC=$?
+          set -e
+          sleep 2
+          kill -INT $REC_PID || true
+          wait $REC_PID || true
+          ls -la /tmp/review_video/
+          if [ "$RC" -ne 0 ]; then echo "::error::flow driver failed rc=$RC"; exit $RC; fi
+          OFFSET=$(cat /tmp/review_video/offset.txt)
+          echo "trim offset ${OFFSET}s"
+          ffmpeg -y -ss "$OFFSET" -i /tmp/review_video/raw.mov \
+            -c:v libx264 -pix_fmt yuv420p -r 30 -movflags +faststart \
+            /tmp/review_video/turkishforarabic-review-flow.mp4
+          ffprobe -v error -show_entries format=duration,size \
+            -of default=noprint_wrappers=1 \
+            /tmp/review_video/turkishforarabic-review-flow.mp4
+          xcrun simctl shutdown "$PHONE" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-review-video
+          path: /tmp/review_video/turkishforarabic-review-flow.mp4
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Send video to Telegram
+        if: ${{ inputs.send_telegram == '1' }}
+        env:
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+          TELEGRAM_SESSION: ${{ secrets.TELEGRAM_SESSION }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip3 install --quiet --break-system-packages telethon || pip3 install --quiet telethon
+          python3 .github/scripts/send_to_telegram.py \
+            /tmp/review_video/turkishforarabic-review-flow.mp4 \
+            "🎬 turkishforarabic App Review screen recording (Guideline 2.1) — attach in Resolution Center"
