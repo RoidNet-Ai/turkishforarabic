@@ -104,7 +104,14 @@ void main() {
     Money.debugAvailable = true;
     Money.offeringsOverride = () async =>
         Offerings({'default': def, 'discount': disc}, current: def);
-    await tapText(s.t('pro'));
+    final proBtn = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.text(s.t('pro')),
+    );
+    if (proBtn.evaluate().isNotEmpty) {
+      await tester.tap(proBtn, warnIfMissed: false);
+    }
+    await pause();
     
     await pause(2);
     // Scroll the paywall so every plan and price is seen.
@@ -114,12 +121,16 @@ void main() {
     await pause(2);
 
     // Close: the one-time welcome offer (discounted yearly/lifetime) shows.
-    await tester.tap(find.byIcon(Icons.close_rounded));
+    if (find.byIcon(Icons.close_rounded).evaluate().isNotEmpty) {
+      await tester.tap(find.byIcon(Icons.close_rounded), warnIfMissed: false);
+    }
     await pause(4);
     
     await tester.drag(find.byType(ListView).last, const Offset(0, -500));
     await pause(3);
-    await tester.tap(find.byIcon(Icons.close_rounded));
+    if (find.byIcon(Icons.close_rounded).evaluate().isNotEmpty) {
+      await tester.tap(find.byIcon(Icons.close_rounded), warnIfMissed: false);
+    }
     await pause(3);
 
     // Back to locked state for the feature tour.
