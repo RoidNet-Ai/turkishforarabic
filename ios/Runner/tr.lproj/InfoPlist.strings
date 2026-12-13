@@ -1,3 +1,5 @@
 /* Localized app display name (tr). */
 "CFBundleDisplayName" = "Araplar İçin Türkçe Öğren";
 "CFBundleName" = "Araplar İçin Türkçe Öğren";
+/* ATT prompt (tr). */
+"NSUserTrackingUsageDescription" = "Bu tanımlayıcı, sana uygun reklamlar gösterilmesini ve reklam performansının ölçülmesini sağlar. Reddedersen uygulamayı yine tam kullanabilirsin.";
