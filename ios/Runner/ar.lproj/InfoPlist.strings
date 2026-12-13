@@ -1,3 +1,5 @@
 /* Localized app display name (ar). */
 "CFBundleDisplayName" = "تعلم التركية للعرب من الصفر";
 "CFBundleName" = "تعلم التركية للعرب من الصفر";
+/* ATT prompt (ar). */
+"NSUserTrackingUsageDescription" = "يسمح هذا المعرّف بعرض إعلانات مناسبة لك وقياس أدائها. يمكنك الرفض وستبقى قادرًا على استخدام التطبيق كاملًا.";

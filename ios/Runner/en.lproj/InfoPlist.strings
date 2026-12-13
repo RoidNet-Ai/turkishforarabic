@@ -1,3 +1,5 @@
 /* Localized app display name (en). */
 "CFBundleDisplayName" = "Turkish for Arabic Speakers";
 "CFBundleName" = "Turkish for Arabic Speakers";
+/* ATT prompt (en). */
+"NSUserTrackingUsageDescription" = "This identifier allows Learn Turkish to deliver tailored advertisements and measure ad performance. You can decline and still use the whole app.";
