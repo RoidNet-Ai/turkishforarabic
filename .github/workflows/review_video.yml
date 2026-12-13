@@ -50,23 +50,21 @@ jobs:
           START=$(date +%s)
           set +e
           python3 - "$PHONE" "$START" <<'PY'
-          import subprocess, sys, time
+          import subprocess, sys, threading, time
           phone, start = sys.argv[1], float(sys.argv[2])
           proc = subprocess.Popen(
               ["flutter", "test", "integration_test/review_video_test.dart",
                "-d", phone],
               stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
           offset = None
+          timer = threading.Timer(540, proc.kill)
+          timer.start()
           for line in proc.stdout:
               print(line, end="", flush=True)
               if "REVIEW_VIDEO_START" in line and offset is None:
                   offset = max(0.0, time.time() - start - 1.0)
-          try:
-              rc = proc.wait(timeout=540)
-          except subprocess.TimeoutExpired:
-              print("driver timeout, killing")
-              proc.kill()
-              rc = proc.wait()
+          rc = proc.wait()
+          timer.cancel()
           with open("/tmp/review_video/offset.txt", "w") as f:
               f.write(str(offset if offset is not None else 0))
           print(f"driver rc={rc} offset={offset}")
