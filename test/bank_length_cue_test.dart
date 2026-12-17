@@ -111,6 +111,10 @@ void main() {
     expect(reds, isEmpty, reason: reds.join('\n'));
   });
 
+  // The proof here is a planted set through the same judge, not a planted bank:
+  // the draws come from the app's own course text, which another lane owns, and
+  // editing it to prove a guard would cost more than the certainty it adds. The
+  // real packs go through options() above, so the path is exercised either way.
   test('the band bites in both directions', () {
     final hot = [
       for (var i = 0; i < 60; i++) ['a', 'b', 'c', 'dddddddd'],
