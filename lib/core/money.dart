@@ -13,8 +13,16 @@ import 'store.dart';
 class Money {
   Money._();
 
-  static const rcAndroidKey = String.fromEnvironment('RC_ANDROID_KEY');
-  static const rcIosKey = String.fromEnvironment('RC_IOS_KEY');
+  // This app's own RevenueCat public keys are built in (project
+  // proj14eeb655, read 2026-12-18): a public key is meant to ship inside the
+  // app, and an empty --dart-define falls back here instead of blanking it.
+  static const _androidDefine = String.fromEnvironment('RC_ANDROID_KEY');
+  static const _iosDefine = String.fromEnvironment('RC_IOS_KEY');
+  static const _androidBuiltIn = 'goog_AGTDobTAkQstIPVwWRuQGKGBKkz';
+  static const _iosBuiltIn = 'appl_hBhaRQaZXOnFusmeFsppxbgDwZF';
+  static const rcAndroidKey =
+      _androidDefine == '' ? _androidBuiltIn : _androidDefine;
+  static const rcIosKey = _iosDefine == '' ? _iosBuiltIn : _iosDefine;
   static const entitlement = 'pro';
   static const productPrefix = 'com.roidnet.turkishforarabic';
   static const proWeekly = '$productPrefix.pro_weekly';
