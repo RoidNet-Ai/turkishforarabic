@@ -135,9 +135,7 @@
 	  <!-- Zemanta -->
 	  <dict><key>SKAdNetworkIdentifier</key><string>97r2b46745.skadnetwork</string></dict>
 	</array>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>This identifier allows Learn Turkish to deliver tailored advertisements and measure ad performance. You can decline and still use the whole app.</string>
-	<key>LSRequiresIPhoneOS</key>
+<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
