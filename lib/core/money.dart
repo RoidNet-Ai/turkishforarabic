@@ -56,10 +56,10 @@ class Money {
 
   static String get bannerUnitId {
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    if (kReleaseMode) return ios ? _bannerIosRelease : _bannerAndroidRelease;
-    return ios
-        ? 'ca-app-pub-3940256099942544/2934735716'
-        : 'ca-app-pub-3940256099942544/6300978111';
+    // Rule 5: a placement with no real unit id is disabled, not substituted.
+    // The Google test units that used to stand in here made a debug build look
+    // like working ads and hid a missing id until a release shipped without one.
+    return ios ? _bannerIosRelease : _bannerAndroidRelease;
   }
 
   static const _interAndroidRelease = String.fromEnvironment(
@@ -87,34 +87,34 @@ class Money {
 
   static String get interstitialUnitId {
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    if (kReleaseMode) return ios ? _interIosRelease : _interAndroidRelease;
-    return ios
-        ? 'ca-app-pub-3940256099942544/4411468910'
-        : 'ca-app-pub-3940256099942544/1033173712';
+    // Rule 5: a placement with no real unit id is disabled, not substituted.
+    // The Google test units that used to stand in here made a debug build look
+    // like working ads and hid a missing id until a release shipped without one.
+    return ios ? _interIosRelease : _interAndroidRelease;
   }
 
   static String get appOpenUnitId {
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    if (kReleaseMode) return ios ? _appopenIosRelease : _appopenAndroidRelease;
-    return ios
-        ? 'ca-app-pub-3940256099942544/5575463023'
-        : 'ca-app-pub-3940256099942544/9257395921';
+    // Rule 5: a placement with no real unit id is disabled, not substituted.
+    // The Google test units that used to stand in here made a debug build look
+    // like working ads and hid a missing id until a release shipped without one.
+    return ios ? _appopenIosRelease : _appopenAndroidRelease;
   }
 
   static String get rewardedUnitId {
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    if (kReleaseMode) return ios ? _rewardedIosRelease : _rewardedAndroidRelease;
-    return ios
-        ? 'ca-app-pub-3940256099942544/1712485313'
-        : 'ca-app-pub-3940256099942544/5224354917';
+    // Rule 5: a placement with no real unit id is disabled, not substituted.
+    // The Google test units that used to stand in here made a debug build look
+    // like working ads and hid a missing id until a release shipped without one.
+    return ios ? _rewardedIosRelease : _rewardedAndroidRelease;
   }
 
   static String get nativeUnitId {
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    if (kReleaseMode) return ios ? _nativeIosRelease : _nativeAndroidRelease;
-    return ios
-        ? 'ca-app-pub-3940256099942544/3986624511'
-        : 'ca-app-pub-3940256099942544/2247696110';
+    // Rule 5: a placement with no real unit id is disabled, not substituted.
+    // The Google test units that used to stand in here made a debug build look
+    // like working ads and hid a missing id until a release shipped without one.
+    return ios ? _nativeIosRelease : _nativeAndroidRelease;
   }
 
   /// The billing side of the diagnostics screen: whether Purchases.configure
