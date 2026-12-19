@@ -20,8 +20,9 @@ class Money {
   static const _iosDefine = String.fromEnvironment('RC_IOS_KEY');
   static const _androidBuiltIn = 'goog_AGTDobTAkQstIPVwWRuQGKGBKkz';
   static const _iosBuiltIn = 'appl_hBhaRQaZXOnFusmeFsppxbgDwZF';
-  static const rcAndroidKey =
-      _androidDefine == '' ? _androidBuiltIn : _androidDefine;
+  static const rcAndroidKey = _androidDefine == ''
+      ? _androidBuiltIn
+      : _androidDefine;
   static const rcIosKey = _iosDefine == '' ? _iosBuiltIn : _iosDefine;
   static const entitlement = 'pro';
   static const productPrefix = 'com.roidnet.turkishforarabic';
@@ -43,8 +44,10 @@ class Money {
     final n = (total * 35 + 50) ~/ 100;
     return n > 100 ? 100 : n;
   }
+
   static const discountOfferingId = 'discount';
   static const defaultOfferingId = 'default';
+
   /// Offering id of the list built straight from the declared product ids.
   static const productsOfferingId = 'products';
   static const _proKey = 'is_pro';
@@ -71,9 +74,7 @@ class Money {
   static const _appopenAndroidRelease = String.fromEnvironment(
     'ADMOB_APPOPEN_ANDROID',
   );
-  static const _appopenIosRelease = String.fromEnvironment(
-    'ADMOB_APPOPEN_IOS',
-  );
+  static const _appopenIosRelease = String.fromEnvironment('ADMOB_APPOPEN_IOS');
   static const _rewardedAndroidRelease = String.fromEnvironment(
     'ADMOB_REWARDED_ANDROID',
   );
@@ -127,6 +128,7 @@ class Money {
   static String? lastBillingError;
 
   static final ValueNotifier<bool> pro = ValueNotifier(false);
+
   /// Set once the ads SDK has initialized (consent permitting).
   static final ValueNotifier<bool> adsReady = ValueNotifier(false);
   static bool disabled = false; // tests
@@ -142,13 +144,13 @@ class Money {
   /// real lessons, dialogues and question banks instead of rows with a lock on
   /// them. The flag is a dart-define that only the capture workflow passes; a
   /// release build never sets it, so shipped users are gated exactly as before.
-  static const bool captureUnlocked = bool.fromEnvironment('SHOTS_UNLOCKED');
+  static const bool captureUnlocked =
+      bool.fromEnvironment('SHOTS_UNLOCKED') && !kReleaseMode;
 
   /// Paid content is open only for Pro. An unavailable store (no key,
   /// configure failure, offline) keeps the free tier open and the paid tier
   /// locked; it must never unlock everything.
-  static bool get unlocked =>
-      debugUnlocked ?? (captureUnlocked || pro.value);
+  static bool get unlocked => debugUnlocked ?? (captureUnlocked || pro.value);
 
   static Future<void> init(Store store) async {
     pro.value = store.flag(_proKey);
@@ -264,9 +266,10 @@ class Money {
   ]) async {
     final o = productsOverride;
     if (o != null) return o(ids, category).timeout(storeTimeout);
-    return Purchases.getProducts(ids, productCategory: category).timeout(
-      storeTimeout,
-    );
+    return Purchases.getProducts(
+      ids,
+      productCategory: category,
+    ).timeout(storeTimeout);
   }
 
   /// Builds the plan list straight from the four product ids this app
@@ -324,7 +327,12 @@ class Money {
       );
     }
     if (pk.isEmpty) return null;
-    return Offering(productsOfferingId, productsOfferingId, const <String, Object>{}, pk);
+    return Offering(
+      productsOfferingId,
+      productsOfferingId,
+      const <String, Object>{},
+      pk,
+    );
   }
 
   /// A real discounted offering configured in RevenueCat, or null.
