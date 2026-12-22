@@ -15,13 +15,13 @@ class SettingDef {
 }
 
 /// Single source for app-wide values.
-class AppConfig {
+class AppValues {
   static const packageName = 'com.roidnet.turkishforarabic';
   static const seed = Color(0xFFAD1457);
   static const defaultLocale = 'en';
 
   /// The store's standard terms of use. The privacy policy the app opens
-  /// lives in AppConfig.privacyUrl; the old company-wide URL was dead and is
+  /// lives in AppValues.privacyUrl; the old company-wide URL was dead and is
   /// gone so nobody copies the wrong one.
   static const termsUrl =
       'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';

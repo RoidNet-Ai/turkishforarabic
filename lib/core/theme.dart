@@ -55,7 +55,7 @@ class AppTheme {
   static ThemeData of(Brightness b) {
     final dark = b == Brightness.dark;
     final scheme = ColorScheme.fromSeed(
-      seedColor: AppConfig.seed,
+      seedColor: AppValues.seed,
       brightness: b,
     );
     return ThemeData(
@@ -79,7 +79,7 @@ class AppTheme {
         margin: const EdgeInsets.symmetric(vertical: 4),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: BorderSide(color: AppConfig.seed.withValues(alpha: 0.12)),
+          side: BorderSide(color: AppValues.seed.withValues(alpha: 0.12)),
         ),
       ),
       dividerTheme: DividerThemeData(
