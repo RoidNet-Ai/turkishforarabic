@@ -200,7 +200,7 @@ def main():
         status, _ = client.call('PATCH', '/v1/appStoreVersions/%s' % ver['id'],
                                 {'data': {'type': 'appStoreVersions',
                                           'id': ver['id'],
-                                          'attributes': {'releaseType': 'MANUAL'}}})
+                                          'attributes': {'releaseType': 'AFTER_APPROVAL'}}})
         print('RELEASE_TYPE_MANUAL', status)
 
     rs_id = None
