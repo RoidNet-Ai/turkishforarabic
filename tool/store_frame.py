@@ -290,7 +290,39 @@ def captions():
         return json.load(f)
 
 
+def refuse_claims():
+    """Run the fleet's copy gates over store_captions.json before drawing.
+
+    The captions are already a data file - this is the config - so what was
+    missing was anything that read them as copy. Refuses rather than skipping
+    when the sheet is not importable: a gate that silently skips is how a free
+    claim shipped in another app's art.
+    """
+    sheet = os.environ.get('SHEET_DIR') or os.path.abspath(
+        os.path.join(REPO, '..', 'roidnet-workflows', 'store-sheet'))
+    if os.path.isdir(os.path.join(sheet, 'store-sheet')):
+        sheet = os.path.join(sheet, 'store-sheet')
+    if not os.path.isdir(os.path.join(sheet, 'sheet')):
+        raise SystemExit('copy gates not importable: set SHEET_DIR to a '
+                         'roidnet-workflows checkout (looked in %s)' % sheet)
+    sys.path.insert(0, sheet)
+    from sheet import gates
+    frames = []
+    for lang, caps in captions().items():
+        for entry in caps:
+            caption, subtitle = entry[0], entry[1]
+            frames.append({'lang': lang, 'pill': '', 'sub': subtitle,
+                           'lines': [[(caption, True)]]})
+    bad = gates.no_price_claims(frames) or []
+    if bad:
+        for x in (bad if isinstance(bad, (list, tuple)) else [bad]):
+            print('REFUSED:', x)
+        raise SystemExit(1)
+    print('copy gates: clean')
+
+
 def main(argv=None):
+    refuse_claims()
     ap = argparse.ArgumentParser()
     ap.add_argument('--lang')
     ap.add_argument('--screens')
@@ -365,7 +397,8 @@ def selftest():
         x0, y0, x1, y1 = PARAMS['screen_rect']
         crop = '/tmp/selftest_screen.png'
         Image.open(ref_path).convert('RGB').crop((x0, y0, x1, y1)).save(crop)
-        caption, subtitle = caps[lang][n - 1]
+        entry = caps[lang][n - 1]
+        caption, subtitle = entry[0], entry[1]
         got = compose(None, caption, subtitle, '/tmp/selftest_out.png', lang,
                       screen_crop=crop)
         got = np.asarray(got, dtype=np.float64)
