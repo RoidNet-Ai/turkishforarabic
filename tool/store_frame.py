@@ -320,6 +320,17 @@ def main(argv=None):
         ap.error('--lang, --screens and --out are required')
     caps = captions()[args.lang]
     numbers = [args.only] if args.only else list(range(1, len(caps) + 1))
+    # Per language, not one literal for the whole set: this app ships six frames
+    # per language, and a caption list that lost an entry would silently ship
+    # five. The loop below already names a capture that is missing; this names a
+    # caption that is gone.
+    if not args.only:
+        assert len(caps) == 6, (
+            'store set shrank: %d frames for %s, 6 expected' % (len(caps), args.lang))
+        have = [f for f in os.listdir(args.screens) if f.endswith('.png')]
+        if len(have) < len(caps):
+            raise SystemExit('capture set shrank: %d captures in %s, %d frames owed'
+                             % (len(have), args.screens, len(caps)))
     for n in numbers:
         entry = caps[n - 1]
         caption, subtitle = entry[0], entry[1]
