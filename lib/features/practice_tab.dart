@@ -642,7 +642,7 @@ class _PracticeTabState extends State<PracticeTab> {
           ),
           if (g != null) ...[
             const SizedBox(height: 4),
-            Text(s.a(ar ? g.explAr : g.explEn)),
+            Directionality(textDirection: TextDirection.ltr, child: Text(s.a(ar ? g.explAr : g.explEn))),
           ],
           const SizedBox(height: 8),
           FilledButton(

@@ -111,12 +111,12 @@ class _PassagePageState extends State<PassagePage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
+          Directionality(textDirection: TextDirection.ltr, child: Text(
             s.a(s.rtl ? q.stemAr : q.stemEn),
             style: theme.textTheme.titleSmall?.copyWith(
               fontWeight: FontWeight.w700,
             ),
-          ),
+          )),
           const SizedBox(height: 8),
           for (var o = 0; o < q.opts.length; o++)
             Padding(
@@ -144,17 +144,17 @@ class _PassagePageState extends State<PassagePage> {
                     width: answered && (o == q.ok || o == chosen) ? 2 : 1,
                   ),
                 ),
-                child: Text(
+                child: Directionality(textDirection: TextDirection.ltr, child: Text(
                   s.a(q.opts[o]),
                   textAlign: TextAlign.start,
-                ),
+                )),
               ),
             ),
           if (answered)
-            Text(
+            Directionality(textDirection: TextDirection.ltr, child: Text(
               s.a(s.rtl ? q.explAr : q.explEn),
               style: theme.textTheme.bodySmall,
-            ),
+            )),
         ],
       ),
     );
