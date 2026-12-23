@@ -25,4 +25,28 @@ void main() {
             '${offenders.join(', ')}. Use clock.now() and import '
             'package:clock/clock.dart.');
   });
+
+  // The same argument, for randomness. A screen that shuffles draws different
+  // questions every run, so its capture is evidence of nothing: two runs of one
+  // commit gave a lesson list and a quiz question in the same frame. The app
+  // draws from rng() in core/rng.dart, which a capture can pin; a bare
+  // Random() anywhere else puts that back. An explicitly seeded Random(n) is
+  // deterministic by construction and is allowed.
+  test('lib/ draws randomness through rng(), never a bare Random()', () {
+    final bare = RegExp(r'Random\(\s*\)');
+    final offenders = <String>[];
+    for (final entity in Directory('lib').listSync(recursive: true)) {
+      if (entity is! File || !entity.path.endsWith('.dart')) continue;
+      if (entity.path.endsWith('core/rng.dart')) continue;
+      for (final line in entity.readAsLinesSync()) {
+        if (line.trimLeft().startsWith('//')) continue;
+        if (bare.hasMatch(line)) {
+          offenders.add('${entity.path}: ${line.trim()}');
+        }
+      }
+    }
+    expect(offenders, isEmpty,
+        reason: 'these files draw an unseeded Random: ${offenders.join('; ')}. '
+            'Use rng() from core/rng.dart so a capture can pin the seed.');
+  });
 }

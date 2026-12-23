@@ -16,6 +16,7 @@ import 'package:turkishforarabic/core/store.dart';
 import 'package:turkishforarabic/core/tts.dart';
 
 import 'package:clock/clock.dart';
+import 'package:turkishforarabic/core/rng.dart';
 
 /// The instant every frame is drawn at: the day the set was shot. These screens
 /// print dates and countdowns, so a capture taken on the wall clock asserts that
@@ -43,6 +44,10 @@ Future<void> _font(String family, List<String> paths) async {
 }
 
 void main() {
+  // The screens this walk draws shuffle questions and answer options. Pinned, so
+  // two runs of the same commit produce the same frames; unpinned, ar/05.png was
+  // a lesson list in one run and a quiz question in the next.
+  pinRng(20261221);
   shotTest(
     'store screenshots',
     skip: Platform.environment['STORE_SHOTS'] == null,

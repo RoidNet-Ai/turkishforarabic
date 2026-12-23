@@ -9,6 +9,7 @@ import '../core/store.dart';
 import '../core/strings.dart';
 import '../core/tts.dart';
 import 'widgets.dart';
+import '../core/rng.dart';
 
 /// Flip-and-listen cards with spaced repetition (skill 4).
 class FlashcardPage extends StatefulWidget {
@@ -48,7 +49,7 @@ class _FlashcardPageState extends State<FlashcardPage> {
       pool,
       max(10, st.d('roundn', 10).toInt()),
       today(clock.now()),
-      Random(),
+      rng(),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) => _auto());
   }

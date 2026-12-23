@@ -17,6 +17,7 @@ import 'listening_page.dart';
 import 'paywall_page.dart';
 import 'reading_page.dart';
 import 'widgets.dart';
+import '../core/rng.dart';
 
 class _Q {
   _Q(this.item, this.skill, this.opts);
@@ -61,7 +62,7 @@ class _PracticeTabState extends State<PracticeTab> {
   S get s => widget.s;
   bool get ar => s.rtl;
   Pack get pack => packs[st.d('pack', 0).toInt().clamp(0, packs.length - 1)];
-  final rnd = Random();
+  final rnd = rng();
   final typed = TextEditingController();
 
   /// Questions opened today by opt-in rewarded videos. One video is worth
