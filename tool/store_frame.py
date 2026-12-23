@@ -327,10 +327,18 @@ def main(argv=None):
     if not args.only:
         assert len(caps) == 6, (
             'store set shrank: %d frames for %s, 6 expected' % (len(caps), args.lang))
-        have = [f for f in os.listdir(args.screens) if f.endswith('.png')]
+        have = sorted(f for f in os.listdir(args.screens) if f.endswith('.png'))
         if len(have) < len(caps):
             raise SystemExit('capture set shrank: %d captures in %s, %d frames owed'
                              % (len(have), args.screens, len(caps)))
+        # And the reverse: a capture nothing composes is a file that will be
+        # wrong one day with nobody watching. This tree is committed, so an
+        # orphan can sit here forever - twelve did, 7.png to 10.png in each
+        # language, shot by the walk and never used by the set.
+        extra = [f for f in have if f not in ('%d.png' % n for n in range(1, len(caps) + 1))]
+        if extra:
+            raise SystemExit('captures no frame composes: %s in %s'
+                             % (', '.join(extra[:10]), args.screens))
     for n in numbers:
         entry = caps[n - 1]
         caption, subtitle = entry[0], entry[1]
