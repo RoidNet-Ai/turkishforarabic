@@ -21,6 +21,11 @@ jobs:
     with:
       capture_command: STORE_SHOTS=1 flutter test test/store_screenshots_test.dart
       artifact_dirs: test/screenshots
-      compose_command: for l in en ar tr; do python3 tool/store_frame.py --lang "$l" --screens "test/screenshots/$l" --out "store/frames/apple/$l"; done
+      # The capture dirs are en/ar/tr; the compositor's caption keys are
+      # en-US/ar/tr-TR, so the loop carries both names.
+      compose_command: >-
+        for pair in en:en-US ar:ar tr:tr-TR; do lang=${pair%%:*}; cap=${pair##*:};
+        python3 tool/store_frame.py --lang "$cap" --screens "test/screenshots/$lang" --out "store/frames/apple/$lang";
+        done
       frame_dirs: store/frames
-      expected_captures: '18'
+      expected_captures: '30'
