@@ -21,11 +21,13 @@ jobs:
     with:
       capture_command: STORE_SHOTS=1 flutter test test/store_screenshots_test.dart
       artifact_dirs: test/screenshots
-      # The capture dirs are en/ar/tr; the compositor's caption keys are
-      # en-US/ar/tr-TR, so the loop carries both names.
+      # tool/store_frame.py composes Google Play phone frames (1080x1920) only:
+      # it has no Apple canvas, so its output goes to store/frames/play and never
+      # over the committed 1290x2796 Apple set. The capture dirs are en/ar/tr;
+      # the caption keys are en-US/ar/tr-TR, so the loop carries both names.
       compose_command: >-
         for pair in en:en-US ar:ar tr:tr-TR; do lang=${pair%%:*}; cap=${pair##*:};
-        python3 tool/store_frame.py --lang "$cap" --screens "test/screenshots/$lang" --out "store/frames/apple/$lang";
+        python3 tool/store_frame.py --lang "$cap" --screens "test/screenshots/$lang" --out "store/frames/play/$lang";
         done
-      frame_dirs: store/frames
+      frame_dirs: store/frames/play
       expected_captures: '30'
