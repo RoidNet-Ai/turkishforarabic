@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/data.dart';
@@ -46,7 +47,7 @@ class _FlashcardPageState extends State<FlashcardPage> {
       4,
       pool,
       max(10, st.d('roundn', 10).toInt()),
-      today(DateTime.now()),
+      today(clock.now()),
       Random(),
     );
     WidgetsBinding.instance.addPostFrameCallback((_) => _auto());
@@ -57,7 +58,7 @@ class _FlashcardPageState extends State<FlashcardPage> {
   }
 
   Future<void> _answer(bool ok) async {
-    final day = today(DateTime.now());
+    final day = today(clock.now());
     await record(st, pack.id, ids[i], 4, ok, day);
     await st.addActivity(day);
     if (ok) {

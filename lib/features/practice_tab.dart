@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/ad_unlocks.dart';
@@ -137,7 +138,7 @@ class _PracticeTabState extends State<PracticeTab> {
     _speakPrompt();
   }
 
-  String get _roundKey => 'rounds_${today(DateTime.now())}';
+  String get _roundKey => 'rounds_${today(clock.now())}';
 
   void startRetry() {
     if (!Money.unlocked) {
@@ -245,7 +246,7 @@ class _PracticeTabState extends State<PracticeTab> {
             for (var i = 0; i < p.words.length; i++)
               if (topic == null || p.words[i].topic == topic) i,
           ];
-    final ids = pickSession(st, p, sk, pool, n, today(DateTime.now()), rnd);
+    final ids = pickSession(st, p, sk, pool, n, today(clock.now()), rnd);
     qs = [
       for (final i in ids)
         _Q(
@@ -276,7 +277,7 @@ class _PracticeTabState extends State<PracticeTab> {
 
   Future<void> finish(bool ok, String shownAnswer) async {
     final q = qs[qi];
-    final day = today(DateTime.now());
+    final day = today(clock.now());
     await record(st, pack.id, q.item, q.skill, ok, day);
     await st.addActivity(day);
     if (ok) {

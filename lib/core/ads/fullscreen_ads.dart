@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io' show Platform;
 
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart'
     show NavigatorObserver, Route;
@@ -27,12 +28,12 @@ class FullScreenAds {
   FullScreenAds._();
 
   /// When this session started, anchored in [start]. Deliberately not a
-  /// `static final DateTime _startedAt = DateTime.now()`: Dart creates a
+  /// `static final DateTime _startedAt = clock.now()`: Dart creates a
   /// static field on its first read, and the only reader used to be
   /// [maybeShowInterstitial], so the session rule measured from the first ad
   /// decision instead of from app launch, which skipped that decision every
   /// time and made the interstitial look broken.
-  static DateTime _startedAt = DateTime.now();
+  static DateTime _startedAt = clock.now();
   static DateTime _lastFullScreen = DateTime.fromMillisecondsSinceEpoch(0);
 
   /// True while a quiz round is on screen: an interstitial must never
@@ -55,7 +56,7 @@ class FullScreenAds {
   }
 
   static String _today() {
-    final n = DateTime.now();
+    final n = clock.now();
     return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
   }
 
@@ -63,7 +64,7 @@ class FullScreenAds {
       String countKey, int minGapSeconds, int maxPerDay) async {
     final prefs = await SharedPreferences.getInstance();
     final last = prefs.getInt(lastKey) ?? 0;
-    final now = DateTime.now().millisecondsSinceEpoch;
+    final now = clock.now().millisecondsSinceEpoch;
     if (now - last < minGapSeconds * 1000) return false;
     final count =
         prefs.getString(dayKey) == _today() ? (prefs.getInt(countKey) ?? 0) : 0;
@@ -73,12 +74,12 @@ class FullScreenAds {
   static Future<void> _stamp(
       String lastKey, String dayKey, String countKey) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setInt(lastKey, DateTime.now().millisecondsSinceEpoch);
+    await prefs.setInt(lastKey, clock.now().millisecondsSinceEpoch);
     final count =
         prefs.getString(dayKey) == _today() ? (prefs.getInt(countKey) ?? 0) : 0;
     await prefs.setString(dayKey, _today());
     await prefs.setInt(countKey, count + 1);
-    _lastFullScreen = DateTime.now();
+    _lastFullScreen = clock.now();
   }
 
   // ---------------- navigation ----------------
@@ -127,7 +128,7 @@ class FullScreenAds {
   static final ValueNotifier<int> fullScreenClosed = ValueNotifier(0);
 
   static void _closed() {
-    _lastFullScreen = DateTime.now();
+    _lastFullScreen = clock.now();
     fullScreenClosed.value = fullScreenClosed.value + 1;
   }
 
@@ -137,7 +138,7 @@ class FullScreenAds {
   /// check that comes back false or a failed init must not leave the app with
   /// no ads for the whole session.
   static Future<void> start() async {
-    _startedAt = DateTime.now();
+    _startedAt = clock.now();
     if (_isTest || Money.disabled) return;
     try {
       final done = Completer<void>();
@@ -284,12 +285,12 @@ class FullScreenAds {
       lastInterstitial.value = 'skipped: a quiz round is on screen';
       return;
     }
-    if (DateTime.now().difference(_startedAt) < _navWarmup) {
+    if (clock.now().difference(_startedAt) < _navWarmup) {
       lastInterstitial.value =
           'skipped: first ${_navWarmup.inSeconds}s of the session';
       return;
     }
-    if (DateTime.now().difference(_lastFullScreen) <
+    if (clock.now().difference(_lastFullScreen) <
         const Duration(seconds: 60)) {
       lastInterstitial.value = 'skipped: another full-screen ad just closed';
       return;
@@ -389,7 +390,7 @@ class FullScreenAds {
   }
 
   static Future<void> onAppPaused() async {
-    _pausedAt = DateTime.now();
+    _pausedAt = clock.now();
     // Normally already loaded in the foreground; this only covers a first trip
     // that beat the preload.
     unawaited(_preloadAppOpen());
@@ -408,7 +409,7 @@ class FullScreenAds {
     // Same rules ekpssprep uses: no app-open right after another full-screen ad,
     // and none after a background trip shorter than [_minBackground].
     final allowed = appOpenAllowed(
-      now: DateTime.now(),
+      now: clock.now(),
       pausedAt: _pausedAt,
       lastAdClosedAt: _lastFullScreen == DateTime.fromMillisecondsSinceEpoch(0)
           ? null

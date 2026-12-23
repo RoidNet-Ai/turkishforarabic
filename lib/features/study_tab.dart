@@ -1,4 +1,5 @@
 import '../core/ads/fullscreen_ads.dart';
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/back.dart';
@@ -649,7 +650,7 @@ class _StudyTabState extends State<StudyTab> {
             onExpansionChanged: (open) async {
               if (open && widget.store.d('seen_${p.id}_$i', 0) == 0) {
                 await widget.store.setD('seen_${p.id}_$i', 1);
-                await widget.store.addActivity(today(DateTime.now()), 2);
+                await widget.store.addActivity(today(clock.now()), 2);
                 if (mounted) setState(() {});
               }
             },
@@ -973,7 +974,7 @@ class _StudyTabState extends State<StudyTab> {
           ),
         TtsNotice(s: s),
         _hero(p),
-        GoalCard(store: widget.store, s: s, day: today(DateTime.now())),
+        GoalCard(store: widget.store, s: s, day: today(clock.now())),
         const SizedBox(height: 12),
         _sectionGrid(),
         const SizedBox(height: 10),

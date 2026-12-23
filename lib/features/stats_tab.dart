@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/data.dart';
@@ -13,7 +14,7 @@ class StatsTab extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final day = today(DateTime.now());
+    final day = today(clock.now());
     final p = packs[store.d('pack', 0).toInt().clamp(0, packs.length - 1)];
     final rows = <List<int>>[];
     var tSeen = 0, tTotal = 0;

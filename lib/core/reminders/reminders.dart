@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -101,7 +102,7 @@ class Reminders {
   static Future<void> _schedule(int minutes, String title, String body) async {
     // Next local HH:mm, expressed as the same instant in UTC. The daily
     // repeat then keeps that instant; refresh() on each launch corrects it.
-    final now = DateTime.now();
+    final now = clock.now();
     var at = DateTime(
       now.year,
       now.month,

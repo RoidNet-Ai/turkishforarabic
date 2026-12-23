@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Opt-in rewarded unlocks, per section, for the rest of the day.
@@ -19,7 +20,7 @@ class AdUnlocks {
   static const _dayKey = 'tfa_ad_unlock_day';
 
   static String _today() {
-    final n = DateTime.now();
+    final n = clock.now();
     return '${n.year}-${n.month}-${n.day}';
   }
 
