@@ -1,9 +1,13 @@
 name: Store screenshots capture
 
-# Captures the real app screens (10 per language: en/ar/tr) through the
-# widget-test walk in test/store_screenshots_test.dart and uploads them as
-# an artifact. Framing/compositing happens from these raw captures; this
-# workflow never touches a store.
+# Captures the real app screens through the widget-test walk in
+# test/store_screenshots_test.dart, then composes the store frames from them,
+# and uploads both as artifacts. Nothing is committed and no store is touched.
+#
+# The upload used to point at build/store_shots while the test writes
+# test/screenshots/<lang>/<n>.png ("Tracked, not build/"), so every run went red
+# at the upload step with if-no-files-found: error and nothing was ever handed
+# back. It now uploads the directory the test actually writes.
 
 on:
   workflow_dispatch:
@@ -13,24 +17,10 @@ permissions:
 
 jobs:
   capture:
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - name: Capture 10 screens per language
-        env:
-          STORE_SHOTS: '1'
-        run: flutter test test/store_screenshots_test.dart
-      - name: List captures
-        run: find build/store_shots -name '*.png' | sort
-      - uses: actions/upload-artifact@v4
-        with:
-          name: store-shots
-          path: build/store_shots/**
-          if-no-files-found: error
-          retention-days: 7
+    uses: RoidNet-Ai/roidnet-workflows/.github/workflows/store-capture.yml@main
+    with:
+      capture_command: STORE_SHOTS=1 flutter test test/store_screenshots_test.dart
+      artifact_dirs: test/screenshots
+      compose_command: for l in en ar tr; do python3 tool/store_frame.py --lang "$l" --screens "test/screenshots/$l" --out "store/frames/apple/$l"; done
+      frame_dirs: store/frames
+      expected_captures: '18'
