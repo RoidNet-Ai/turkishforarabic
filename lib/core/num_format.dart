@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'format.dart';
 
 /// One place that formats numbers for the reader's language.
 ///
@@ -12,10 +13,9 @@ String fmtNum(double v, int d, String lang) {
   // Arabic groups and separates numbers exactly as English does. Its own
   // numbering system would also swap in Arabic-Indic digits, and this app
   // keeps Latin digits in every language, so Arabic reads the English pattern.
-  final pattern = NumberFormat.decimalPattern(lang == 'ar' ? 'en' : lang)
-    ..minimumFractionDigits = d
-    ..maximumFractionDigits = d;
-  return pattern.format(v);
+  // The locale is still chosen here, and the module formats with it: the app's
+  // rule is that Arabic reads the English pattern, which is what _digitsFor says.
+  return formatDecimalDigits(v, lang == 'ar' ? 'en' : lang, decimals: d);
 }
 
 /// A store price: the store's currency code as the store gives it, then the
