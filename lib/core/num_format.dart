@@ -1,4 +1,3 @@
-import 'package:intl/intl.dart';
 import 'format.dart';
 
 /// One place that formats numbers for the reader's language.
