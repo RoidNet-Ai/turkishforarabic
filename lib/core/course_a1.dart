@@ -244,11 +244,11 @@ tip|A word keeps its harmony all the way through: İstanbul'da, not İstanbul'de
 === lesson
 title|Consonants that change|حروف تتغير
 unit|1|الأصوات والقراءة|Sounds and reading
-en|When a word ending in p, ç, t or k takes an ending that starts with a vowel, that last consonant softens: p becomes b, ç becomes c, t becomes d, k becomes ğ. kitap → kitabı, ağaç → ağacı, çocuk → çocuğu.
+en|When a word ending in p, ç, t or k takes an ending that starts with a vowel, that last consonant softens: p becomes b, ç becomes c, t becomes d, k becomes ğ. kitap -> kitabı, ağaç -> ağacı, çocuk -> çocuğu.
 en|The hard consonants p, ç, t, k, f, h, s, ş also change the locative: after them the ending is -ta/-te, after a vowel or a soft consonant it is -da/-de. kitapta (in the book), evde (at home), okulda (at school).
 en|This is why Turkish sounds smooth: the word and its ending always agree in voice.
 en|The change is written, so the word really changes shape: kitap today, kitabım tomorrow. Do not look for the old letter.
-ar|إذا أخذت الكلمة المنتهية بـp أو ç أو t أو k لاحقة تبدأ بحركة، تلين الأخيرة: p تصير b، وç تصير c، وt تصير d، وk تصير ğ. kitap ← kitabı، ağaç ← ağacı، çocuk ← çocuğu.
+ar|إذا أخذت الكلمة المنتهية بـp أو ç أو t أو k لاحقة تبدأ بحركة، تلين الأخيرة: p تصير b، وç تصير c، وt تصير d، وk تصير ğ. kitap : kitabı، ağaç : ağacı، çocuk : çocuğu.
 ar|الحروف الشديدة p وç وt وk وf وh وs وş تغيّر أيضاً لاحقة المكان: بعدها تأتي -ta/-te، وبعد حركة أو حرف رخو تأتي -da/-de. kitapta (في الكتاب)، evde (في البيت)، okulda (في المدرسة).
 ar|لهذا تبدو التركية سلسة: الكلمة ولاحقتها تتفقان دائماً في الشدة والرخاوة.
 ar|التغيّر مكتوب، فالكلمة تتغير حقاً: kitap اليوم وkitabım غداً. لا تبحث عن الحرف القديم.
@@ -383,11 +383,11 @@ unit|3|الحالات|Cases
 en|When the object is definite (the book, my book, that book), it takes -ı, -i, -u or -ü: Kitabı okudum (I read the book).
 en|The vowel follows four-way harmony, and after a vowel the ending takes a y: masayı (the table), köpeği (the dog).
 en|An indefinite object takes no ending: Kitap okudum (I read a book).
-en|The softening from the sounds lesson applies here: kitap → kitabı, ağaç → ağacı, çocuk → çocuğu.
+en|The softening from the sounds lesson applies here: kitap -> kitabı, ağaç -> ağacı, çocuk -> çocuğu.
 ar|إذا كان المفعول معرّفاً (الكتاب، كتابي، ذلك الكتاب) أخذ -ı أو -i أو -u أو -ü: Kitabı okudum (قرأت الكتاب).
 ar|الحركة بحسب التناغم الرباعي، وبعد حركة تُضاف y: masayı (الطاولة)، köpeği (الكلب).
 ar|المفعول غير المعرّف لا يأخذ لاحقة: Kitap okudum (قرأت كتاباً).
-ar|تليين الحروف من درس الأصوات يعمل هنا: kitap ← kitabı، ağaç ← ağacı، çocuk ← çocuğu.
+ar|تليين الحروف من درس الأصوات يعمل هنا: kitap : kitabı، ağaç : ağacı، çocuk : çocuğu.
 tb|-ı / -i / -u / -ü|definite object|kitabı, evi, okulu, gözü
 tb|-yı / -yi / -yu / -yü|after a vowel|masayı, kapıyı
 ex|Kitabı okudum.|قرأت الكتاب.|I read the book.
@@ -491,13 +491,13 @@ tip|Read a compound from the last word back: evin kapısı is "the door (kapıs�
 title|Present continuous -yor|المضارع المستمر
 unit|4|الأفعال|Verbs
 en|The present continuous is stem + (ı/i/u/ü) + yor + personal ending: gel-iyor-um (I am coming), bak-ıyor-um (I am looking).
-en|If the stem ends in a vowel, that vowel is dropped before -yor: oku → okuyorum, bekle → bekliyorum, başla → başlıyorum.
+en|If the stem ends in a vowel, that vowel is dropped before -yor: oku -> okuyorum, bekle -> bekliyorum, başla -> başlıyorum.
 en|Endings: -um, -sun, —, -uz, -sunuz, -lar. geliyorum, geliyorsun, geliyor, geliyoruz, geliyorsunuz, geliyorlar.
-en|A few stems soften before the ending: git → gidiyorum, et → ediyorum, tat → tadıyorum.
+en|A few stems soften before the ending: git -> gidiyorum, et -> ediyorum, tat -> tadıyorum.
 ar|المضارع المستمر هو الجذر زائد (ı/i/u/ü) زائد yor زائد لاحقة الشخص: gel-iyor-um (أنا قادم)، bak-ıyor-um (أنا أنظر).
-ar|إذا انتهى الجذر بحركة تُحذف قبل yor: oku ← okuyorum، bekle ← bekliyorum، başla ← başlıyorum.
+ar|إذا انتهى الجذر بحركة تُحذف قبل yor: oku : okuyorum، bekle : bekliyorum، başla : başlıyorum.
 ar|اللواحق: -um، -sun، —، -uz، -sunuz، -lar: geliyorum، geliyorsun، geliyor، geliyoruz، geliyorsunuz، geliyorlar.
-ar|قليل من الجذور تلين قبل اللاحقة: git ← gidiyorum، et ← ediyorum، tat ← tadıyorum.
+ar|قليل من الجذور تلين قبل اللاحقة: git : gidiyorum، et : ediyorum، tat : tadıyorum.
 tb|ben|geliyorum|I am coming
 tb|sen|geliyorsun|you are coming
 tb|o|geliyor|he, she, it is coming
@@ -1052,8 +1052,8 @@ q|Choose the correct locative: İstanbul ___.|اختر لاحقة المكان �
 q|"I am going home"|«أذهب إلى البيت»|Eve gidiyorum.~Evde gidiyorum.~Evden gidiyorum.~Ev gidiyorum.|0|The goal takes the dative -e: ev-e gidiyorum.|الغاية تأخذ -e: ev-e gidiyorum.
 q|"I am coming from school"|«آتي من المدرسة»|Okuldan geliyorum.~Okula geliyorum.~Okulda geliyorum.~Okul geliyorum.|0|The source takes the ablative -dan: okul-dan.|المصدر يأخذ -dan: okul-dan.
 q|"After the meal"|«بعد الطعام»|Yemekten sonra~Yemekte sonra~Yemeğe sonra~Yemek sonra|0|-dan sonra means after: yemek-ten sonra.|‎-dan sonra تعني «بعد»: yemek-ten sonra.
-q|Softened form of ağaç with an ending|صيغة ağaç اللينة مع لاحقة|ağacı~ağaçı~ağaçcı~ağaşı|0|ç softens to c before a vowel: ağaç → ağacı.|تتلين ç إلى c قبل الحركة: ağaç ← ağacı.
-q|Softened form of kitap with an ending|صيغة kitap اللينة مع لاحقة|kitabı~kitapı~kitabbi~kitab|0|p softens to b before a vowel: kitap → kitabı.|تتلين p إلى b قبل الحركة: kitap ← kitabı.
+q|Softened form of ağaç with an ending|صيغة ağaç اللينة مع لاحقة|ağacı~ağaçı~ağaçcı~ağaşı|0|ç softens to c before a vowel: ağaç -> ağacı.|تتلين ç إلى c قبل الحركة: ağaç : ağacı.
+q|Softened form of kitap with an ending|صيغة kitap اللينة مع لاحقة|kitabı~kitapı~kitabbi~kitab|0|p softens to b before a vowel: kitap -> kitabı.|تتلين p إلى b قبل الحركة: kitap : kitabı.
 q|"I am reading a book"|«أقرأ كتاباً»|Kitap okuyorum.~Kitabı okuyorum.~Kitaba okuyorum.~Kitaptan okuyorum.|0|An indefinite object takes no ending.|المفعول غير المعرّف لا يأخذ لاحقة.
 q|"I read the book"|«قرأت الكتاب»|Kitabı okudum.~Kitap okudum.~Kitaba okudum.~Kitaplar okudum.|0|A definite object takes -ı: kitab-ı.|المفعول المعرّف يأخذ -ı: kitab-ı.
 q|Present continuous of gelmek, I|المضارع المستمر من gelmek مع «أنا»|geliyorum~geliyorsun~geliyor~geliyoruz|0|Stem + i + yor + um: gel-iyor-um.|الجذر + i + yor + um: gel-iyor-um.
