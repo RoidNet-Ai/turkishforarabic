@@ -233,8 +233,8 @@ en|The causative adds -dır/-dir/-dur/-dür, -t, -ır or -r: yapmak to yaptırma
 en|Short stems take -t: anlamak to anlatmak (to explain), gezmek to gezdirmek.
 en|The person made to do takes the dative: Ali'ye kitabı okuttum (I made Ali read the book).
 en|Double causatives exist: yaptırtmak, but they are rare in speech.
-ar|التعدية تضيف -dır/-dir/-dur/-dür أو -t أو -ır أو -r: yapmak ← yaptırmak، içmek ← içirmek.
-ar|الجذور القصيرة تأخذ -t: anlamak ← anlatmak (أن يشرح)، gezmek ← gezdirmek.
+ar|التعدية تضيف -dır/-dir/-dur/-dür أو -t أو -ır أو -r: yapmak : yaptırmak، içmek : içirmek.
+ar|الجذور القصيرة تأخذ -t: anlamak : anlatmak (أن يشرح)، gezmek : gezdirmek.
 ar|الشخص المُجبَر يأخذ حالة الاتجاه: Ali'ye kitabı okuttum (أجبرت علياً على قراءة الكتاب).
 ar|توجد تعدية مزدوجة: yaptırtmak، لكنها نادرة في الكلام.
 ex|Saçımı kestirdim.|قصّرت شعري عند الحلاق.|I had my hair cut.
@@ -249,8 +249,8 @@ en|To report a statement, use -dığını söyledi: geliyorum becomes geldiğini
 en|To report a question, use -eceğini sordu: gelecek misin becomes geleceğini sordu (he asked whether you would come).
 en|diye quotes the words directly: Yarın gel diye söyledi (he said "come tomorrow").
 en|For an order reported indirectly, use the infinitive plus söyledi: gelmemi söyledi (he told me to come).
-ar|لنقل خبر استخدم -dığını söyledi: geliyorum ← geldiğini söyledi.
-ar|ولنقل سؤال استخدم -eceğini sordu: gelecek misin ← geleceğini sordu (سأل إن كنت ستأتي).
+ar|لنقل خبر استخدم -dığını söyledi: geliyorum : geldiğini söyledi.
+ar|ولنقل سؤال استخدم -eceğini sordu: gelecek misin : geleceğini sordu (سأل إن كنت ستأتي).
 ar|‎diye تنقل الكلام حرفياً: Yarın gel diye söyledi (قال: تعال غداً).
 ar|ولنقل أمر استخدم المصدر مع söyledi: gelmemi söyledi (قال لي أن آتي).
 ex|Geldiğini söyledi.|قال إنه جاء.|He said that he came.
